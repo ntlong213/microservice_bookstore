@@ -1,0 +1,193 @@
+﻿{% load currency %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickMall | Gio hang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  {% include 'partials/shop_nav_styles.html' %}
+  <style>
+    :root{--bg:#f2f6fb;--ink:#12243b;--muted:#6a788d;--line:#d7e1ee;--brand:#f97316;--brand-dk:#ea580c;--card:#fff;--soft:#fff0e7}
+    *{box-sizing:border-box;margin:0;padding:0} body{font-family:'Be Vietnam Pro',sans-serif;background:radial-gradient(circle at 8% 0%,#ffe7d6,transparent 32%),var(--bg);color:var(--ink)}
+    .nav{position:sticky;top:0;background:#ffffffe0;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}.nav-inner{max-width:1160px;height:64px;margin:auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
+    .links{display:flex;gap:8px}.links a{text-decoration:none;color:var(--muted);font-weight:600;padding:8px 12px;border-radius:10px}.links a.active,.links a:hover{background:var(--soft);color:var(--brand)}
+    .page{max-width:1160px;margin:24px auto;padding:0 16px}.hero h1{font-size:1.5rem}.hero p{color:var(--muted);margin-bottom:14px}
+    .layout{display:grid;grid-template-columns:1fr 320px;gap:16px}
+    .toolbar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+    .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:auto 84px 1fr auto;gap:12px;align-items:center;margin-bottom:10px}
+    .pick{width:18px;height:18px;accent-color:var(--brand)}
+    .img{width:84px;height:84px;border-radius:12px;background:#edf3fb;display:flex;align-items:center;justify-content:center;color:#95a4b8;overflow:hidden}.img img{width:100%;height:100%;object-fit:cover}
+    .name{font-weight:700;margin-bottom:4px}.price{font-size:.9rem;color:var(--muted)}
+    .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;margin-top:10px}.qty button{width:30px;height:30px;border:none;background:#f7fafc;cursor:pointer}.qty span{width:36px;text-align:center;font-weight:700}
+    .right{text-align:right}.sub{font-weight:800;color:var(--brand)}.rm{border:none;background:none;color:#95a4b8;cursor:pointer;margin-top:8px}.rm:hover{color:#ef4444}
+    .sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:sticky;top:76px;height:max-content}.sum h3{margin-bottom:12px}
+    .row{display:flex;justify-content:space-between;color:var(--muted);margin:8px 0}.total{display:flex;justify-content:space-between;padding-top:12px;border-top:1px dashed var(--line);font-size:1.08rem;font-weight:800}
+    .btn{width:100%;margin-top:12px;padding:12px;border:none;border-radius:11px;background:linear-gradient(120deg,var(--brand),var(--brand-dk));color:#fff;font-weight:700;cursor:pointer}
+    .btn:disabled{background:#b7c5d8;cursor:not-allowed}
+    .ghost{display:block;text-align:center;margin-top:9px;color:var(--muted);text-decoration:none;font-size:.9rem}
+    .empty{text-align:center;background:#fff;border:1px dashed var(--line);border-radius:16px;padding:44px;color:var(--muted)}
+    .alert{display:flex;align-items:center;gap:10px;margin:14px 0;padding:12px 14px;border-radius:12px;font-weight:700;font-size:.9rem}
+    .alert-error{background:#fff1f2;border:1px solid #fecdd3;color:#be123c}
+    .similar-section{margin-top:18px;background:linear-gradient(180deg,#fff,#fff8f2);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(18,36,59,.06)}
+    .similar-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .similar-kicker{color:var(--brand);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+    .similar-title{font-size:1.12rem;font-weight:800;margin-top:3px}
+    .similar-sub{color:var(--muted);font-size:.86rem;margin-top:3px}
+    .similar-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+    .similar-card{display:block;background:#fff;border:1px solid #e7edf5;border-radius:15px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .16s,box-shadow .16s,border-color .16s}
+    .similar-card:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(249,115,22,.13);border-color:#fed7aa}
+    .similar-img{height:126px;background:#f7fafc;display:flex;align-items:center;justify-content:center;color:#a7b3c4;font-size:1.75rem;overflow:hidden}
+    .similar-img img{width:100%;height:100%;object-fit:cover}
+    .similar-body{padding:11px}
+    .similar-type{color:var(--brand);font-size:.68rem;font-weight:800;text-transform:uppercase;margin-bottom:5px}
+    .similar-name{font-weight:800;font-size:.86rem;line-height:1.35;min-height:38px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .similar-meta{color:var(--muted);font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
+    .similar-price{color:var(--brand);font-weight:900;margin-top:8px}
+    .similar-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#9a3412;background:#fff0e7;border-radius:999px;padding:5px 9px;font-size:.75rem;font-weight:800}
+    @media(max-width:920px){.layout{grid-template-columns:1fr}.sum{position:static}.similar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:540px){.similar-grid{grid-template-columns:1fr}.similar-head{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  {% include 'partials/shop_nav.html' with active_page='cart' %}
+  <main class="page">
+    <div class="hero"><h1>Gio hang cua ban</h1><p>Chon san pham muon mua truoc khi checkout.</p></div>
+    {% if cart_error %}
+    <div class="alert alert-error"><i class="fa-solid fa-circle-exclamation"></i> {{cart_error}}</div>
+    {% endif %}
+    {% if cart_items %}
+    <div class="layout">
+      <section>
+        <div class="toolbar">
+          <label><input id="selectAll" class="pick" type="checkbox"> Chon tat ca</label>
+          <div id="selectedInfo" style="color:var(--muted);font-size:.9rem">0 san pham duoc chon</div>
+        </div>
+        {% for item in cart_items %}
+        <article class="item" data-product-id="{{item.product_id}}" data-subtotal="{{item.subtotal}}">
+          <input class="pick js-item" type="checkbox" checked>
+          <div class="img">{% if item.image_url %}<img src="{{item.image_url}}" alt="{{item.name}}">{% else %}<i class="fa-solid fa-box"></i>{% endif %}</div>
+          <div>
+            <div class="name">{{item.name}}</div>
+            <div class="price">Don gia: {{ item.price|vnd }}</div>
+            <div class="qty"><button onclick="updateQty('{{item.product_id}}', {{item.quantity}}-1)">-</button><span>{{item.quantity}}</span><button onclick="updateQty('{{item.product_id}}', {{item.quantity}}+1)">+</button></div>
+          </div>
+          <div class="right"><div class="sub">{{ item.subtotal|vnd }}</div><button class="rm" onclick="removeItem('{{item.product_id}}')"><i class="fa-regular fa-trash-can"></i> Xoa</button></div>
+        </article>
+        {% endfor %}
+      </section>
+      <aside class="sum">
+        <h3>Tong ket don hang</h3>
+        <div class="row"><span>Tong trong gio</span><span>{{ total|vnd }}</span></div>
+        <div class="row"><span>Dang chon</span><span id="selectedCount">0</span></div>
+        <div class="total"><span>Tam tinh</span><span id="selectedTotal">0 VND</span></div>
+        <button id="btnCheckout" class="btn" onclick="goCheckout()">Checkout san pham da chon</button>
+        <a class="ghost" href="/">← Tiep tuc mua sam</a>
+      </aside>
+    </div>
+    {% if similar_products %}
+    <section class="similar-section">
+      <div class="similar-head">
+        <div>
+          <div class="similar-kicker">Gợi ý thêm</div>
+          <div class="similar-title">Sản phẩm tương tự</div>
+          <div class="similar-sub">Dựa trên thể loại, thương hiệu, tác giả hoặc tên sản phẩm trong giỏ hàng.</div>
+        </div>
+      </div>
+      <div class="similar-grid">
+        {% for sp in similar_products %}
+        <a class="similar-card" href="/products/{{sp.id}}/">
+          <div class="similar-img">
+            {% if sp.image_url %}<img src="{{sp.image_url}}" alt="{{sp.name}}">{% else %}<i class="fa-solid fa-box-open"></i>{% endif %}
+          </div>
+          <div class="similar-body">
+            <div class="similar-type">{{sp.category_display|default:"Sản phẩm"}}</div>
+            <div class="similar-name">{{sp.name}}</div>
+            <div class="similar-meta">
+              {% if sp.brand_display %}{{sp.brand_display}}{% elif sp.author_display %}{{sp.author_display}}{% else %}Còn {{sp.stock|default:0}} sản phẩm{% endif %}
+            </div>
+            <div class="similar-price">{{ sp.price|vnd }}</div>
+            <span class="similar-link">Xem chi tiết <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+    {% else %}
+      <div class="empty"><h3>Gio hang trong</h3><p>Hay them san pham vao gio truoc.</p></div>
+    {% endif %}
+  </main>
+<script>
+const SELECT_KEY='cart_selected_product_ids_v1';
+
+function getSelectedSet(){
+  try{
+    const raw=sessionStorage.getItem(SELECT_KEY);
+    if(!raw){return null;}
+    const arr=JSON.parse(raw);
+    return new Set(Array.isArray(arr)?arr:[]);
+  }catch(e){return null;}
+}
+function saveSelectedSet(){
+  const ids=[...document.querySelectorAll('.item')].filter(i=>i.querySelector('.js-item').checked).map(i=>i.dataset.productId);
+  sessionStorage.setItem(SELECT_KEY,JSON.stringify(ids));
+}
+function applySavedSelection(){
+  const saved=getSelectedSet();
+  const items=[...document.querySelectorAll('.item')];
+  if(!items.length){sessionStorage.removeItem(SELECT_KEY);return;}
+  if(saved===null){
+    items.forEach(i=>i.querySelector('.js-item').checked=true);
+    saveSelectedSet();
+    return;
+  }
+  items.forEach(i=>{
+    i.querySelector('.js-item').checked=saved.has(i.dataset.productId);
+  });
+}
+
+function updateQty(pid, qty){
+  if(qty<1){removeItem(pid);return;}
+  saveSelectedSet();
+  fetch('/cart/update/',{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':'{{csrf_token}}'},body:JSON.stringify({product_id:pid,quantity:qty})}).then(()=>location.reload());
+}
+function removeItem(pid){
+  saveSelectedSet();
+  fetch('/cart/remove/',{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':'{{csrf_token}}'},body:JSON.stringify({product_id:pid})}).then(()=>location.reload());
+}
+
+function recalc(){
+  const items=[...document.querySelectorAll('.item')];
+  const checked=items.filter(i=>i.querySelector('.js-item').checked);
+  const cnt=checked.length;
+  const total=checked.reduce((s,i)=>s+parseFloat(i.dataset.subtotal||0),0);
+  document.getElementById('selectedInfo').textContent=`${cnt} san pham duoc chon`;
+  document.getElementById('selectedCount').textContent=cnt;
+  document.getElementById('selectedTotal').textContent=total.toLocaleString('vi-VN',{maximumFractionDigits:0})+' VND';
+  document.getElementById('btnCheckout').disabled=cnt===0;
+  const all=document.getElementById('selectAll');
+  all.checked = items.length>0 && cnt===items.length;
+  saveSelectedSet();
+}
+
+function goCheckout(){
+  const checked=[...document.querySelectorAll('.item')].filter(i=>i.querySelector('.js-item').checked);
+  if(!checked.length){return;}
+  const qs=checked.map(i=>'selected='+encodeURIComponent(i.dataset.productId)).join('&');
+  window.location.href='/checkout/?'+qs;
+}
+
+document.getElementById('selectAll')?.addEventListener('change',e=>{
+  document.querySelectorAll('.js-item').forEach(cb=>cb.checked=e.target.checked);
+  recalc();
+});
+document.querySelectorAll('.js-item').forEach(cb=>cb.addEventListener('change',recalc));
+applySavedSelection();
+recalc();
+</script>
+</body>
+</html>

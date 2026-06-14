@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>QuickMall - Staff Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{--or:#F97316;--or-dk:#EA580C;--ink:#111827;--muted:#6B7280;--line:#E5E7EB;--bg:#F6F7F9;--panel:#fff;--green:#10B981;--amber:#F59E0B;--red:#EF4444;--blue:#2563EB;}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink)}
+    a{text-decoration:none;color:inherit}
+    .app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}
+    .side{background:#fff;border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh}
+    .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;border-bottom:1px solid var(--line);margin-bottom:16px}
+    .logo{width:38px;height:38px;border-radius:8px;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:800}
+    .brand-name{font-weight:800;font-size:1rem}.brand-sub{font-size:.74rem;color:var(--muted);margin-top:2px}
+    .nav{display:flex;flex-direction:column;gap:6px}
+    .nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#374151;font-weight:650;font-size:.9rem}
+    .nav a:hover,.nav a.active{background:#FFF7ED;color:var(--or)}
+    .main{min-width:0}
+    .top{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10}
+    .top-title{font-size:.86rem;color:var(--muted)}.user{display:flex;align-items:center;gap:10px;color:#374151;font-size:.9rem}
+    .role{background:#FFF7ED;color:var(--or-dk);font-size:.72rem;font-weight:800;padding:3px 8px;border-radius:999px;text-transform:uppercase}
+    .btn{border:1px solid var(--line);background:#fff;color:#374151;border-radius:8px;padding:9px 13px;font-weight:750;font-size:.86rem;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+    .btn.primary{background:var(--or);border-color:var(--or);color:#fff}.btn.primary:hover{background:var(--or-dk)}
+    .content{max-width:1180px;margin:0 auto;padding:28px}
+    .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+    h1{font-size:1.45rem;line-height:1.2}.hint{color:var(--muted);font-size:.9rem;margin-top:5px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+    .stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;align-items:center;gap:13px}
+    .sicon{width:42px;height:42px;border-radius:8px;display:grid;place-items:center;font-size:1rem}
+    .sicon.orange{background:#FFF7ED;color:var(--or)}.sicon.blue{background:#EFF6FF;color:var(--blue)}.sicon.green{background:#ECFDF5;color:var(--green)}.sicon.red{background:#FEF2F2;color:var(--red)}
+    .snum{font-size:1.45rem;font-weight:850}.slbl{font-size:.78rem;color:var(--muted);margin-top:2px}
+    .grid{display:grid;grid-template-columns:1.3fr .9fr;gap:18px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+    .panel-h{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+    .panel-title{font-weight:800}.panel-body{padding:10px 18px 18px}
+    .stock-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F3F4F6}
+    .stock-row:last-child{border-bottom:none}.pname{font-weight:650;font-size:.9rem}.stock{color:#B45309;font-weight:850;font-size:.84rem}
+    .empty{color:var(--muted);font-size:.9rem;padding:12px 0}
+    .actions{display:grid;gap:10px}.actions .btn{justify-content:center;width:100%}
+    .footer{text-align:center;color:#9CA3AF;font-size:.8rem;padding:24px}
+    @media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.top{position:static}.stats,.grid{grid-template-columns:1fr}.content{padding:18px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a href="/" class="brand">
+      <div class="logo">Q</div>
+      <div><div class="brand-name">QuickMall</div><div class="brand-sub">Ecommerce Ops</div></div>
+    </a>
+    <nav class="nav">
+      <a href="/staff/" class="active"><i class="fas fa-chart-line"></i> Tổng quan</a>
+      <a href="/staff/products/"><i class="fas fa-boxes-stacked"></i> Sản phẩm</a>
+      <a href="/staff/products/new/"><i class="fas fa-circle-plus"></i> Thêm sản phẩm</a>
+      <a href="/orders/new/"><i class="fas fa-file-invoice"></i> Tạo đơn hàng</a>
+      <a href="/"><i class="fas fa-store"></i> Cửa hàng</a>
+      {% if role == 'admin' %}<a href="/dashboard/"><i class="fas fa-shield-halved"></i> Admin</a>{% endif %}
+    </nav>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div class="top-title">Bảng điều khiển nhân viên</div>
+      <div class="user">
+        <i class="fas fa-user-shield"></i> {{user.username}} <span class="role">{{role}}</span>
+        <a class="btn primary" href="/logout/"><i class="fas fa-right-from-bracket"></i> Đăng xuất</a>
+      </div>
+    </header>
+    <section class="content">
+      <div class="page-head">
+        <div>
+          <h1>Tổng quan vận hành</h1>
+          <p class="hint">Theo dõi tồn kho, sản phẩm và các tác vụ quản lý nhanh.</p>
+        </div>
+        <a href="/staff/products/new/" class="btn primary"><i class="fas fa-plus"></i> Thêm sản phẩm</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="sicon orange"><i class="fas fa-box"></i></div><div><div class="snum">{{stats.total_products}}</div><div class="slbl">Tổng sản phẩm</div></div></div>
+        <div class="stat"><div class="sicon blue"><i class="fas fa-warehouse"></i></div><div><div class="snum">{{stats.total_stock}}</div><div class="slbl">Tồn kho</div></div></div>
+        <div class="stat"><div class="sicon green"><i class="fas fa-bag-shopping"></i></div><div><div class="snum">{{stats.total_sold}}</div><div class="slbl">Đã bán</div></div></div>
+        <div class="stat"><div class="sicon red"><i class="fas fa-triangle-exclamation"></i></div><div><div class="snum">{{stats.low_stock|length}}</div><div class="slbl">Sắp hết hàng</div></div></div>
+      </div>
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-h"><div class="panel-title">Cảnh báo tồn kho</div><span class="role">Stock</span></div>
+          <div class="panel-body">
+            {% if stats.low_stock %}
+              {% for p in stats.low_stock %}
+              <div class="stock-row">
+                <div class="pname">{{p.name}}</div>
+                <div class="stock">{{p.stock}} còn lại</div>
+              </div>
+              {% endfor %}
+            {% else %}
+              <div class="empty">Tất cả sản phẩm còn đủ hàng.</div>
+            {% endif %}
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-h"><div class="panel-title">Thao tác nhanh</div></div>
+          <div class="panel-body actions">
+            <a href="/staff/products/" class="btn primary"><i class="fas fa-boxes-stacked"></i> Quản lý sản phẩm</a>
+            <a href="/staff/products/new/" class="btn"><i class="fas fa-circle-plus"></i> Thêm sản phẩm mới</a>
+            <a href="/orders/new/" class="btn"><i class="fas fa-file-invoice"></i> Tạo đơn hàng</a>
+            <a href="/" class="btn"><i class="fas fa-store"></i> Xem cửa hàng</a>
+          </div>
+        </section>
+      </div>
+    </section>
+    <div class="footer">&copy; 2024 QuickMall - Staff Console</div>
+  </main>
+</div>
+</body>
+</html>

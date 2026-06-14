@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>QuickMall - Thêm sản phẩm mới</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{--or:#F97316;--or-dk:#EA580C;--ink:#111827;--muted:#6B7280;--line:#E5E7EB;--bg:#F6F7F9;--green:#10B981;--red:#EF4444;--blue:#2563EB}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink)}
+    a{text-decoration:none;color:inherit}
+    .app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}
+    .side{background:#fff;border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh}
+    .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;border-bottom:1px solid var(--line);margin-bottom:16px}
+    .logo{width:38px;height:38px;border-radius:8px;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:800}
+    .brand-name{font-weight:800;font-size:1rem}.brand-sub{font-size:.74rem;color:var(--muted);margin-top:2px}
+    .nav{display:flex;flex-direction:column;gap:6px}
+    .nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#374151;font-weight:650;font-size:.9rem}
+    .nav a:hover,.nav a.active{background:#FFF7ED;color:var(--or)}
+    .main{min-width:0}
+    .top{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10}
+    .top-title{font-size:.86rem;color:var(--muted)}
+    .user{display:flex;align-items:center;gap:10px;color:#374151;font-size:.9rem}
+    .role{background:#FFF7ED;color:var(--or-dk);font-size:.72rem;font-weight:800;padding:3px 8px;border-radius:999px;text-transform:uppercase}
+    .btn{border:1px solid var(--line);background:#fff;color:#374151;border-radius:8px;padding:9px 13px;font-weight:750;font-size:.86rem;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+    .btn.primary{background:var(--or);border-color:var(--or);color:#fff}.btn.primary:hover{background:var(--or-dk)}
+    .content{max-width:1080px;margin:0 auto;padding:28px}
+    .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+    h1{font-size:1.45rem;line-height:1.2}.hint{color:var(--muted);font-size:.9rem;margin-top:5px}
+    .alert{border:1px solid #FECACA;background:#FEF2F2;color:#991B1B;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-weight:650;font-size:.88rem}
+    .create-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 12px 28px rgba(15,23,42,.04)}
+    .panel-h{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .panel-title{font-weight:800}.panel-sub{font-size:.78rem;color:var(--muted);margin-top:2px}
+    .panel-body{padding:18px}
+    .type-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+    .type-tab{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 8px;font-weight:800;color:#4B5563;cursor:pointer}
+    .type-tab.active{border-color:var(--or);background:#FFF7ED;color:var(--or)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .span-2{grid-column:span 2}
+    .form-group{display:flex;flex-direction:column;gap:6px}
+    .form-label{font-size:.74rem;font-weight:800;color:#4B5563;text-transform:uppercase}
+    .form-input{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 11px;font-family:inherit;font-size:.88rem;outline:none;background:#fff}
+    .form-input:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(249,115,22,.12)}
+    textarea.form-input{resize:vertical;min-height:84px}
+    .extra-fields{display:none}.extra-fields.show{display:grid}
+    .form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+    .guide{display:grid;gap:12px}
+    .guide-card{background:linear-gradient(135deg,#FFF7ED,#fff);border:1px solid #FED7AA;border-radius:10px;padding:16px}
+    .guide-icon{width:42px;height:42px;border-radius:10px;background:var(--or);color:#fff;display:grid;place-items:center;margin-bottom:12px}
+    .guide h3{font-size:1rem;margin-bottom:6px}.guide p{color:var(--muted);font-size:.86rem;line-height:1.5}
+    .checklist{display:grid;gap:9px;margin-top:12px}
+    .check{display:flex;gap:8px;align-items:flex-start;color:#374151;font-size:.86rem}
+    .check i{color:var(--green);margin-top:2px}
+    .footer{text-align:center;color:#9CA3AF;font-size:.8rem;padding:24px}
+    @media(max-width:940px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.top{position:static}.create-layout,.form-grid{grid-template-columns:1fr}.span-2{grid-column:auto}.content{padding:18px}.page-head{align-items:flex-start;flex-direction:column}.type-tabs{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a href="/" class="brand">
+      <div class="logo">Q</div>
+      <div><div class="brand-name">QuickMall</div><div class="brand-sub">Ecommerce Ops</div></div>
+    </a>
+    <nav class="nav">
+      <a href="/staff/"><i class="fas fa-chart-line"></i> Tổng quan</a>
+      <a href="/staff/products/"><i class="fas fa-boxes-stacked"></i> Danh sách sản phẩm</a>
+      <a href="/staff/products/new/" class="active"><i class="fas fa-circle-plus"></i> Thêm sản phẩm</a>
+      <a href="/orders/new/"><i class="fas fa-file-invoice"></i> Tạo đơn hàng</a>
+      <a href="/"><i class="fas fa-store"></i> Cửa hàng</a>
+      {% if role == 'admin' %}<a href="/dashboard/"><i class="fas fa-shield-halved"></i> Admin</a>{% endif %}
+    </nav>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div class="top-title">Tạo sản phẩm mới cho cửa hàng</div>
+      <div class="user">
+        <i class="fas fa-user-shield"></i> {{user.username}} <span class="role">{{role}}</span>
+        <a class="btn primary" href="/logout/"><i class="fas fa-right-from-bracket"></i> Đăng xuất</a>
+      </div>
+    </header>
+    <section class="content">
+      <div class="page-head">
+        <div>
+          <h1>Thêm sản phẩm mới</h1>
+          <p class="hint">Chọn đúng loại sản phẩm để hệ thống gửi dữ liệu khớp model catalog.</p>
+        </div>
+        <a class="btn" href="/staff/products/"><i class="fas fa-arrow-left"></i> Quay lại danh sách</a>
+      </div>
+      {% if message %}<div class="alert"><i class="fas fa-triangle-exclamation"></i> {{message}}</div>{% endif %}
+      <div class="create-layout">
+        <section class="panel">
+          <div class="panel-h">
+            <div><div class="panel-title">Thông tin sản phẩm</div><div class="panel-sub">Các trường nâng cao sẽ đổi theo loại sản phẩm</div></div>
+          </div>
+          <div class="panel-body">
+            <div class="type-tabs">
+              <button type="button" class="type-tab {% if selected_type == 'book' %}active{% endif %}" onclick="setType(this,'book')"><i class="fas fa-book"></i> Sách</button>
+              <button type="button" class="type-tab {% if selected_type == 'electronic' %}active{% endif %}" onclick="setType(this,'electronic')"><i class="fas fa-microchip"></i> Điện tử</button>
+              <button type="button" class="type-tab {% if selected_type == 'fashion' %}active{% endif %}" onclick="setType(this,'fashion')"><i class="fas fa-shirt"></i> Thời trang</button>
+            </div>
+            <form method="POST">{% csrf_token %}
+              <input type="hidden" name="product_type" id="product_type" value="{{selected_type|default:'book'}}">
+              <div class="form-grid">
+                <div class="form-group span-2"><label class="form-label">Tên sản phẩm *</label><input name="name" class="form-input" required placeholder="Nhập tên sản phẩm" value='{{form.name|default:""}}'></div>
+                <div class="form-group"><label class="form-label">Giá (VND) *</label><input name="price" type="number" step="1000" class="form-input" required placeholder="0" value='{{form.price|default:""}}'></div>
+                <div class="form-group"><label class="form-label">Tồn kho</label><input name="stock" type="number" class="form-input" placeholder="0" value='{{form.stock|default:"0"}}'></div>
+                <div class="form-group span-2">
+                  <label class="form-label">Danh mục</label>
+                  <select name="category" class="form-input">
+                    <option value="">Không chọn</option>
+                    {% for c in categories %}<option value="{{c.id}}">{{c.name}}</option>{% endfor %}
+                  </select>
+                </div>
+                <div class="form-group span-2"><label class="form-label">Mô tả</label><textarea name="description" class="form-input" rows="2" placeholder="Mô tả ngắn cho sản phẩm">{{form.description|default:""}}</textarea></div>
+                <div class="form-group span-2"><label class="form-label">Ảnh (URL)</label><input name="image_url" class="form-input" placeholder="https://..." value='{{form.image_url|default:""}}'></div>
+                <div class="form-group span-2"><label class="form-label">Tags</label><input name="tags" class="form-input" placeholder="laptop, sale, bestseller" value='{{form.tags|default:""}}'></div>
+              </div>
+              <div id="book-fields" class="form-grid extra-fields {% if selected_type == 'book' %}show{% endif %}" style="margin-top:12px">
+                <div class="form-group"><label class="form-label">Tác giả</label><input name="author" class="form-input" placeholder="Tên tác giả" value='{{form.author|default:""}}'></div>
+                <div class="form-group"><label class="form-label">Nhà xuất bản</label><input name="publisher" class="form-input" placeholder="NXB" value='{{form.publisher|default:""}}'></div>
+                <div class="form-group"><label class="form-label">ISBN</label><input name="isbn" class="form-input" placeholder="ISBN" value='{{form.isbn|default:""}}'></div>
+                <div class="form-group"><label class="form-label">Số trang</label><input name="pages" type="number" class="form-input" value='{{form.pages|default:""}}'></div>
+                <div class="form-group"><label class="form-label">Ngôn ngữ</label><input name="language" class="form-input" value='{{form.language|default:"Vietnamese"}}'></div>
+                <div class="form-group"><label class="form-label">Năm xuất bản</label><input name="publish_year" type="number" class="form-input" placeholder="2024" value='{{form.publish_year|default:""}}'></div>
+              </div>
+              <div id="electronic-fields" class="form-grid extra-fields {% if selected_type == 'electronic' %}show{% endif %}" style="margin-top:12px">
+                <div class="form-group"><label class="form-label">Thương hiệu</label><input name="brand" class="form-input" placeholder="Samsung, Apple..." value='{{form.brand|default:""}}'></div>
+                <div class="form-group"><label class="form-label">Mã model</label><input name="model_number" class="form-input" value='{{form.model_number|default:""}}'></div>
+                <div class="form-group span-2"><label class="form-label">Thông số kỹ thuật</label><textarea name="specs" class="form-input" rows="2">{{form.specs|default:""}}</textarea></div>
+              </div>
+              <div id="fashion-fields" class="form-grid extra-fields {% if selected_type == 'fashion' %}show{% endif %}" style="margin-top:12px">
+                <div class="form-group"><label class="form-label">Thương hiệu</label><input name="brand" class="form-input" placeholder="Nike, Adidas..." value='{{form.brand|default:""}}'></div>
+                <div class="form-group"><label class="form-label">Kích cỡ</label><input name="sizes" class="form-input" placeholder="S,M,L,XL" value='{{form.sizes|default:""}}'></div>
+                <div class="form-group"><label class="form-label">Màu sắc</label><input name="colors" class="form-input" placeholder="Đỏ, Xanh..." value='{{form.colors|default:""}}'></div>
+                <div class="form-group"><label class="form-label">Chất liệu</label><input name="material" class="form-input" placeholder="Cotton, Polyester..." value='{{form.material|default:""}}'></div>
+              </div>
+              <div class="form-actions">
+                <a href="/staff/products/" class="btn"><i class="fas fa-xmark"></i> Hủy</a>
+                <button type="submit" class="btn primary"><i class="fas fa-plus"></i> Thêm sản phẩm</button>
+              </div>
+            </form>
+          </div>
+        </section>
+        <aside class="guide">
+          <div class="guide-card">
+            <div class="guide-icon"><i class="fas fa-clipboard-check"></i></div>
+            <h3>Checklist trước khi lưu</h3>
+            <p>Thông tin càng đầy đủ thì trang mua sắm hiển thị càng ổn định và dễ lọc theo danh mục.</p>
+            <div class="checklist">
+              <div class="check"><i class="fas fa-check-circle"></i><span>Có tên, giá và tồn kho rõ ràng.</span></div>
+              <div class="check"><i class="fas fa-check-circle"></i><span>Ảnh dùng URL hợp lệ để hiển thị ngoài cửa hàng.</span></div>
+              <div class="check"><i class="fas fa-check-circle"></i><span>Chọn đúng loại: Sách, Điện tử hoặc Thời trang.</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <div class="footer">&copy; 2024 QuickMall - Staff Console</div>
+  </main>
+</div>
+<script>
+const types={book:'book-fields',electronic:'electronic-fields',fashion:'fashion-fields'};
+function setType(button,type){
+  document.querySelectorAll('.type-tab').forEach(t=>t.classList.remove('active'));
+  button.classList.add('active');
+  document.getElementById('product_type').value=type;
+  Object.values(types).forEach(id=>document.getElementById(id)?.classList.remove('show'));
+  document.getElementById(types[type])?.classList.add('show');
+}
+</script>
+</body>
+</html>

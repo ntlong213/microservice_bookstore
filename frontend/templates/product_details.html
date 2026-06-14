@@ -1,0 +1,307 @@
+﻿{% load currency %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>QuickMall — Chi tiết sản phẩm</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  {% include 'partials/shop_nav_styles.html' %}
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Inter',sans-serif;background:#F3F4F6;color:#111827;}
+    a{text-decoration:none;color:inherit;}
+    .navbar{background:#fff;border-bottom:1px solid #E5E7EB;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+    .nav-inner{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;height:60px;}
+    .nav-brand{display:flex;align-items:center;gap:9px;margin-right:36px;}
+    .nav-logo{width:34px;height:34px;background:#F97316;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1rem;}
+    .nav-name{font-weight:700;font-size:1.1rem;color:#111827;}
+    .nav-links{display:flex;gap:2px;flex:1;}
+    .nav-link{padding:7px 14px;border-radius:8px;color:#374151;font-weight:500;font-size:.9rem;transition:background .15s;display:flex;align-items:center;gap:6px;}
+    .nav-link:hover,.nav-link.active{background:#FFF7ED;color:#F97316;}
+    .nav-right{display:flex;align-items:center;gap:10px;}
+    .nav-user{color:#6B7280;font-size:.85rem;display:flex;align-items:center;gap:5px;}
+    .btn-n{padding:7px 16px;border-radius:8px;font-weight:600;font-size:.85rem;transition:background .15s;display:inline-block;}
+    .btn-orange{background:#F97316;color:#fff;}.btn-orange:hover{background:#EA580C;}
+    .footer{background:#fff;border-top:1px solid #E5E7EB;padding:20px;text-align:center;color:#9CA3AF;font-size:.83rem;margin-top:40px;}
+
+    .pd-wrap{max-width:1100px;margin:32px auto;padding:0 24px;display:flex;gap:32px;align-items:flex-start;}
+    .pd-img{flex:0 0 380px;background:#F9FAFB;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;height:360px;font-size:5rem;color:#D1D5DB;}
+    .pd-img img{width:100%;height:360px;object-fit:cover;}
+    .pd-info{flex:1;}
+    .pd-type{font-size:.78rem;color:#F97316;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+    .pd-name{font-size:1.7rem;font-weight:800;color:#111827;margin-bottom:12px;line-height:1.25;}
+    .pd-price{font-size:2rem;font-weight:800;color:#F97316;margin-bottom:16px;}
+    .pd-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+    .pd-meta-item{background:#F9FAFB;border-radius:10px;padding:10px 14px;}
+    .pd-meta-label{font-size:.73rem;color:#9CA3AF;font-weight:600;text-transform:uppercase;margin-bottom:3px;}
+    .pd-meta-val{font-size:.9rem;font-weight:600;color:#374151;}
+    .pd-desc{color:#6B7280;font-size:.92rem;line-height:1.7;margin-bottom:24px;padding:16px;background:#F9FAFB;border-radius:10px;}
+    .qty-row{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+    .qty-ctrl{display:flex;align-items:center;border:1.5px solid #E5E7EB;border-radius:10px;overflow:hidden;}
+    .qty-ctrl button{background:#F9FAFB;border:none;width:40px;height:40px;font-size:1.1rem;cursor:pointer;color:#374151;transition:background .15s;}
+    .qty-ctrl button:hover{background:#F97316;color:#fff;}
+    .qty-ctrl input{width:56px;border:none;text-align:center;font-size:1rem;font-weight:600;font-family:inherit;outline:none;height:40px;}
+    .btn-add{background:#F97316;color:#fff;border:none;border-radius:10px;padding:12px 28px;font-size:1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .15s;}
+    .btn-add:hover{background:#EA580C;}
+    .stock-info{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:99px;font-size:.82rem;font-weight:600;margin-bottom:16px;}
+    .s-ok{background:#D1FAE5;color:#065F46;}.s-low{background:#FEF3C7;color:#92400E;}.s-no{background:#FEE2E2;color:#991B1B;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;color:#6B7280;font-size:.88rem;padding:6px 0;margin-bottom:16px;max-width:1100px;margin-left:auto;margin-right:auto;padding-left:24px;}
+    .back-link:hover{color:#F97316;}
+
+    .review-wrap{max-width:1100px;margin:0 auto 40px;padding:0 24px;}
+    .review-section-title{font-size:1.2rem;font-weight:700;color:#111827;margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+    .rating-summary{background:#fff;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.07);padding:24px 28px;display:flex;gap:36px;align-items:center;margin-bottom:24px;}
+    .rating-big{text-align:center;flex:0 0 120px;}
+    .rating-big-num{font-size:3.2rem;font-weight:800;color:#F97316;line-height:1;}
+    .rating-big-stars{color:#F59E0B;font-size:1.1rem;margin:6px 0;}
+    .rating-big-count{font-size:.82rem;color:#9CA3AF;}
+    .rating-bars{flex:1;}
+    .rating-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+    .rating-bar-label{font-size:.8rem;color:#6B7280;width:32px;text-align:right;flex-shrink:0;}
+    .rating-bar-track{flex:1;height:8px;background:#F3F4F6;border-radius:99px;overflow:hidden;}
+    .rating-bar-fill{height:100%;background:#F59E0B;border-radius:99px;transition:width .4s;}
+    .rating-bar-cnt{font-size:.8rem;color:#9CA3AF;width:24px;flex-shrink:0;}
+    .review-form-card{background:#fff;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.07);padding:24px 28px;margin-bottom:24px;}
+    .review-form-title{font-size:1rem;font-weight:700;color:#111827;margin-bottom:16px;}
+    .star-picker{display:flex;gap:6px;margin-bottom:16px;flex-direction:row-reverse;justify-content:flex-end;}
+    .star-picker input[type=radio]{display:none;}
+    .star-picker label{font-size:1.8rem;color:#D1D5DB;cursor:pointer;transition:color .15s;line-height:1;}
+    .star-picker input[type=radio]:checked ~ label,.star-picker label:hover,.star-picker label:hover ~ label{color:#F59E0B;}
+    .review-textarea{width:100%;padding:12px 14px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:.9rem;font-family:inherit;outline:none;resize:vertical;min-height:90px;transition:border .2s;}
+    .review-textarea:focus{border-color:#F97316;box-shadow:0 0 0 3px rgba(249,115,22,.1);}
+    .comment-card{background:#fff;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.07);padding:20px 24px;margin-bottom:16px;}
+    .comment-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+    .comment-avatar{width:38px;height:38px;border-radius:50%;background:#FFF7ED;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;color:#F97316;flex-shrink:0;}
+    .comment-meta{flex:1;}
+    .comment-user{font-weight:700;font-size:.92rem;color:#111827;}
+    .comment-date{font-size:.78rem;color:#9CA3AF;margin-top:1px;}
+    .comment-stars{color:#F59E0B;font-size:.9rem;margin-left:auto;}
+    .comment-body{font-size:.9rem;color:#374151;line-height:1.65;}
+    .role-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:.7rem;font-weight:700;margin-left:6px;}
+    .role-staff{background:#DBEAFE;color:#1E40AF;}
+    .role-admin{background:#EDE9FE;color:#5B21B6;}
+    .replies{margin-top:14px;border-left:3px solid #FED7AA;padding-left:18px;display:flex;flex-direction:column;gap:12px;}
+    .reply-card{background:#FFF7ED;border-radius:10px;padding:14px 16px;}
+    .reply-header{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+    .reply-avatar{width:30px;height:30px;border-radius:50%;background:#F97316;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;color:#fff;flex-shrink:0;}
+    .reply-user{font-weight:700;font-size:.85rem;color:#374151;}
+    .reply-date{font-size:.75rem;color:#9CA3AF;margin-left:auto;}
+    .reply-body{font-size:.87rem;color:#374151;line-height:1.6;}
+    .no-reviews{text-align:center;padding:40px 0;color:#9CA3AF;}
+    .login-prompt{background:#FFF7ED;border:1px solid #FED7AA;border-radius:10px;padding:16px 20px;text-align:center;color:#92400E;font-size:.9rem;}
+    .login-prompt a{color:#F97316;font-weight:600;}
+    .similar-wrap{max-width:1100px;margin:0 auto 36px;padding:0 24px;}
+    .similar-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px;}
+    .similar-title{font-size:1.18rem;font-weight:800;color:#111827;display:flex;align-items:center;gap:8px;}
+    .similar-sub{color:#6B7280;font-size:.86rem;margin-top:4px;}
+    .similar-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+    .similar-card{background:#fff;border:1px solid #E5E7EB;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06);transition:transform .15s,box-shadow .15s,border-color .15s;}
+    .similar-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(249,115,22,.12);border-color:#FED7AA;}
+    .similar-img{height:132px;background:#F9FAFB;display:flex;align-items:center;justify-content:center;color:#D1D5DB;font-size:2rem;overflow:hidden;}
+    .similar-img img{width:100%;height:132px;object-fit:cover;}
+    .similar-body{padding:11px;}
+    .similar-type{font-size:.67rem;font-weight:800;color:#F97316;text-transform:uppercase;margin-bottom:5px;}
+    .similar-name{font-size:.86rem;font-weight:800;color:#111827;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px;}
+    .similar-meta{font-size:.75rem;color:#9CA3AF;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .similar-price{font-size:.95rem;font-weight:900;color:#F97316;margin-top:8px;}
+
+    @media(max-width:920px){
+      .pd-wrap{flex-direction:column;gap:20px;}
+      .pd-img{width:100%;flex:auto;height:300px;}
+      .pd-img img{height:300px;}
+      .pd-meta{grid-template-columns:1fr;}
+      .qty-row{flex-direction:column;align-items:flex-start;}
+      .similar-grid{grid-template-columns:repeat(2,1fr);}
+    }
+    @media(max-width:520px){.similar-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+{% include 'partials/shop_nav.html' with active_page='shop' %}
+
+<a href="/" class="back-link" style="display:flex;margin-top:20px;"><i class="fas fa-arrow-left"></i> Quay lại danh sách</a>
+
+{% if product %}
+<div class="pd-wrap">
+  <div class="pd-img">
+    {% if product.image_url %}<img src="{{product.image_url}}" alt="{{product.name}}">
+    {% else %}<i class="fas fa-{% if product.author %}book{% elif product.brand %}microchip{% else %}tag{% endif %}"></i>{% endif %}
+  </div>
+  <div class="pd-info">
+    <div class="pd-type">{{product.category_display|default:"Sản phẩm"}}</div>
+    <h1 class="pd-name">{{product.name}}</h1>
+    <div class="pd-price">{{ product.price|vnd }}</div>
+    <div class="stock-info {% if product.stock == 0 %}s-no{% elif product.stock < 5 %}s-low{% else %}s-ok{% endif %}">
+      <i class="fas fa-circle" style="font-size:.45rem;"></i>
+      {% if product.stock == 0 %}Hết hàng{% elif product.stock < 5 %}Còn {{product.stock}} sản phẩm{% else %}Còn hàng ({{product.stock}}){% endif %}
+    </div>
+
+    {% if product.description %}
+    <div class="pd-desc">{{product.description}}</div>{% endif %}
+
+    <div class="pd-meta">
+      <div class="pd-meta-item"><div class="pd-meta-label">Thể loại</div><div class="pd-meta-val">{{product.category_display|default:"Sản phẩm"}}</div></div>
+      {% if product.author_display %}<div class="pd-meta-item"><div class="pd-meta-label">Tác giả</div><div class="pd-meta-val">{{product.author_display}}</div></div>{% endif %}
+      {% if product.publisher_display %}<div class="pd-meta-item"><div class="pd-meta-label">NXB</div><div class="pd-meta-val">{{product.publisher_display}}</div></div>{% endif %}
+      {% if product.brand_display %}<div class="pd-meta-item"><div class="pd-meta-label">Thương hiệu</div><div class="pd-meta-val">{{product.brand_display}}</div></div>{% endif %}
+      {% if product.language %}<div class="pd-meta-item"><div class="pd-meta-label">Ngôn ngữ</div><div class="pd-meta-val">{{product.language}}</div></div>{% endif %}
+      {% if product.pages %}<div class="pd-meta-item"><div class="pd-meta-label">Số trang</div><div class="pd-meta-val">{{product.pages}}</div></div>{% endif %}
+      {% if product.publish_year %}<div class="pd-meta-item"><div class="pd-meta-label">Năm XB</div><div class="pd-meta-val">{{product.publish_year}}</div></div>{% endif %}
+    </div>
+
+    {% if product.stock > 0 %}
+    <form method="POST" action="/cart/add/">
+      {% csrf_token %}
+      <input type="hidden" name="product_id" value="{{product.id}}">
+      <div class="qty-row">
+        <div class="qty-ctrl">
+          <button type="button" onclick="adj(-1)">−</button>
+          <input type="number" name="quantity" id="qty" value="1" min="1" max="{{product.stock}}">
+          <button type="button" onclick="adj(1)">+</button>
+        </div>
+        <button type="submit" class="btn-add"><i class="fas fa-cart-plus"></i> Thêm vào giỏ</button>
+      </div>
+    </form>
+    {% else %}<button class="btn-add" disabled style="background:#D1D5DB;cursor:not-allowed;">Hết hàng</button>{% endif %}
+  </div>
+</div>
+{% if similar_products %}
+<section class="similar-wrap">
+  <div class="similar-head">
+    <div>
+      <div class="similar-title"><i class="fas fa-layer-group" style="color:#F97316;"></i> Sản phẩm tương tự</div>
+      <div class="similar-sub">Gợi ý theo cùng thể loại, thương hiệu, tác giả hoặc tên sản phẩm gần giống.</div>
+    </div>
+  </div>
+  <div class="similar-grid">
+    {% for sp in similar_products %}
+    <a class="similar-card" href="/products/{{sp.id}}/">
+      <div class="similar-img">
+        {% if sp.image_url %}<img src="{{sp.image_url}}" alt="{{sp.name}}">
+        {% else %}<i class="fas fa-{% if sp.discriminator == 'book' %}book{% elif sp.discriminator == 'electronic' %}microchip{% elif sp.discriminator == 'fashion' %}shirt{% else %}tag{% endif %}"></i>{% endif %}
+      </div>
+      <div class="similar-body">
+        <div class="similar-type">{{sp.category_display|default:"Sản phẩm"}}</div>
+        <div class="similar-name">{{sp.name}}</div>
+        <div class="similar-meta">
+          {% if sp.brand_display %}{{sp.brand_display}}{% elif sp.author_display %}{{sp.author_display}}{% else %}Còn {{sp.stock|default:0}} sản phẩm{% endif %}
+        </div>
+        <div class="similar-price">{{ sp.price|vnd }}</div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% else %}
+<div style="text-align:center;padding:60px;color:#9CA3AF;"><i class="fas fa-exclamation-circle" style="font-size:3rem;margin-bottom:16px;display:block;"></i>Không tìm thấy sản phẩm</div>
+{% endif %}
+
+{% if product %}
+<div class="review-wrap">
+  {% if comment_message %}
+  <div class="alert alert-success"><i class="fas fa-check-circle"></i> {{comment_message}}</div>
+  {% endif %}
+  {% if comment_error %}
+  <div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> {{comment_error}}</div>
+  {% endif %}
+
+  <div class="review-section-title"><i class="fas fa-star" style="color:#F59E0B;"></i> Đánh giá & Nhận xét</div>
+
+  {% if rating_data.review_count > 0 %}
+  <div class="rating-summary">
+    <div class="rating-big">
+      <div class="rating-big-num">{{rating_data.avg_rating}}</div>
+      <div class="rating-big-stars">
+        {% for i in "XXXXX" %}
+          {% if forloop.counter <= rating_data.avg_rating %}<i class="fas fa-star"></i>{% else %}<i class="far fa-star"></i>{% endif %}
+        {% endfor %}
+      </div>
+      <div class="rating-big-count">{{rating_data.review_count}} đánh giá</div>
+    </div>
+    <div class="rating-bars">
+      {% for bar in rating_data.bars %}
+      <div class="rating-bar-row">
+        <div class="rating-bar-label">{{bar.star}} <i class="fas fa-star" style="color:#F59E0B;font-size:.7rem;"></i></div>
+        <div class="rating-bar-track"><div class="rating-bar-fill" style="width:{{bar.percent}}%;"></div></div>
+        <div class="rating-bar-cnt">{{bar.count}}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if role == 'customer' %}
+  <div class="review-form-card">
+    <div class="review-form-title"><i class="fas fa-pencil-alt" style="color:#F97316;margin-right:6px;"></i>Viết đánh giá của bạn</div>
+    <form method="POST" action="/products/{{product.id}}/comment/">
+      {% csrf_token %}
+      <div style="margin-bottom:14px;">
+        <div style="font-size:.8rem;font-weight:600;color:#374151;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;">Số sao</div>
+        <div class="star-picker" id="starPicker">
+          <input type="radio" name="rating" id="s5" value="5"><label for="s5" title="5 sao">&#9733;</label>
+          <input type="radio" name="rating" id="s4" value="4"><label for="s4" title="4 sao">&#9733;</label>
+          <input type="radio" name="rating" id="s3" value="3"><label for="s3" title="3 sao">&#9733;</label>
+          <input type="radio" name="rating" id="s2" value="2"><label for="s2" title="2 sao">&#9733;</label>
+          <input type="radio" name="rating" id="s1" value="1"><label for="s1" title="1 sao">&#9733;</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nhận xét</label>
+        <textarea name="content" class="review-textarea" placeholder="Chia sẻ trải nghiệm của bạn về sản phẩm này..." required></textarea>
+      </div>
+      <div class="review-submit">
+        <button type="submit" class="btn-n btn-orange"><i class="fas fa-paper-plane"></i> Gửi đánh giá</button>
+      </div>
+    </form>
+  </div>
+  {% elif not role %}
+  <div class="login-prompt"><i class="fas fa-lock" style="margin-right:6px;"></i><a href="/login/">Đăng nhập</a> để viết đánh giá cho sản phẩm này.</div>
+  {% endif %}
+
+  <div class="comments-list" style="margin-top:24px;">
+    {% if comments %}
+      {% for c in comments %}
+      <div class="comment-card">
+        <div class="comment-header">
+          <div class="comment-avatar">{{c.username|slice:":1"|upper}}</div>
+          <div class="comment-meta">
+            <div class="comment-user">{{c.username}}{% if c.role == 'staff' %}<span class="role-badge role-staff">Staff</span>{% endif %}{% if c.role == 'admin' %}<span class="role-badge role-admin">Admin</span>{% endif %}</div>
+            <div class="comment-date">{{c.created_at|slice:":10"}}</div>
+          </div>
+          {% if c.rating %}
+          <div class="comment-stars">{% for i in "XXXXX" %}{% if forloop.counter <= c.rating %}<i class="fas fa-star"></i>{% else %}<i class="far fa-star"></i>{% endif %}{% endfor %}</div>
+          {% endif %}
+        </div>
+        <div class="comment-body">{{c.content}}</div>
+
+        {% if c.replies %}
+        <div class="replies">
+          {% for r in c.replies %}
+          <div class="reply-card">
+            <div class="reply-header">
+              <div class="reply-avatar"><i class="fas fa-headset"></i></div>
+              <div class="reply-user">{{r.username}}{% if r.role == 'staff' %}<span class="role-badge role-staff">Staff</span>{% endif %}{% if r.role == 'admin' %}<span class="role-badge role-admin">Admin</span>{% endif %}</div>
+              <div class="reply-date">{{r.created_at|slice:":10"}}</div>
+            </div>
+            <div class="reply-body">{{r.content}}</div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="no-reviews"><i class="far fa-comment-dots" style="font-size:2.5rem;margin-bottom:12px;display:block;"></i>Chưa có đánh giá nào. Hãy là người đầu tiên!</div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+<div class="footer">&copy; 2024 QuickMall — Mua nhanh, giá tốt, giao hàng liền tay</div>
+<script>
+function adj(d){const i=document.getElementById('qty');if(!i)return;i.value=Math.max(1,Math.min(parseInt(i.max)||99,(parseInt(i.value)||1)+d));}
+</script>
+</body></html>

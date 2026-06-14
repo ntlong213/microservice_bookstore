@@ -1,0 +1,45 @@
+<nav class="qm-navbar">
+  <div class="qm-nav-inner">
+    <div class="qm-nav-top">
+      <a href="/" class="qm-nav-brand">
+        <div class="qm-nav-logo">Q</div>
+        <div>
+          <div class="qm-nav-name">QuickMall</div>
+          <div class="qm-nav-sub">Mua nhanh, giá tốt, giao hàng liền tay</div>
+        </div>
+      </a>
+      <div class="qm-nav-search">
+        <input id="pageNavSearchInput" type="text" placeholder="Tìm sản phẩm, thương hiệu, danh mục...">
+        <button type="button" onclick="searchFromSharedNav()"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="qm-nav-right">
+        {% if user.username %}
+          <a class="qm-nav-user {% if active_page == 'profile' %}active{% endif %}" href="/profile/" title="Thông tin tài khoản">
+            <i class="fas fa-user-circle"></i> {{user.username}}
+          </a>
+        {% endif %}
+        {% if role %}
+          <a href="/logout/" class="qm-btn-n qm-btn-or">Đăng xuất</a>
+        {% else %}
+          <a href="/register/" class="qm-btn-n qm-btn-gray">Đăng ký</a>
+          <a href="/login/" class="qm-btn-n qm-btn-or">Đăng nhập</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="qm-nav-links">
+      <a href="/" class="qm-nav-link {% if active_page == 'shop' %}active{% endif %}"><i class="fas fa-store"></i> Mua sắm</a>
+      <a href="/cart/" class="qm-nav-link {% if active_page == 'cart' %}active{% endif %}"><i class="fas fa-shopping-cart"></i> Giỏ hàng{% if cart_count %}<span class="qm-nav-badge">{{cart_count}}</span>{% endif %}</a>
+      <a href="/orders/" class="qm-nav-link {% if active_page == 'orders' %}active{% endif %}"><i class="fas fa-box"></i> Đơn hàng</a>
+    </div>
+  </div>
+</nav>
+<script>
+function searchFromSharedNav(){
+  const input=document.getElementById('pageNavSearchInput');
+  const q=(input?.value||'').trim();
+  window.location.href=q?'/?q='+encodeURIComponent(q):'/';
+}
+document.getElementById('pageNavSearchInput')?.addEventListener('keydown',function(event){
+  if(event.key==='Enter') searchFromSharedNav();
+});
+</script>

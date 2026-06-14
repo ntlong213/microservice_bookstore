@@ -1,0 +1,2638 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickMall - Mua sắm</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --or: #F97316;
+      --or-dk: #EA580C;
+      --or-lt: #FFF7ED;
+      --g50: #F9FAFB;
+      --g100: #F3F4F6;
+      --g200: #E5E7EB;
+      --g300: #D1D5DB;
+      --g400: #9CA3AF;
+      --g500: #6B7280;
+      --g700: #374151;
+      --g900: #111827;
+      --blue: #3B82F6;
+      --blue-dk: #2563EB;
+      --blue-lt: #EFF6FF;
+      --blue-bd: #DBEAFE;
+      --green: #10B981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--g100);
+      color: var(--g900);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      z-index: 1100;
+      background: linear-gradient(135deg, #fb4c2a 0%, #f97316 65%, #ff8a3d 100%);
+      box-shadow: 0 10px 30px rgba(234, 88, 12, .3);
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 10px 20px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, .16);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .nav-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    .nav-sub {
+      font-size: .65rem;
+      color: rgba(255, 255, 255, .78);
+      font-weight: 400;
+    }
+
+    .nav-search {
+      flex: 0 1 560px;
+      max-width: 560px;
+      min-width: 280px;
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 10px;
+      overflow: visible;
+      border: 2px solid rgba(255, 255, 255, .36);
+      position: relative;
+    }
+
+    .nav-search input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 9px 12px;
+      font-size: .88rem;
+      color: #111827;
+    }
+
+    .nav-search>button {
+      border: none;
+      background: var(--or);
+      color: #fff;
+      height: 38px;
+      width: 44px;
+      cursor: pointer;
+      font-size: .95rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .nav-suggest {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1px solid rgba(229, 231, 235, .95);
+      border-radius: 14px;
+      box-shadow: 0 18px 42px rgba(17, 24, 39, .2);
+      overflow: hidden;
+      display: none;
+      z-index: 1300;
+    }
+
+    .nav-suggest.show {
+      display: block;
+    }
+
+    .nav-suggest-head {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #FFF7ED;
+      color: #9A3412;
+      font-size: .74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+
+    .nav-suggest-list {
+      max-height: 360px;
+      overflow: auto;
+    }
+
+    .nav-suggest-item {
+      width: 100%;
+      border: none;
+      background: #fff;
+      display: grid;
+      grid-template-columns: 46px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .nav-suggest-item:last-child {
+      border-bottom: none;
+    }
+
+    .nav-suggest-item:hover,
+    .nav-suggest-item:focus {
+      background: #FFF7ED;
+      outline: none;
+    }
+
+    .nav-suggest-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 9px;
+      background: var(--g100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--g400);
+      font-size: 1.1rem;
+    }
+
+    .nav-suggest-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-suggest-name {
+      font-size: .86rem;
+      font-weight: 800;
+      color: var(--g900);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-suggest-meta {
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--g500);
+      font-size: .74rem;
+    }
+
+    .nav-suggest-price {
+      color: var(--or);
+      font-size: .86rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .nav-suggest-empty {
+      padding: 16px 12px;
+      color: var(--g500);
+      font-size: .85rem;
+      text-align: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .nav-link {
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: rgba(255, 255, 255, .92);
+      font-weight: 500;
+      font-size: .87rem;
+      transition: background .15s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(255, 255, 255, .16);
+      color: #fff;
+    }
+
+    .nav-badge {
+      background: var(--or);
+      color: #fff;
+      border-radius: 99px;
+      padding: 1px 6px;
+      font-size: .68rem;
+      font-weight: 700;
+      margin-left: 2px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      justify-content: flex-end;
+    }
+
+    .nav-user {
+      color: #fff;
+      font-size: .82rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: background .15s;
+    }
+
+    .nav-user:hover {
+      background: rgba(255, 255, 255, .16);
+      color: #fff;
+    }
+
+    .btn-n {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .82rem;
+      cursor: pointer;
+      display: inline-block;
+      border: none;
+      transition: background .15s;
+    }
+
+    .btn-or {
+      background: var(--or);
+      color: #fff;
+    }
+
+    .nav-right .btn-or {
+      background: #fff;
+      color: var(--or-dk);
+    }
+
+    .nav-right .btn-or:hover {
+      background: #FFEDD5;
+      color: #C2410C;
+    }
+
+    .nav-right .btn-gray {
+      background: rgba(255, 255, 255, .14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .26);
+    }
+
+    .nav-right .btn-gray:hover {
+      background: rgba(255, 255, 255, .24);
+    }
+
+    .btn-gray {
+      background: var(--g100);
+      color: var(--g700);
+      border: 1px solid var(--g200);
+    }
+
+    .btn-gray:hover {
+      background: var(--g200);
+    }
+
+    /* HERO CAROUSEL */
+    .hero {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(255, 237, 213, .75), transparent 28%),
+        linear-gradient(180deg, #fff7ed 0%, #f3f4f6 100%);
+      color: #fff;
+      padding: 128px 0 24px;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero-carousel {
+      position: relative;
+      min-height: 380px;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #111827;
+      box-shadow: 0 24px 60px rgba(17, 24, 39, .18), 0 14px 34px rgba(249, 115, 22, .18);
+      isolation: isolate;
+      touch-action: pan-y;
+    }
+
+    .hero-track {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 420px;
+      align-items: center;
+      gap: 28px;
+      padding: 44px 74px 112px 48px;
+      opacity: 0;
+      transform: translateX(28px) scale(.985);
+      transition: opacity .55s ease, transform .55s ease;
+      pointer-events: none;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .hero-slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 86% 12%, rgba(255, 255, 255, .28), transparent 20%),
+        linear-gradient(90deg, rgba(17, 24, 39, .12), rgba(17, 24, 39, .02));
+      z-index: -1;
+    }
+
+    .hero-slide.orange {
+      background: linear-gradient(135deg, #ff4d23 0%, #f97316 50%, #111827 118%);
+    }
+
+    .hero-slide.navy {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 58%, #fb923c 132%);
+    }
+
+    .hero-slide.green {
+      background: linear-gradient(135deg, #064e3b 0%, #10b981 55%, #f97316 130%);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, .18);
+      border: 1px solid rgba(255, 255, 255, .28);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: .72rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.2vw, 3.55rem);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -.045em;
+      margin-bottom: 14px;
+      text-shadow: 0 12px 32px rgba(17, 24, 39, .18);
+    }
+
+    .hero-sub {
+      max-width: 620px;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, .82);
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: .9rem;
+      font-weight: 850;
+      background: #fff;
+      color: var(--or-dk);
+      box-shadow: 0 12px 28px rgba(17, 24, 39, .16);
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .hero-cta.ghost {
+      background: rgba(255, 255, 255, .14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .28);
+      box-shadow: none;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-art {
+      position: relative;
+      z-index: 2;
+      min-height: 230px;
+    }
+
+    .hero-card {
+      position: absolute;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .94);
+      color: #111827;
+      box-shadow: 0 20px 44px rgba(17, 24, 39, .18);
+      border: 1px solid rgba(255, 255, 255, .55);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card.main {
+      right: 14px;
+      top: 10px;
+      width: 260px;
+      min-height: 180px;
+      padding: 18px;
+    }
+
+    .hero-card.small {
+      left: 16px;
+      bottom: 12px;
+      width: 180px;
+      padding: 14px;
+    }
+
+    .hero-card.floating {
+      right: 4px;
+      bottom: 0;
+      width: 150px;
+      padding: 12px;
+      transform: rotate(5deg);
+    }
+
+    .hero-card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: #fff7ed;
+      color: var(--or);
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-card-title {
+      font-weight: 900;
+      font-size: 1.08rem;
+      line-height: 1.22;
+    }
+
+    .hero-card-meta {
+      color: var(--g500);
+      font-size: .78rem;
+      margin-top: 7px;
+      line-height: 1.4;
+    }
+
+    .hero-pill-row {
+      display: flex;
+      gap: 7px;
+      margin-top: 13px;
+      flex-wrap: wrap;
+    }
+
+    .hero-pill {
+      background: #fff7ed;
+      color: #c2410c;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: .7rem;
+      font-weight: 800;
+    }
+
+    .hero-bottom {
+      position: absolute;
+      z-index: 4;
+      left: 44px;
+      right: 44px;
+      bottom: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 18px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 0;
+      margin-top: 0;
+      border-radius: 16px;
+      background: rgba(17, 24, 39, .18);
+      border: 1px solid rgba(255, 255, 255, .18);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+
+    .hero-search {
+      display: flex;
+      gap: 8px;
+      width: min(520px, 44vw);
+    }
+
+    .hero-search input {
+      flex: 1;
+      border: 1.5px solid rgba(255, 255, 255, .38);
+      background: rgba(255, 255, 255, .96);
+      color: #111827;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: .88rem;
+      outline: none;
+      box-shadow: 0 10px 24px rgba(17, 24, 39, .12);
+    }
+
+    .hero-search input::placeholder {
+      color: #6B7280;
+    }
+
+    .hero-search button {
+      border: none;
+      background: #111827;
+      color: #fff;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-size: .84rem;
+      font-weight: 850;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(17, 24, 39, .14);
+    }
+
+    .hero-search button:hover {
+      background: var(--or-dk);
+    }
+
+    .hero-nav {
+      position: absolute;
+      top: 50%;
+      z-index: 5;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255, 255, 255, .32);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .16);
+      color: #fff;
+      cursor: pointer;
+      transform: translateY(-50%);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-nav:hover {
+      background: rgba(255, 255, 255, .28);
+    }
+
+    .hero-nav.prev {
+      left: 16px;
+    }
+
+    .hero-nav.next {
+      right: 16px;
+    }
+
+    .hero-dots {
+      position: absolute;
+      z-index: 5;
+      right: 28px;
+      top: 24px;
+      display: flex;
+      gap: 7px;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .45);
+      cursor: pointer;
+      transition: width .25s ease, background .25s ease;
+    }
+
+    .hero-dot.active {
+      width: 26px;
+      background: #fff;
+    }
+
+    .hstat {
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    .hstat:first-child {
+      padding-left: 0;
+    }
+
+    .hstat+.hstat {
+      border-left: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .hstat-num {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--or);
+    }
+
+    .hstat-lbl {
+      font-size: .68rem;
+      color: rgba(255, 255, 255, .45);
+      margin-top: 1px;
+      display: block;
+    }
+
+    /* MAIN 2-COL */
+    .main-layout {
+      max-width: 1400px;
+      margin: 18px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* ZONE CARD */
+    .zone-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .07);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .zone-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .zone-lbl {
+      font-size: .65rem;
+      font-weight: 700;
+      color: var(--or);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+    }
+
+    .zone-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--g900);
+      margin-bottom: 12px;
+    }
+
+    .zone-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .zone-count {
+      font-size: .8rem;
+      color: var(--g500);
+    }
+
+    .zone-ai-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .zone-ai-title {
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--g700);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .zone-ai-count {
+      font-size: .75rem;
+      color: var(--or);
+      font-weight: 600;
+      background: var(--or-lt);
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+
+    /* AI STRIP - 3 horizontal cards */
+    .ai-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .srec {
+      border: 1.5px solid var(--g200);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color .2s, box-shadow .2s;
+      position: relative;
+      background: #fff;
+    }
+
+    .srec:hover {
+      border-color: var(--or);
+      box-shadow: 0 4px 16px rgba(249, 115, 22, .12);
+    }
+
+    .srec-disc {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--or);
+      color: #fff;
+      font-size: .65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      z-index: 1;
+    }
+
+    .srec-img {
+      height: 150px;
+      background: var(--g100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--g300);
+      font-size: 2rem;
+    }
+
+    .srec-img img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .srec-body {
+      padding: 10px;
+    }
+
+    .srec-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .srec-type {
+      font-size: .65rem;
+      font-weight: 700;
+      color: var(--or);
+      text-transform: uppercase;
+    }
+
+    .srec-sold {
+      font-size: .65rem;
+      color: var(--g400);
+    }
+
+    .srec-name {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--g900);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.3em;
+      margin-bottom: 3px;
+    }
+
+    .srec-desc {
+      font-size: .72rem;
+      color: var(--g500);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 7px;
+    }
+
+    .srec-pr {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      margin-bottom: 4px;
+    }
+
+    .srec-price {
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--or);
+    }
+
+    .srec-orig {
+      font-size: .73rem;
+      color: var(--g400);
+      text-decoration: line-through;
+    }
+
+    .srec-rating {
+      font-size: .72rem;
+      color: var(--g500);
+      margin-bottom: 8px;
+    }
+
+    .srec-btns {
+      display: flex;
+      gap: 5px;
+    }
+
+    .btn-outline {
+      flex: 1;
+      border: 1.5px solid var(--or);
+      color: var(--or);
+      border-radius: 7px;
+      padding: 6px 0;
+      font-size: .75rem;
+      font-weight: 600;
+      text-align: center;
+      background: #fff;
+      cursor: pointer;
+      transition: background .15s;
+      display: block;
+    }
+
+    .btn-outline:hover {
+      background: var(--or-lt);
+    }
+
+    .btn-fill {
+      flex: 1;
+      background: var(--or);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 0;
+      font-size: .75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .btn-fill:hover {
+      background: var(--or-dk);
+    }
+
+    .btn-fill:disabled {
+      background: var(--g300);
+      cursor: not-allowed;
+    }
+
+    /* FILTER ROW */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .ftabs {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .ftab {
+      padding: 5px 13px;
+      border-radius: 7px;
+      border: 1.5px solid var(--g200);
+      background: #fff;
+      color: var(--g700);
+      font-size: .8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .15s;
+      font-family: inherit;
+    }
+
+    .ftab:hover {
+      border-color: var(--or);
+      color: var(--or);
+    }
+
+    .ftab.active {
+      background: var(--or);
+      border-color: var(--or);
+      color: #fff;
+    }
+
+    .fsearch {
+      padding: 7px 12px;
+      border: 1.5px solid var(--g200);
+      border-radius: 7px;
+      font-size: .82rem;
+      font-family: inherit;
+      outline: none;
+      width: 195px;
+      transition: border .2s;
+    }
+
+    .fsearch:focus {
+      border-color: var(--or);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, .1);
+    }
+
+    /* PRODUCT GRID */
+    .pgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .pager {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--g200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pager-info {
+      color: var(--g500);
+      font-size: .82rem;
+      font-weight: 600;
+    }
+
+    .pager-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pager-btn {
+      min-width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--g200);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--g700);
+      font-weight: 700;
+      font-size: .8rem;
+      cursor: pointer;
+      transition: border-color .15s, background .15s, color .15s;
+    }
+
+    .pager-btn:hover:not(:disabled) {
+      border-color: var(--or);
+      color: var(--or);
+      background: var(--or-lt);
+    }
+
+    .pager-btn.active {
+      border-color: var(--or);
+      background: var(--or);
+      color: #fff;
+    }
+
+    .pager-btn:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .pgc {
+      border: 1.5px solid var(--g200);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color .2s, box-shadow .2s;
+      position: relative;
+      background: #fff;
+    }
+
+    .pgc:hover {
+      border-color: var(--or);
+      box-shadow: 0 4px 16px rgba(249, 115, 22, .12);
+    }
+
+    .pgc-disc {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      background: var(--or);
+      color: #fff;
+      font-size: .63rem;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      z-index: 1;
+    }
+
+    .pgc-badges {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      align-items: flex-end;
+      z-index: 1;
+    }
+
+    .pgc-type-tag {
+      background: rgba(255, 255, 255, .92);
+      font-size: .62rem;
+      font-weight: 700;
+      color: var(--or);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .pgc-sold-tag {
+      background: rgba(0, 0, 0, .5);
+      font-size: .6rem;
+      color: #fff;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .pgc-img {
+      height: 155px;
+      background: var(--g100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--g300);
+      font-size: 2rem;
+    }
+
+    .pgc-img img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+    }
+
+    .pgc-body {
+      padding: 9px 11px 11px;
+    }
+
+    .pgc-name {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--g900);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.2em;
+      margin-bottom: 3px;
+    }
+
+    .pgc-desc {
+      font-size: .7rem;
+      color: var(--g500);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .pgc-pr {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 3px;
+    }
+
+    .pgc-price {
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--or);
+    }
+
+    .pgc-orig {
+      font-size: .7rem;
+      color: var(--g400);
+      text-decoration: line-through;
+    }
+
+    .pgc-rating {
+      font-size: .7rem;
+      color: var(--g500);
+      margin-bottom: 7px;
+    }
+
+    .pgc-btns {
+      display: flex;
+      gap: 4px;
+    }
+
+    .pgc-btn-d {
+      flex: 1;
+      border: 1.5px solid var(--or);
+      color: var(--or);
+      border-radius: 6px;
+      padding: 5px 0;
+      font-size: .72rem;
+      font-weight: 600;
+      text-align: center;
+      background: #fff;
+      cursor: pointer;
+      display: block;
+      transition: background .15s;
+    }
+
+    .pgc-btn-d:hover {
+      background: var(--or-lt);
+    }
+
+    .pgc-btn-c {
+      flex: 1;
+      background: var(--or);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 0;
+      font-size: .72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .pgc-btn-c:hover {
+      background: var(--or-dk);
+    }
+
+    .pgc-btn-c:disabled {
+      background: var(--g300);
+      cursor: not-allowed;
+    }
+
+    .pgrid-empty {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--g400);
+    }
+
+    .pgrid-empty i {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* SIDEBAR */
+    .right-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 78px;
+    }
+
+    .sc {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .07);
+      padding: 16px;
+    }
+
+    .sc-title {
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--g900);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sc-badge {
+      font-size: .65rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--or-lt);
+      color: var(--or);
+    }
+
+    .sc-badge-blue {
+      background: var(--blue-lt);
+      color: var(--blue);
+    }
+
+    /* SPOTLIGHT */
+    .spot-empty {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--g400);
+    }
+
+    .spot-empty i {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .spot-empty p {
+      font-size: .8rem;
+    }
+
+    .spot-img {
+      width: 100%;
+      height: 170px;
+      background: var(--g100);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      color: var(--g300);
+      font-size: 2.5rem;
+    }
+
+    .spot-img img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .spot-type {
+      font-size: .68rem;
+      font-weight: 700;
+      color: var(--or);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .spot-disc {
+      background: var(--or);
+      color: #fff;
+      font-size: .62rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .spot-name {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--g900);
+      margin-bottom: 5px;
+      line-height: 1.4;
+    }
+
+    .spot-desc {
+      font-size: .75rem;
+      color: var(--g500);
+      line-height: 1.55;
+      margin-bottom: 9px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .spot-price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--or);
+      margin-bottom: 5px;
+    }
+
+    .spot-meta {
+      display: flex;
+      gap: 10px;
+      font-size: .72rem;
+      color: var(--g500);
+      margin-bottom: 11px;
+      flex-wrap: wrap;
+    }
+
+    .spot-meta span {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .spot-btns {
+      display: flex;
+      gap: 7px;
+    }
+
+    .spot-btn-d {
+      flex: 1;
+      border: 1.5px solid var(--or);
+      color: var(--or);
+      border-radius: 8px;
+      padding: 8px 0;
+      font-size: .8rem;
+      font-weight: 600;
+      text-align: center;
+      background: #fff;
+      cursor: pointer;
+      display: block;
+      transition: background .15s;
+    }
+
+    .spot-btn-d:hover {
+      background: var(--or-lt);
+    }
+
+    .spot-btn-c {
+      flex: 1;
+      background: var(--or);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 0;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .spot-btn-c:hover {
+      background: var(--or-dk);
+    }
+
+    .spot-btn-c:disabled {
+      background: var(--g300);
+      cursor: not-allowed;
+    }
+
+    /* AI CHAT */
+    .ai-sc {
+      border: 1.5px solid var(--blue-bd);
+    }
+
+    .ai-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .ai-chip {
+      background: var(--g100);
+      border: 1px solid var(--g200);
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: .7rem;
+      color: var(--g700);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all .15s;
+    }
+
+    .ai-chip:hover {
+      background: var(--blue-lt);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .ai-inp-row {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .ai-inp {
+      flex: 1;
+      border: 1.5px solid var(--g200);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: .82rem;
+      font-family: inherit;
+      outline: none;
+      transition: border .2s;
+      min-width: 0;
+    }
+
+    .ai-inp:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, .1);
+    }
+
+    .btn-ai {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: background .15s;
+      flex-shrink: 0;
+    }
+
+    .btn-ai:hover {
+      background: var(--blue-dk);
+    }
+
+    .btn-ai:disabled {
+      background: var(--g300);
+      cursor: not-allowed;
+    }
+
+    .ai-result {
+      background: var(--blue-lt);
+      border: 1px solid var(--blue-bd);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    .ai-res-lbl {
+      font-size: .68rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      margin-bottom: 6px;
+    }
+
+    .ai-res-text {
+      font-size: .8rem;
+      color: var(--g700);
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .ai-loading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--g500);
+      font-size: .82rem;
+    }
+
+    .ai-spin {
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--g200);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* AI REC SIDEBAR LIST */
+    .ai-rec-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .15s;
+      border-bottom: 1px solid var(--g100);
+    }
+
+    .ai-rec-item:last-child {
+      border-bottom: none;
+    }
+
+    .ai-rec-item:hover {
+      background: var(--g50);
+    }
+
+    .ai-rec-thumb {
+      width: 42px;
+      height: 42px;
+      background: var(--g100);
+      border-radius: 7px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--g300);
+      font-size: 1.1rem;
+    }
+
+    .ai-rec-thumb img {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+    }
+
+    .ai-rec-name {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--g900);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ai-rec-price {
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--or);
+    }
+
+    .footer {
+      background: #fff;
+      border-top: 1px solid var(--g200);
+      padding: 18px;
+      text-align: center;
+      color: var(--g400);
+      font-size: .8rem;
+    }
+
+    .ai-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1200;
+      border: none;
+      background: linear-gradient(120deg, var(--blue), var(--blue-dk));
+      color: #fff;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, .28);
+      display: none;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ai-fab.show {
+      display: inline-flex;
+    }
+
+    .ai-float-panel {
+      position: fixed;
+      right: 20px;
+      bottom: 72px;
+      z-index: 1200;
+      width: min(360px, calc(100vw - 24px));
+      background: #fff;
+      border: 1px solid var(--blue-bd);
+      border-radius: 14px;
+      box-shadow: 0 18px 36px rgba(17, 24, 39, .22);
+      padding: 12px;
+      display: none;
+    }
+
+    .ai-float-panel.open {
+      display: block;
+    }
+
+    .ai-float-h {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: .86rem;
+      font-weight: 700;
+      color: var(--g700);
+    }
+
+    .ai-float-close {
+      border: none;
+      background: transparent;
+      color: var(--g400);
+      cursor: pointer;
+      font-size: .95rem;
+    }
+
+    @media(max-width:1100px) {
+      .nav-sub {
+        display: none;
+      }
+
+      .nav-search {
+        min-width: 200px;
+      }
+
+      .hero-slide {
+        grid-template-columns: minmax(0, 1fr) 320px;
+        padding-right: 58px;
+      }
+
+      .hero-card.main {
+        width: 230px;
+      }
+
+      .main-layout {
+        grid-template-columns: 1fr 290px;
+      }
+
+      .pgrid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:768px) {
+      .nav-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 8px 14px 10px;
+      }
+
+      .nav-top {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .nav-search {
+        order: 3;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .nav-links {
+        gap: 6px;
+      }
+
+      .nav-right {
+        justify-self: auto;
+        align-self: flex-start;
+      }
+
+      .hero {
+        padding-top: 184px;
+      }
+
+      .hero-carousel {
+        min-height: 500px;
+        border-radius: 18px;
+      }
+
+      .hero-slide {
+        grid-template-columns: 1fr;
+        padding: 30px 22px 170px;
+      }
+
+      .hero-title {
+        font-size: clamp(1.9rem, 10vw, 2.65rem);
+      }
+
+      .hero-sub {
+        font-size: .92rem;
+      }
+
+      .hero-art {
+        display: none;
+      }
+
+      .hero-nav {
+        display: none;
+      }
+
+      .hero-dots {
+        top: 18px;
+        right: 20px;
+      }
+
+      .hero-bottom {
+        left: 18px;
+        right: 18px;
+        bottom: 20px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-stats {
+        justify-content: center;
+      }
+
+      .hero-search {
+        width: 100%;
+      }
+
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .right-sidebar {
+        position: static;
+      }
+
+      .ai-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pgrid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:500px) {
+      .hero-carousel {
+        min-height: 540px;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .hero-cta {
+        justify-content: center;
+      }
+
+      .hero-search {
+        flex-direction: column;
+      }
+
+      .hero-search button {
+        width: 100%;
+      }
+
+      .hstat {
+        padding: 0 14px;
+      }
+
+      .ai-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .pgrid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-top">
+        <a href="/" class="nav-brand">
+          <div class="nav-logo">Q</div>
+          <div>
+            <div class="nav-name">QuickMall</div>
+            <div class="nav-sub">Mua nhanh, giá tốt, giao hàng liền tay</div>
+          </div>
+        </a>
+        <div class="nav-search">
+          <input id="navSearchInput" type="text" placeholder="Tìm sản phẩm, thương hiệu, danh mục...">
+          <button type="button" onclick="searchFromNav()"><i class="fas fa-search"></i></button>
+          <div class="nav-suggest" id="navSuggest" aria-live="polite"></div>
+        </div>
+        <div class="nav-right">
+          {% if user.username %}<a class="nav-user" href="/profile/" title="Thông tin tài khoản"><i class="fas fa-user-circle"></i> {{user.username}}</a>{% endif %}
+          {% if role %}<a href="/logout/" class="btn-n btn-or">Đăng xuất</a>
+          {% else %}<a href="/register/" class="btn-n btn-gray">Đăng ký</a><a href="/login/" class="btn-n btn-or">Đăng
+            nhập</a>{% endif %}
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="/" class="nav-link active"><i class="fas fa-store"></i> Mua sắm</a>
+        <a href="/cart/" class="nav-link"><i class="fas fa-shopping-cart"></i> Giỏ hàng{% if cart_count %}<span
+            class="nav-badge">{{cart_count}}</span>{% endif %}</a>
+        <a href="/orders/" class="nav-link"><i class="fas fa-box"></i> Đơn hàng</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-carousel" id="heroCarousel" aria-label="Banner khuyến mãi QuickMall">
+        <div class="hero-track">
+          <article class="hero-slide orange active">
+            <div class="hero-copy">
+              <span class="hero-badge"><i class="fas fa-fire"></i> Sale nổi bật</span>
+              <h1 class="hero-title">Deal mỗi ngày<br>giá tốt cho mọi danh mục</h1>
+              <p class="hero-sub">Khám phá sản phẩm theo danh mục, xem chi tiết nhanh và mua ngay trong một luồng mượt.</p>
+              <div class="hero-actions">
+                <a href="#productGrid" class="hero-cta"><i class="fas fa-bag-shopping"></i> Mua ngay</a>
+                <button type="button" class="hero-cta ghost" onclick="quickAsk('Gợi ý sản phẩm đang sale tốt nhất')"><i class="fas fa-robot"></i> Hỏi AI gợi ý</button>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="hero-card main">
+                <div class="hero-card-icon"><i class="fas fa-percent"></i></div>
+                <div class="hero-card-title">Flash deal<br>giá tốt hôm nay</div>
+                <div class="hero-card-meta">Ưu đãi nổi bật được cập nhật theo sản phẩm hiện có.</div>
+                <div class="hero-pill-row"><span class="hero-pill">-18%</span><span class="hero-pill">Bán chạy</span><span class="hero-pill">Mới</span></div>
+              </div>
+              <div class="hero-card small">
+                <div class="hero-card-title">48+ sản phẩm</div>
+                <div class="hero-card-meta">Sẵn sàng trong kho QuickMall.</div>
+              </div>
+              <div class="hero-card floating">
+                <div class="hero-card-title">COD</div>
+                <div class="hero-card-meta">Thanh toán linh hoạt.</div>
+              </div>
+            </div>
+          </article>
+          <article class="hero-slide navy">
+            <div class="hero-copy">
+              <span class="hero-badge"><i class="fas fa-bolt"></i> Điện tử & sách</span>
+              <h1 class="hero-title">Laptop, phụ kiện<br>và sách hay trong một nơi</h1>
+              <p class="hero-sub">Tìm nhanh sản phẩm theo tên, thương hiệu hoặc danh mục. Danh sách sẽ lọc ngay bên dưới.</p>
+              <div class="hero-actions">
+                <button type="button" class="hero-cta" onclick="quickAsk('Tư vấn laptop học tập dưới 30 triệu VND')"><i class="fas fa-laptop"></i> Tư vấn laptop</button>
+                <button type="button" class="hero-cta ghost" onclick="quickAsk('Gợi ý sách lập trình dễ hiểu')"><i class="fas fa-book-open"></i> Gợi ý sách</button>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="hero-card main">
+                <div class="hero-card-icon"><i class="fas fa-microchip"></i></div>
+                <div class="hero-card-title">Tech corner</div>
+                <div class="hero-card-meta">Laptop, tai nghe, thiết bị thông minh và phụ kiện.</div>
+                <div class="hero-pill-row"><span class="hero-pill">Điện tử</span><span class="hero-pill">Bảo hành</span></div>
+              </div>
+              <div class="hero-card small">
+                <div class="hero-card-title">Sách chọn lọc</div>
+                <div class="hero-card-meta">Từ văn học đến lập trình.</div>
+              </div>
+              <div class="hero-card floating">
+                <div class="hero-card-title">AI</div>
+                <div class="hero-card-meta">Gợi ý theo nhu cầu.</div>
+              </div>
+            </div>
+          </article>
+          <article class="hero-slide green">
+            <div class="hero-copy">
+              <span class="hero-badge"><i class="fas fa-truck-fast"></i> Giao hàng nhanh</span>
+              <h1 class="hero-title">Chọn hàng mượt<br>checkout gọn, giao liền tay</h1>
+              <p class="hero-sub">Giỏ hàng, checkout và đơn hàng đã đồng bộ theme cam QuickMall để tạo trải nghiệm mua sắm liền mạch.</p>
+              <div class="hero-actions">
+                <a href="/cart/" class="hero-cta"><i class="fas fa-cart-shopping"></i> Xem giỏ hàng</a>
+                <a href="/orders/" class="hero-cta ghost"><i class="fas fa-box"></i> Theo dõi đơn</a>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="hero-card main">
+                <div class="hero-card-icon"><i class="fas fa-route"></i></div>
+                <div class="hero-card-title">Từ giỏ hàng<br>đến thanh toán</div>
+                <div class="hero-card-meta">Chọn sản phẩm, kiểm tra tổng tiền và đặt hàng rõ ràng.</div>
+                <div class="hero-pill-row"><span class="hero-pill">Checkout</span><span class="hero-pill">Đơn hàng</span></div>
+              </div>
+              <div class="hero-card small">
+                <div class="hero-card-title">Cam chủ đạo</div>
+                <div class="hero-card-meta">Giao diện đồng bộ toàn shop.</div>
+              </div>
+              <div class="hero-card floating">
+                <div class="hero-card-title">Fast</div>
+                <div class="hero-card-meta">Luồng mua nhanh.</div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <button class="hero-nav prev" type="button" aria-label="Banner trước"><i class="fas fa-chevron-left"></i></button>
+        <button class="hero-nav next" type="button" aria-label="Banner sau"><i class="fas fa-chevron-right"></i></button>
+        <div class="hero-dots" aria-label="Chọn banner"></div>
+        <div class="hero-bottom">
+          <div class="hero-search">
+            <input id="heroSearchInput" type="text" placeholder="Tìm nhanh sản phẩm theo tên...">
+            <button type="button" onclick="searchFromHero()"><i class="fas fa-search"></i> Tìm ngay</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+
+    <!-- LEFT COLUMN -->
+    <div class="left-col">
+
+      <!-- KHU VỰC 1: AI Recommendations -->
+      <div class="zone-card">
+        <div class="zone-lbl">KHU VỰC 1</div>
+        <div class="zone-title">Gợi ý sản phẩm dành cho bạn</div>
+        <div class="zone-ai-hdr">
+          <span class="zone-ai-title"><i class="fas fa-robot"></i> AI Recommendation</span>
+          <span class="zone-ai-count" id="stripCount">3 sản phẩm phù hợp</span>
+        </div>
+        <div class="ai-strip" id="aiStrip"></div>
+      </div>
+
+      <!-- KHU VỰC 2: All Products -->
+      <div class="zone-card">
+        <div class="zone-lbl">KHU VỰC 2</div>
+        <div class="zone-hdr">
+          <div class="zone-title" style="margin-bottom:0">Toàn bộ sản phẩm</div>
+          <span class="zone-count" id="resultCount"></span>
+        </div>
+        <div class="filter-row">
+          <div class="ftabs">
+            <button class="ftab active" data-type="">Tất cả (<span id="cnt-all">0</span>)</button>
+            <button class="ftab" data-type="electronic">Điện tử (<span id="cnt-electronic">0</span>)</button>
+            <button class="ftab" data-type="book">Sách (<span id="cnt-book">0</span>)</button>
+            <button class="ftab" data-type="fashion">Thời trang (<span id="cnt-fashion">0</span>)</button>
+          </div>
+          <input type="hidden" id="searchInput">
+        </div>
+        <div class="pgrid" id="productGrid"></div>
+        <div class="pager" id="productPager" style="display:none"></div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="right-sidebar">
+
+      <!-- Product Spotlight -->
+      <div class="sc">
+        <div class="sc-title">Chi tiết sản phẩm <span class="sc-badge">Spotlight</span></div>
+        <div id="spotlightContent">
+          <div class="spot-empty"><i class="fas fa-mouse-pointer"></i>
+            <p>Nhấn vào sản phẩm để xem chi tiết</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Assistant -->
+      <div class="sc ai-sc">
+        <div class="sc-title">Trợ lý mua sắm <span class="sc-badge sc-badge-blue"><i class="fas fa-robot"
+              style="font-size:.6rem"></i> AI Assistant</span></div>
+        <div class="ai-chips">
+          <button class="ai-chip" onclick="quickAsk('Laptop học tập dưới 30 triệu VND')">Laptop học tập dưới 30 triệu VND</button>
+          <button class="ai-chip" onclick="quickAsk('Sách lập trình dễ hiểu')">Sách lập trình dễ hiểu</button>
+          <button class="ai-chip" onclick="quickAsk('Giày chạy bộ giá tốt')">Giày chạy bộ giá tốt</button>
+          <button class="ai-chip" onclick="quickAsk('Làm mới gợi ý')"><i class="fas fa-sync-alt"></i> Làm mới gợi
+            ý</button>
+        </div>
+        <div class="ai-inp-row">
+          <input type="text" id="aiInput" class="ai-inp" placeholder="Tôi cần laptop giá rẻ để học tập"
+            onkeydown="if(event.key==='Enter')sendAI()">
+          <button class="btn-ai" id="btnAsk" onclick="sendAI()"><i class="fas fa-robot"></i> Hỏi AI</button>
+        </div>
+        <div id="aiResult" class="ai-result" style="display:none">
+          <div class="ai-res-lbl">Kết quả tư vấn</div>
+          <div id="aiAnswer" class="ai-res-text"></div>
+        </div>
+      </div>
+
+      <!-- AI Recommended Products -->
+      <div class="sc" id="aiRecSidebar" style="display:none">
+        <div class="sc-title">Sản phẩm AI đề xuất</div>
+        <div id="aiRecList"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">&copy; 2024 QuickMall &mdash; Mua nhanh, giá tốt, giao hàng liền tay
+  </div>
+
+  <button id="aiFab" class="ai-fab" onclick="toggleAiFloat(true)">
+    <i class="fas fa-robot"></i> Chat AI
+  </button>
+
+  <div id="aiFloatPanel" class="ai-float-panel">
+    <div class="ai-float-h">
+      <span><i class="fas fa-robot"></i> AI Assistant</span>
+      <button class="ai-float-close" onclick="toggleAiFloat(false)"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="ai-inp-row" style="margin-bottom:8px">
+      <input type="text" id="aiInputFloat" class="ai-inp" placeholder="Toi can laptop gia re de hoc tap"
+        onkeydown="if(event.key==='Enter')sendAIFloat()">
+      <button class="btn-ai" id="btnAskFloat" onclick="sendAIFloat()"><i class="fas fa-paper-plane"></i> Gui</button>
+    </div>
+    <div id="aiResultFloat" class="ai-result" style="display:none">
+      <div class="ai-res-lbl">Ket qua tu van</div>
+      <div id="aiAnswerFloat" class="ai-res-text"></div>
+    </div>
+  </div>
+
+  <script>
+    const CSRF = "{{ csrf_token }}";
+    const IS_LOGGED_IN = "{{ role }}" !== "";
+    const USER_ID = {% if user.user_id %}"{{ user.user_id }}"{% else %} null{% endif %};
+
+    const PRODUCTS = [{% for p in products %}{ "id": "{{ p.id }}", "name": "{{ p.name|escapejs }}", "price": {{ p.price|default:0 }}, "orig": {{ p.original_price|default:p.price|default:0 }}, "type": "{{ p.discriminator|default:''|lower }}", "stock": {{ p.stock|default:0 }}, "image": "{{ p.image_url|default:''|escapejs }}", "desc": "{{ p.description|default:''|truncatechars:120|escapejs }}", "sold": {{ p.sold_count|default:0 }} }{% if not forloop.last %}, {% endif %}{% endfor %}];
+
+    const TL = { book: 'Sách', electronic: 'Điện tử', fashion: 'Thời trang', '': 'Sản phẩm' };
+    const TI = { book: 'fa-book', electronic: 'fa-microchip', fashion: 'fa-tshirt', '': 'fa-tag' };
+
+    function fmtp(n) { return parseFloat(n || 0).toLocaleString('vi-VN', { maximumFractionDigits: 0 }) + ' VND'; }
+    function disc(p, o) { return (!o || o <= p) ? 0 : Math.round((1 - p / o) * 100); }
+    function tl(t) { return TL[t] || TL['']; }
+    function ti(t) { return TI[t] || TI['']; }
+    function imgHtml(p, h, cls) { return p.image ? `<img src="${p.image}" alt="" onerror="this.style.display='none'">` : `<i class="fas ${ti(p.type)}"></i>`; }
+
+    // Real ratings fetched from comment-rate-service
+    let RATINGS = {};
+    function getRating(id) { const r = RATINGS[id]; return (r && r.review_count > 0) ? parseFloat(r.avg_rating).toFixed(1) : '-'; }
+    function getReviews(id) { const r = RATINGS[id]; return r ? r.review_count : 0; }
+
+    function renderGridCard(p) {
+      const d = disc(p.price, p.orig), r = getRating(p.id), rv = getReviews(p.id);
+      const sold = p.sold > 0 ? `Đã bán ${p.sold}` : 'Mới';
+      const discBadge = d > 0 ? `<div class="pgc-disc">-${d}%</div>` : '';
+      const origHtml = d > 0 ? `<span class="pgc-orig">${fmtp(p.orig)}</span>` : '';
+      const cartBtn = p.stock > 0
+        ? `<button class="pgc-btn-c" onclick="event.stopPropagation();addToCart('${p.id}')"><i class="fas fa-cart-plus"></i> Thêm vào giỏ</button>`
+        : `<button class="pgc-btn-c" disabled>Hết hàng</button>`;
+      return `<div class="pgc" data-id="${p.id}" data-name="${p.name.toLowerCase()}" data-type="${p.type}" onclick="setSpotlight('${p.id}')">
+    ${discBadge}
+    <div class="pgc-badges"><span class="pgc-type-tag">${tl(p.type)}</span><span class="pgc-sold-tag">${sold}</span></div>
+    <div class="pgc-img">${imgHtml(p)}</div>
+    <div class="pgc-body">
+      <div class="pgc-name">${p.name}</div>
+      <div class="pgc-desc">${p.desc}</div>
+      <div class="pgc-pr"><span class="pgc-price">${fmtp(p.price)}</span>${origHtml}</div>
+      <div class="pgc-rating">&#9733; ${r}/5 &nbsp;${rv > 0 ? rv + ' đánh giá' : 'chưa có đánh giá'}</div>
+      <div class="pgc-btns">
+        <a href="/products/${p.id}/" class="pgc-btn-d" onclick="event.stopPropagation()">Xem chi tiết</a>
+        ${cartBtn}
+      </div>
+    </div>
+  </div>`;
+    }
+
+    function renderStripCard(p) {
+      const d = disc(p.price, p.orig), r = getRating(p.id), rv = getReviews(p.id);
+      const sold = p.sold > 0 ? `Đã bán ${p.sold}` : 'Mới';
+      const discBadge = d > 0 ? `<div class="srec-disc">-${d}%</div>` : '';
+      const origHtml = d > 0 ? `<span class="srec-orig">${fmtp(p.orig)}</span>` : '';
+      const cartBtn = p.stock > 0
+        ? `<button class="btn-fill" onclick="event.stopPropagation();addToCart('${p.id}')"><i class="fas fa-cart-plus"></i> Thêm vào giỏ</button>`
+        : `<button class="btn-fill" disabled>Hết hàng</button>`;
+      return `<div class="srec" onclick="setSpotlight('${p.id}')">
+    ${discBadge}
+    <div class="srec-img">${imgHtml(p)}</div>
+    <div class="srec-body">
+      <div class="srec-meta"><span class="srec-type">${tl(p.type)}</span><span class="srec-sold">${sold}</span></div>
+      <div class="srec-name">${p.name}</div>
+      <div class="srec-desc">${p.desc}</div>
+      <div class="srec-pr"><span class="srec-price">${fmtp(p.price)}</span>${origHtml}</div>
+      <div class="srec-rating">&#9733; ${r}/5 &nbsp;${rv > 0 ? rv + ' đánh giá' : 'chưa có đánh giá'}</div>
+      <div class="srec-btns">
+        <a href="/products/${p.id}/" class="btn-outline" onclick="event.stopPropagation()">Xem chi tiết</a>
+        ${cartBtn}
+      </div>
+    </div>
+  </div>`;
+    }
+
+    const PAGE_SIZE = 12;
+    let curType = '', curSearch = '', currentPage = 1;
+
+    function matchesSearch(p, q) {
+      if (!q) return true;
+      const haystack = [p.name, p.desc, p.type, tl(p.type)].join(' ').toLowerCase();
+      return haystack.includes(q);
+    }
+
+    function filteredProducts() {
+      return PRODUCTS.filter(p => (!curType || p.type === curType) && matchesSearch(p, curSearch));
+    }
+
+    function pageNumbers(current, total) {
+      const pages = new Set([1, total, current, current - 1, current + 1]);
+      return [...pages].filter(p => p >= 1 && p <= total).sort((a, b) => a - b);
+    }
+
+    function renderPager(totalItems, totalPages, start, end) {
+      const pager = document.getElementById('productPager');
+      if (!pager) return;
+      if (totalPages <= 1) {
+        pager.style.display = 'none';
+        pager.innerHTML = '';
+        return;
+      }
+      pager.style.display = 'flex';
+      const nums = pageNumbers(currentPage, totalPages);
+      let last = 0;
+      const buttons = [];
+      nums.forEach(n => {
+        if (last && n - last > 1) {
+          buttons.push('<span class="pager-info">...</span>');
+        }
+        buttons.push(`<button class="pager-btn${n === currentPage ? ' active' : ''}" type="button" onclick="goProductPage(${n})">${n}</button>`);
+        last = n;
+      });
+      pager.innerHTML = `
+        <div class="pager-info">Hiển thị ${start + 1}-${end} / ${totalItems} sản phẩm</div>
+        <div class="pager-actions">
+          <button class="pager-btn" type="button" onclick="goProductPage(${currentPage - 1})" ${currentPage <= 1 ? 'disabled' : ''}>Trước</button>
+          ${buttons.join('')}
+          <button class="pager-btn" type="button" onclick="goProductPage(${currentPage + 1})" ${currentPage >= totalPages ? 'disabled' : ''}>Sau</button>
+        </div>`;
+    }
+
+    function goProductPage(page) {
+      const list = filteredProducts();
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      currentPage = Math.min(Math.max(1, page), totalPages);
+      renderGrid();
+      document.getElementById('productGrid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('productGrid');
+      const list = filteredProducts();
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      currentPage = Math.min(Math.max(1, currentPage), totalPages);
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const end = Math.min(start + PAGE_SIZE, list.length);
+      const pageItems = list.slice(start, end);
+      document.getElementById('resultCount').textContent = list.length
+        ? `${list.length} kết quả · trang ${currentPage}/${totalPages}`
+        : '0 kết quả';
+      grid.innerHTML = list.length
+        ? pageItems.map(renderGridCard).join('')
+        : '<div class="pgrid-empty"><i class="fas fa-box-open"></i><p>Không tìm thấy sản phẩm</p></div>';
+      renderPager(list.length, totalPages, start, end);
+    }
+
+    function renderNavSuggestions(rawQuery) {
+      const box = document.getElementById('navSuggest');
+      if (!box) return;
+      const q = (rawQuery || '').trim().toLowerCase();
+      if (!q) {
+        box.classList.remove('show');
+        box.innerHTML = '';
+        return;
+      }
+
+      const list = PRODUCTS.filter(p => matchesSearch(p, q)).slice(0, 6);
+      box.classList.add('show');
+      if (!list.length) {
+        box.innerHTML = '<div class="nav-suggest-empty"><i class="fas fa-magnifying-glass"></i> Không tìm thấy sản phẩm phù hợp</div>';
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="nav-suggest-head">
+          <span>Gợi ý sản phẩm</span>
+          <span>${list.length} kết quả</span>
+        </div>
+        <div class="nav-suggest-list">
+          ${list.map(p => `
+            <button type="button" class="nav-suggest-item" onclick="chooseNavSuggestion('${p.id}')">
+              <span class="nav-suggest-thumb">${imgHtml(p)}</span>
+              <span style="min-width:0">
+                <span class="nav-suggest-name">${p.name}</span>
+                <span class="nav-suggest-meta"><span>${tl(p.type)}</span><span><i class="fas fa-box"></i> ${p.stock}</span></span>
+              </span>
+              <span class="nav-suggest-price">${fmtp(p.price)}</span>
+            </button>
+          `).join('')}
+        </div>`;
+    }
+
+    function hideNavSuggestions() {
+      document.getElementById('navSuggest')?.classList.remove('show');
+    }
+
+    function chooseNavSuggestion(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      hideNavSuggestions();
+      window.location.href = `/products/${p.id}/`;
+    }
+
+    function initCounts() {
+      const by = t => PRODUCTS.filter(p => p.type === t).length;
+      document.getElementById('cnt-all').textContent = PRODUCTS.length;
+      document.getElementById('cnt-electronic').textContent = by('electronic');
+      document.getElementById('cnt-book').textContent = by('book');
+      document.getElementById('cnt-fashion').textContent = by('fashion');
+    }
+
+    document.querySelectorAll('.ftab').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        curType = this.dataset.type;
+        currentPage = 1;
+        renderGrid();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', function () {
+      curSearch = this.value.toLowerCase().trim();
+      currentPage = 1;
+      const heroInput = document.getElementById('heroSearchInput');
+      if (heroInput && heroInput.value !== this.value) heroInput.value = this.value;
+      const navInput = document.getElementById('navSearchInput');
+      if (navInput && navInput.value !== this.value) navInput.value = this.value;
+      renderGrid();
+    });
+
+    document.getElementById('heroSearchInput')?.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') searchFromHero();
+    });
+
+    document.getElementById('navSearchInput')?.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        hideNavSuggestions();
+        searchFromNav();
+      }
+      if (event.key === 'Escape') hideNavSuggestions();
+    });
+
+    document.getElementById('navSearchInput')?.addEventListener('input', function () {
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) searchInput.value = this.value;
+      curSearch = this.value.toLowerCase().trim();
+      currentPage = 1;
+      renderNavSuggestions(this.value);
+      renderGrid();
+    });
+
+    document.getElementById('navSearchInput')?.addEventListener('focus', function () {
+      renderNavSuggestions(this.value);
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest('.nav-search')) hideNavSuggestions();
+    });
+
+    function initHeroCarousel() {
+      const carousel = document.getElementById('heroCarousel');
+      if (!carousel) return;
+      const slides = Array.from(carousel.querySelectorAll('.hero-slide'));
+      const dotsWrap = carousel.querySelector('.hero-dots');
+      const prevBtn = carousel.querySelector('.hero-nav.prev');
+      const nextBtn = carousel.querySelector('.hero-nav.next');
+      if (slides.length <= 1 || !dotsWrap) return;
+
+      let active = 0;
+      let timer = null;
+      let dragStartX = 0;
+      let dragging = false;
+      const intervalMs = 5200;
+
+      dotsWrap.innerHTML = slides.map((_, index) =>
+        `<button class="hero-dot${index === 0 ? ' active' : ''}" type="button" aria-label="Chuyển đến banner ${index + 1}"></button>`
+      ).join('');
+      const dots = Array.from(dotsWrap.querySelectorAll('.hero-dot'));
+
+      function goTo(index) {
+        active = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === active));
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === active));
+      }
+
+      function next() { goTo(active + 1); }
+      function prev() { goTo(active - 1); }
+      function stop() { if (timer) clearInterval(timer); }
+      function play() {
+        stop();
+        timer = setInterval(next, intervalMs);
+      }
+
+      dots.forEach((dot, index) => dot.addEventListener('click', () => {
+        goTo(index);
+        play();
+      }));
+      prevBtn?.addEventListener('click', () => { prev(); play(); });
+      nextBtn?.addEventListener('click', () => { next(); play(); });
+      carousel.addEventListener('mouseenter', stop);
+      carousel.addEventListener('mouseleave', play);
+
+      carousel.addEventListener('pointerdown', event => {
+        dragging = true;
+        dragStartX = event.clientX;
+      });
+      carousel.addEventListener('pointerup', event => {
+        if (!dragging) return;
+        const deltaX = event.clientX - dragStartX;
+        dragging = false;
+        if (Math.abs(deltaX) > 48) {
+          deltaX < 0 ? next() : prev();
+          play();
+        }
+      });
+      carousel.addEventListener('pointercancel', () => { dragging = false; });
+
+      play();
+    }
+
+    let curStripList = [];
+    function renderAiStrip(list) {
+      curStripList = list;
+      const shown = list.slice(0, 3);
+      document.getElementById('stripCount').textContent = shown.length + ' sản phẩm phù hợp';
+      document.getElementById('aiStrip').innerHTML = shown.map(renderStripCard).join('');
+    }
+
+    function setSpotlight(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const d = disc(p.price, p.orig), r = getRating(p.id), rv = getReviews(p.id);
+      const discBadge = d > 0 ? `<span class="spot-disc">-${d}%</span>` : '';
+      const cartBtn = p.stock > 0
+        ? `<button class="spot-btn-c" onclick="addToCart('${p.id}')"><i class="fas fa-cart-plus"></i> Thêm vào giỏ</button>`
+        : `<button class="spot-btn-c" disabled style="background:var(--g300);cursor:not-allowed">Hết hàng</button>`;
+      document.getElementById('spotlightContent').innerHTML = `
+    <div class="spot-img">${imgHtml(p)}</div>
+    <div class="spot-type">${tl(p.type)} ${discBadge}</div>
+    <div class="spot-name">${p.name}</div>
+    <div class="spot-desc">${p.desc}</div>
+    <div class="spot-price">${fmtp(p.price)}</div>
+    <div class="spot-meta">
+      <span><i class="fas fa-box"></i> Tồn: ${p.stock}</span>
+      <span><i class="fas fa-shopping-bag"></i> Đã bán: ${p.sold}</span>
+      <span><i class="fas fa-star" style="color:#FBBF24"></i> ${r}/5 (${rv > 0 ? rv + ' đánh giá' : 'chưa có đánh giá'})</span>
+    </div>
+    <div class="spot-btns">
+      <a href="/products/${p.id}/" class="spot-btn-d">Xem chi tiết đầy đủ</a>
+      ${cartBtn}
+    </div>`;
+    }
+
+    function quickAsk(text) {
+      document.getElementById('aiInput').value = text;
+      sendAI();
+    }
+
+    function searchFromHero() {
+      const heroInput = document.getElementById('heroSearchInput');
+      const q = (heroInput?.value || '').trim();
+      const searchInput = document.getElementById('searchInput');
+      if (!searchInput) return;
+      searchInput.value = q;
+      const navInput = document.getElementById('navSearchInput');
+      if (navInput) navInput.value = q;
+      curSearch = q.toLowerCase();
+      currentPage = 1;
+      renderGrid();
+      document.getElementById('productGrid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function searchFromNav() {
+      const navInput = document.getElementById('navSearchInput');
+      const q = (navInput?.value || '').trim();
+      const searchInput = document.getElementById('searchInput');
+      if (!searchInput) return;
+      searchInput.value = q;
+      const heroInput = document.getElementById('heroSearchInput');
+      if (heroInput) heroInput.value = q;
+      curSearch = q.toLowerCase();
+      currentPage = 1;
+      hideNavSuggestions();
+      renderGrid();
+      document.getElementById('productGrid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function sendAI() {
+      const inputEl = document.getElementById('aiInput');
+      const msg = inputEl.value.trim();
+      if (!msg) return;
+      const btn = document.getElementById('btnAsk');
+      const resultEl = document.getElementById('aiResult');
+      const answerEl = document.getElementById('aiAnswer');
+      btn.disabled = true;
+      resultEl.style.display = 'block';
+      answerEl.innerHTML = '<div class="ai-loading"><div class="ai-spin"></div> Đang tư vấn...</div>';
+      try {
+        const res = await fetch('/ai/chat/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-CSRFToken': CSRF },
+          body: JSON.stringify({ message: msg, user_id: USER_ID, top_k: 5 })
+        });
+        const data = await res.json();
+        answerEl.textContent = data.answer || 'Không có kết quả.';
+        if (data.details && data.details.length > 0) {
+          const recs = data.details.map(d => PRODUCTS.find(p => p.id === d.product_id)).filter(Boolean);
+          if (recs.length > 0) {
+            renderAiStrip(recs);
+            renderAiRecSidebar(recs);
+          }
+        }
+      } catch (e) {
+        answerEl.textContent = 'Không thể kết nối đến dịch vụ AI.';
+      }
+      btn.disabled = false;
+    }
+
+    function toggleAiFloat(open) {
+      const panel = document.getElementById('aiFloatPanel');
+      if (!panel) return;
+      panel.classList.toggle('open', open);
+      if (open) document.getElementById('aiInputFloat')?.focus();
+    }
+
+    async function sendAIFloat() {
+      const inputEl = document.getElementById('aiInputFloat');
+      const msg = inputEl.value.trim();
+      if (!msg) return;
+      const btn = document.getElementById('btnAskFloat');
+      const resultEl = document.getElementById('aiResultFloat');
+      const answerEl = document.getElementById('aiAnswerFloat');
+      btn.disabled = true;
+      resultEl.style.display = 'block';
+      answerEl.textContent = 'Dang tu van...';
+      try {
+        const res = await fetch('/ai/chat/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-CSRFToken': CSRF },
+          body: JSON.stringify({ message: msg, user_id: USER_ID, top_k: 5 })
+        });
+        const data = await res.json();
+        answerEl.textContent = data.answer || 'Khong co ket qua.';
+        if (data.details && data.details.length > 0) {
+          const recs = data.details.map(d => PRODUCTS.find(p => p.id === d.product_id)).filter(Boolean);
+          if (recs.length > 0) {
+            renderAiStrip(recs);
+            renderAiRecSidebar(recs);
+          }
+        }
+      } catch (e) {
+        answerEl.textContent = 'Khong the ket noi den dich vu AI.';
+      }
+      btn.disabled = false;
+    }
+
+    function renderAiRecSidebar(list) {
+      const card = document.getElementById('aiRecSidebar');
+      card.style.display = 'block';
+      document.getElementById('aiRecList').innerHTML = list.slice(0, 5).map(p => `
+    <div class="ai-rec-item" onclick="setSpotlight('${p.id}')">
+      <div class="ai-rec-thumb">${p.image ? `<img src="${p.image}" onerror="this.style.display='none'">` : ''}<i class="fas ${ti(p.type)}" style="${p.image ? 'display:none' : ''}"></i></div>
+      <div style="flex:1;min-width:0"><div class="ai-rec-name">${p.name}</div><div class="ai-rec-price">${fmtp(p.price)}</div></div>
+    </div>`).join('');
+    }
+
+    function addToCart(id) {
+      if (!IS_LOGGED_IN) { window.location.href = '/login/'; return; }
+      const f = document.createElement('form');
+      f.method = 'POST'; f.action = '/cart/add/';
+      f.innerHTML = '<input type="hidden" name="csrfmiddlewaretoken" value="' + CSRF + '">'
+        + '<input type="hidden" name="product_id" value="' + id + '">'
+        + '<input type="hidden" name="quantity" value="1">';
+      document.body.appendChild(f); f.submit();
+    }
+
+    // Init
+    initHeroCarousel();
+    initCounts();
+    const initialQuery = new URLSearchParams(window.location.search).get('q') || '';
+    if (initialQuery) {
+      curSearch = initialQuery.toLowerCase().trim();
+      const searchInput = document.getElementById('searchInput');
+      const navInput = document.getElementById('navSearchInput');
+      const heroInput = document.getElementById('heroSearchInput');
+      if (searchInput) searchInput.value = initialQuery;
+      if (navInput) navInput.value = initialQuery;
+      if (heroInput) heroInput.value = initialQuery;
+    }
+    renderGrid();
+    if (PRODUCTS.length > 0) {
+      const withDisc = PRODUCTS.filter(p => p.orig > p.price);
+      renderAiStrip(withDisc.length >= 3 ? withDisc : PRODUCTS.slice(0, 3));
+      setSpotlight(PRODUCTS[0].id);
+    }
+
+    // Show floating AI chat button only when the main AI sidebar card is out of view.
+    (function initAiFloatingTrigger() {
+      const aiSection = document.querySelector('.ai-sc');
+      const fab = document.getElementById('aiFab');
+      const panel = document.getElementById('aiFloatPanel');
+      if (!aiSection || !fab || !panel) return;
+
+      const closePanel = () => panel.classList.remove('open');
+      const onObserve = (entries) => {
+        const isVisible = entries[0]?.isIntersecting === true;
+        fab.classList.toggle('show', !isVisible);
+        if (isVisible) closePanel();
+      };
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(onObserve, { threshold: 0.2 });
+        observer.observe(aiSection);
+      } else {
+        fab.classList.add('show');
+      }
+    })();
+
+    // Fetch real ratings then re-render cards
+    (async function loadRatings() {
+      if (!PRODUCTS.length) return;
+      const ids = PRODUCTS.map(p => p.id).join(',');
+      try {
+        const res = await fetch(`/api/v1/reviews/ratings/?product_ids=${ids}`);
+        if (res.ok) {
+          RATINGS = await res.json();
+          renderGrid();
+          if (curStripList.length > 0) renderAiStrip(curStripList);
+          if (PRODUCTS.length > 0) setSpotlight(PRODUCTS[0].id);
+        }
+      } catch (e) { /* ratings unavailable - cards stay with '-' */ }
+    })();
+  </script>
+</body>
+
+</html>
+
+

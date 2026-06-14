@@ -1,0 +1,158 @@
+﻿{% load currency %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickMall | Don hang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  {% include 'partials/shop_nav_styles.html' %}
+  <style>
+    :root{--bg:#f2f6fb;--ink:#12243b;--muted:#6a788d;--line:#d7e1ee;--brand:#f97316;--brand-dk:#ea580c;--soft:#fff0e7;--ok:#059669;--bad:#dc2626;--info:#2563eb}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Be Vietnam Pro',sans-serif;background:radial-gradient(circle at 8% 0%,#ffe7d6,transparent 34%),var(--bg);color:var(--ink)}
+    .nav{position:sticky;top:0;z-index:9;background:#ffffffe6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .nav-inner{max-width:1140px;height:64px;margin:auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:800}
+    .links{display:flex;gap:8px}
+    .links a{text-decoration:none;color:var(--muted);font-weight:600;padding:8px 12px;border-radius:10px}
+    .links a:hover,.links a.active{background:var(--soft);color:var(--brand)}
+
+    .page{max-width:1140px;margin:24px auto;padding:0 16px}
+    .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+    .hero h1{font-size:1.55rem}
+    .hero p{color:var(--muted);margin-top:4px}
+    .stats{display:flex;gap:10px;flex-wrap:wrap}
+    .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:.86rem;color:var(--muted)}
+    .stat b{color:var(--ink)}
+
+    .order{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 3px 14px rgba(18,36,59,.04)}
+    .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #edf2f9}
+    .code{font-weight:800}
+    .date{color:var(--muted);font-size:.88rem;margin-top:4px}
+    .amount{font-size:1.2rem;font-weight:800;color:var(--brand)}
+    .badge{margin-top:5px;display:inline-block;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:700}
+    .b-ok{background:#dcfce7;color:var(--ok)}.b-bad{background:#fee2e2;color:var(--bad)}.b-info{background:#dbeafe;color:var(--info)}.b-warn{background:#fef3c7;color:#92400e}
+
+    .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    .box{background:#f8fbff;border:1px solid #e8eef8;border-radius:12px;padding:10px}
+    .lbl{font-size:.74rem;color:var(--muted);text-transform:uppercase}
+    .val{font-weight:700;margin-top:3px}
+    .items{margin-top:12px;border:1px solid #eef2f8;border-radius:12px;overflow:hidden}
+    .item{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid #eef2f8;background:#fff}
+    .item:last-child{border-bottom:none}
+    .thumb{width:54px;height:54px;border-radius:10px;background:#f3f6fb;display:flex;align-items:center;justify-content:center;color:#a2b0c2;overflow:hidden}
+    .thumb img{width:54px;height:54px;object-fit:cover}
+    .iname{font-weight:700;font-size:.92rem}
+    .isub{font-size:.83rem;color:var(--muted);margin-top:2px}
+    .iprice{font-weight:800;color:var(--brand)}
+
+    .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+    .step{border:1px dashed #d9e4f2;border-radius:10px;padding:9px;text-align:center;font-size:.8rem;color:#7a889d}
+    .step i{display:block;margin-bottom:5px}
+    .step.done{border-color:#fdba74;background:#fff7ed;color:var(--brand-dk);font-weight:700}
+
+    .empty{text-align:center;background:#fff;border:1px dashed var(--line);border-radius:16px;padding:50px 20px;color:var(--muted)}
+    .empty i{font-size:2.6rem;margin-bottom:10px;color:#a5b3c5}
+    .btn{display:inline-block;margin-top:12px;text-decoration:none;background:linear-gradient(120deg,var(--brand),var(--brand-dk));color:#fff;padding:10px 15px;border-radius:10px;font-weight:700}
+
+    @media(max-width:860px){.meta{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  {% include 'partials/shop_nav.html' with active_page='orders' %}
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <h1>Don hang cua toi</h1>
+        <p>Theo doi tien trinh xu ly, giao van va thanh toan theo tung don.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>{{orders|length}}</b> don</div>
+      </div>
+    </section>
+
+    {% if orders %}
+      {% for o in orders %}
+      <article class="order">
+        <div class="top">
+          <div>
+            <div class="code"><i class="fa-solid fa-receipt" style="color:#f97316"></i> #{{o.id}}</div>
+            <div class="date">{{o.created_at|default:""}}</div>
+          </div>
+          <div style="text-align:right">
+            <div class="amount">{{ o.total_price|default:"0"|vnd }}</div>
+            {% if o.status == 'completed' or o.status == 'delivered' %}<span class="badge b-ok">HOAN THANH</span>
+            {% elif o.status == 'cancelled' %}<span class="badge b-bad">DA HUY</span>
+            {% elif o.status == 'processing' or o.status == 'confirmed' %}<span class="badge b-info">DANG XU LY</span>
+            {% else %}<span class="badge b-warn">{{o.status|upper|default:"PENDING"}}</span>{% endif %}
+          </div>
+        </div>
+
+        <div class="meta">
+          <div class="box">
+            <div class="lbl">Thanh toan</div>
+            <div class="val">
+              {% if o.payment_status == 'paid' or o.payment_status == 'success' %}
+                <span style="color:var(--ok)">Da thanh toan</span>
+              {% else %}
+                {{o.payment_method|default:"COD"}} - cho thanh toan
+              {% endif %}
+            </div>
+          </div>
+          <div class="box">
+            <div class="lbl">Dia chi giao hang</div>
+            <div class="val">
+              {% if o.shipping_address.address_line %}
+                {{o.shipping_address.address_line|truncatechars:90}}
+              {% else %}
+                {{o.shipping_address|default:"-"|truncatechars:90}}
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <div class="items">
+          {% for it in o.items %}
+          <div class="item">
+            <div class="thumb">
+              {% if it.product_image_url %}
+                <img src="{{it.product_image_url}}" alt="{{it.product_name}}">
+              {% else %}
+                <i class="fa-solid fa-box"></i>
+              {% endif %}
+            </div>
+            <div>
+              <div class="iname">{{it.product_name}}</div>
+              <div class="isub">So luong: x{{it.quantity}}</div>
+            </div>
+            <div class="iprice">{{ it.sales_price|vnd }}</div>
+          </div>
+          {% empty %}
+          <div class="item"><div class="isub">Khong co chi tiet san pham.</div></div>
+          {% endfor %}
+        </div>
+
+        <div class="timeline">
+          <div class="step done"><i class="fa-solid fa-bag-shopping"></i>Dat hang</div>
+          <div class="step {% if o.status == 'confirmed' or o.status == 'processing' or o.status == 'shipping' or o.status == 'delivered' or o.status == 'completed' %}done{% endif %}"><i class="fa-solid fa-box-open"></i>Xac nhan</div>
+          <div class="step {% if o.status == 'shipping' or o.status == 'delivered' or o.status == 'completed' %}done{% endif %}"><i class="fa-solid fa-truck"></i>Dang giao</div>
+          <div class="step {% if o.status == 'delivered' or o.status == 'completed' %}done{% endif %}"><i class="fa-solid fa-house"></i>Da nhan</div>
+        </div>
+      </article>
+      {% endfor %}
+    {% else %}
+      <div class="empty">
+        <i class="fa-solid fa-box-open"></i>
+        <h3>Chua co don hang</h3>
+        <p>Ban chua dat don nao trong phien hien tai.</p>
+        <a class="btn" href="/">Mua sam ngay</a>
+      </div>
+    {% endif %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickMall — Đăng nhập</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: #0f0f0f;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* ── LEFT PANEL ───────────────────────────────── */
+    .panel-left {
+      flex: 1.1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px 52px;
+      overflow: hidden;
+      background: #111;
+    }
+
+    /* Gradient glow */
+    .panel-left::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(249,115,22,0.35) 0%, transparent 70%);
+      top: -200px; left: -150px;
+      pointer-events: none;
+    }
+    .panel-left::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(234,88,12,0.2) 0%, transparent 70%);
+      bottom: -150px; right: -100px;
+      pointer-events: none;
+    }
+
+    /* Grid pattern */
+    .grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      position: relative; z-index: 2;
+    }
+    .brand-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, #F97316, #EA580C);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.2rem; color: #fff;
+      box-shadow: 0 8px 24px rgba(249,115,22,.4);
+    }
+    .brand-name {
+      font-size: 1.4rem; font-weight: 800;
+      color: #fff; letter-spacing: -0.5px;
+    }
+
+    .left-content {
+      position: relative; z-index: 2;
+      flex: 1;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 40px 0;
+    }
+    .left-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(249,115,22,.15); border: 1px solid rgba(249,115,22,.3);
+      color: #FB923C; font-size: .78rem; font-weight: 600;
+      padding: 5px 12px; border-radius: 99px; margin-bottom: 24px;
+      width: fit-content;
+    }
+    .left-tag i { font-size: .65rem; }
+    .left-heading {
+      font-size: 2.8rem; font-weight: 900; color: #fff;
+      line-height: 1.15; letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+    .left-heading span { color: #F97316; }
+    .left-desc {
+      font-size: .95rem; color: #78716C;
+      line-height: 1.7; max-width: 360px;
+      margin-bottom: 48px;
+    }
+
+    /* Stats row */
+    .stats-row {
+      display: flex; gap: 32px;
+    }
+    .stat { }
+    .stat-num {
+      font-size: 1.6rem; font-weight: 800; color: #fff; line-height: 1;
+    }
+    .stat-num span { color: #F97316; }
+    .stat-label { font-size: .78rem; color: #57534E; margin-top: 3px; }
+
+    /* Floating card */
+    .float-card {
+      position: absolute; right: 48px;
+      background: rgba(255,255,255,.05);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 18px; padding: 18px 22px;
+      display: flex; align-items: center; gap: 14px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+      animation: cardFloat 4s ease-in-out infinite alternate;
+      z-index: 2;
+    }
+    .float-card-1 { top: 30%; }
+    .float-card-2 { bottom: 28%; animation-delay: -2s; }
+    @keyframes cardFloat {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(-14px); }
+    }
+    .fc-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .fc-icon-orange { background: rgba(249,115,22,.2); color: #F97316; }
+    .fc-icon-green  { background: rgba(16,185,129,.2); color: #10B981; }
+    .fc-text { }
+    .fc-label { font-size: .73rem; color: #78716C; }
+    .fc-value { font-size: .95rem; font-weight: 700; color: #fff; }
+
+    /* Bottom marquee strip */
+    .marquee-wrap {
+      position: relative; z-index: 2;
+      overflow: hidden; width: 100%;
+    }
+    .marquee-track {
+      display: flex; gap: 24px;
+      animation: marquee 18s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08);
+      color: #A8A29E; font-size: .78rem; font-weight: 500;
+      padding: 6px 14px; border-radius: 99px; flex-shrink: 0;
+    }
+    .marquee-tag i { color: #F97316; font-size: .7rem; }
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── RIGHT PANEL ──────────────────────────────── */
+    .panel-right {
+      width: 480px; flex-shrink: 0;
+      background: #fff;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 56px 52px;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .panel-right::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, #F97316, #FBBF24, #F97316);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .form-eyebrow {
+      font-size: .73rem; font-weight: 700; color: #F97316;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      margin-bottom: 10px;
+    }
+    .form-title {
+      font-size: 2rem; font-weight: 900; color: #111827;
+      letter-spacing: -1px; margin-bottom: 8px;
+    }
+    .form-sub {
+      font-size: .9rem; color: #9CA3AF; margin-bottom: 36px;
+      line-height: 1.5;
+    }
+    .form-sub a { color: #F97316; font-weight: 600; text-decoration: none; }
+    .form-sub a:hover { text-decoration: underline; }
+
+    .alert {
+      display: flex; align-items: center; gap: 10px;
+      padding: 13px 16px; border-radius: 12px;
+      font-size: .875rem; font-weight: 500; margin-bottom: 24px;
+    }
+    .alert-error { background: #FEF2F2; border: 1px solid #FCA5A5; color: #B91C1C; }
+
+    .form-group { margin-bottom: 20px; }
+    .form-label {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: .78rem; font-weight: 700; color: #374151;
+      text-transform: uppercase; letter-spacing: .6px; margin-bottom: 8px;
+    }
+
+    .input-box {
+      position: relative;
+    }
+    .input-prefix {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 48px;
+      display: flex; align-items: center; justify-content: center;
+      color: #D1D5DB; font-size: .95rem;
+      pointer-events: none;
+      transition: color .2s;
+    }
+    .form-input {
+      width: 100%;
+      padding: 13px 44px 13px 48px;
+      border: 1.5px solid #E5E7EB; border-radius: 12px;
+      font-size: .93rem; font-family: 'Inter', sans-serif;
+      color: #111827; background: #FAFAFA;
+      outline: none; transition: all .2s;
+      -webkit-appearance: none;
+    }
+    .form-input::placeholder { color: #D1D5DB; }
+    .form-input:focus {
+      border-color: #F97316; background: #fff;
+      box-shadow: 0 0 0 4px rgba(249,115,22,.12);
+    }
+    .form-input:focus ~ .input-prefix { color: #F97316; }
+    .toggle-pw {
+      position: absolute; right: 0; top: 0; bottom: 0;
+      width: 44px;
+      display: flex; align-items: center; justify-content: center;
+      color: #9CA3AF; cursor: pointer; font-size: .9rem;
+      transition: color .2s;
+    }
+    .toggle-pw:hover { color: #F97316; }
+
+    .btn-submit {
+      width: 100%; padding: 14px;
+      background: linear-gradient(135deg, #F97316, #EA580C);
+      color: #fff; border: none; border-radius: 12px;
+      font-size: .97rem; font-weight: 700;
+      cursor: pointer; transition: all .2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 4px 20px rgba(249,115,22,.35);
+      margin-top: 8px;
+      position: relative; overflow: hidden;
+    }
+    .btn-submit::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.15), transparent);
+      opacity: 0; transition: opacity .2s;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(249,115,22,.45); }
+    .btn-submit:hover::before { opacity: 1; }
+    .btn-submit:active { transform: translateY(0); }
+
+    /* Demo accounts */
+    .demo-box {
+      margin-top: 28px;
+      background: #FFFBF5;
+      border: 1.5px dashed #FED7AA;
+      border-radius: 14px; padding: 18px 20px;
+    }
+    .demo-header {
+      display: flex; align-items: center; gap: 7px;
+      font-size: .73rem; font-weight: 700; color: #92400E;
+      text-transform: uppercase; letter-spacing: .6px;
+      margin-bottom: 14px;
+    }
+    .demo-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .demo-item {
+      background: #fff; border: 1px solid #FED7AA; border-radius: 10px;
+      padding: 10px 12px; cursor: pointer;
+      transition: all .15s; position: relative;
+    }
+    .demo-item:hover { border-color: #F97316; box-shadow: 0 2px 8px rgba(249,115,22,.15); }
+    .demo-role {
+      font-size: .7rem; font-weight: 700; color: #9CA3AF;
+      text-transform: uppercase; letter-spacing: .4px; margin-bottom: 3px;
+    }
+    .demo-cred { font-size: .82rem; font-weight: 600; color: #374151; }
+    .demo-cred span { color: #F97316; }
+    .demo-hint {
+      font-size: .72rem; color: #9CA3AF; margin-top: 11px;
+      text-align: center;
+    }
+    .demo-hint i { color: #F97316; }
+
+    .divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 20px 0;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: #F3F4F6;
+    }
+    .divider span { font-size: .78rem; color: #D1D5DB; white-space: nowrap; }
+
+    @media (max-width: 900px) {
+      .panel-left { display: none; }
+      .panel-right { width: 100%; padding: 40px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── LEFT ───────────────────────────────────────── -->
+<div class="panel-left">
+  <div class="grid-bg"></div>
+
+  <div class="brand">
+    <div class="brand-icon">Q</div>
+    <span class="brand-name">QuickMall</span>
+  </div>
+
+  <div class="left-content">
+    <div class="left-tag"><i class="fas fa-circle"></i> Nền tảng mua sắm #1</div>
+    <h1 class="left-heading">Mua sắm<br>thông minh<br><span>hơn mỗi ngày.</span></h1>
+    <p class="left-desc">Khám phá hàng nghìn sản phẩm với giá tốt nhất. Giao hàng nhanh, thanh toán an toàn, hỗ trợ 24/7.</p>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">10<span>K+</span></div>
+        <div class="stat-label">Sản phẩm</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">50<span>K+</span></div>
+        <div class="stat-label">Khách hàng</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4.9<span>★</span></div>
+        <div class="stat-label">Đánh giá</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating cards -->
+  <div class="float-card float-card-1">
+    <div class="fc-icon fc-icon-orange"><i class="fas fa-box"></i></div>
+    <div class="fc-text">
+      <div class="fc-label">Đơn hàng mới</div>
+      <div class="fc-value">vừa được đặt</div>
+    </div>
+  </div>
+  <div class="float-card float-card-2">
+    <div class="fc-icon fc-icon-green"><i class="fas fa-shield-check"></i></div>
+    <div class="fc-text">
+      <div class="fc-label">Bảo mật</div>
+      <div class="fc-value">JWT Secured</div>
+    </div>
+  </div>
+
+  <!-- Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-tag"><i class="fas fa-book"></i> Sách</span>
+      <span class="marquee-tag"><i class="fas fa-microchip"></i> Điện tử</span>
+      <span class="marquee-tag"><i class="fas fa-tshirt"></i> Thời trang</span>
+      <span class="marquee-tag"><i class="fas fa-truck"></i> Giao hàng nhanh</span>
+      <span class="marquee-tag"><i class="fas fa-star"></i> Đánh giá cao</span>
+      <span class="marquee-tag"><i class="fas fa-lock"></i> Thanh toán an toàn</span>
+      <span class="marquee-tag"><i class="fas fa-headset"></i> Hỗ trợ 24/7</span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-tag"><i class="fas fa-book"></i> Sách</span>
+      <span class="marquee-tag"><i class="fas fa-microchip"></i> Điện tử</span>
+      <span class="marquee-tag"><i class="fas fa-tshirt"></i> Thời trang</span>
+      <span class="marquee-tag"><i class="fas fa-truck"></i> Giao hàng nhanh</span>
+      <span class="marquee-tag"><i class="fas fa-star"></i> Đánh giá cao</span>
+      <span class="marquee-tag"><i class="fas fa-lock"></i> Thanh toán an toàn</span>
+      <span class="marquee-tag"><i class="fas fa-headset"></i> Hỗ trợ 24/7</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── RIGHT ──────────────────────────────────────── -->
+<div class="panel-right">
+  <div class="form-eyebrow">Chào mừng trở lại</div>
+  <h1 class="form-title">Đăng nhập</h1>
+  <p class="form-sub">
+    Chưa có tài khoản? <a href="/register/">Đăng ký miễn phí</a>
+  </p>
+
+  {% if message %}
+  <div class="alert alert-error">
+    <i class="fas fa-exclamation-circle"></i> {{ message }}
+  </div>
+  {% endif %}
+
+  <form method="POST" id="loginForm">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label class="form-label" for="username">Tên đăng nhập</label>
+      <div class="input-box">
+        <input class="form-input" type="text" id="username" name="username"
+               placeholder="Nhập tên đăng nhập" autocomplete="username" required>
+        <span class="input-prefix"><i class="fas fa-user"></i></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="password">
+        Mật khẩu
+      </label>
+      <div class="input-box">
+        <input class="form-input" type="password" id="password" name="password"
+               placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+        <span class="input-prefix"><i class="fas fa-lock"></i></span>
+        <span class="toggle-pw" id="togglePw" onclick="togglePassword('password','togglePw')">
+          <i class="fas fa-eye" id="togglePwIcon"></i>
+        </span>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit">
+      <i class="fas fa-sign-in-alt"></i> Đăng nhập
+    </button>
+  </form>
+
+  <div class="divider"><span>Tài khoản demo</span></div>
+
+  <div class="demo-box">
+    <div class="demo-header"><i class="fas fa-key"></i> Click để điền nhanh</div>
+    <div class="demo-grid">
+      <div class="demo-item" onclick="fillDemo('admin','admin123')">
+        <div class="demo-role">Admin</div>
+        <div class="demo-cred">admin / <span>admin123</span></div>
+      </div>
+      <div class="demo-item" onclick="fillDemo('staff1','staff123')">
+        <div class="demo-role">Staff</div>
+        <div class="demo-cred">staff1 / <span>staff123</span></div>
+      </div>
+      <div class="demo-item" onclick="fillDemo('customer1','pass123')">
+        <div class="demo-role">Customer</div>
+        <div class="demo-cred">customer1 / <span>pass123</span></div>
+      </div>
+      <div class="demo-item" onclick="fillDemo('customer2','pass123')">
+        <div class="demo-role">Customer 2</div>
+        <div class="demo-cred">customer2 / <span>pass123</span></div>
+      </div>
+    </div>
+    <p class="demo-hint"><i class="fas fa-mouse-pointer"></i> Click vào card để điền tự động</p>
+  </div>
+</div>
+
+<script>
+  function togglePassword(inputId, toggleId) {
+    const input = document.getElementById(inputId);
+    const icon  = document.querySelector('#' + toggleId + ' i');
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.className = 'fas fa-eye-slash';
+    } else {
+      input.type = 'password';
+      icon.className = 'fas fa-eye';
+    }
+  }
+
+  function fillDemo(user, pass) {
+    document.getElementById('username').value = user;
+    document.getElementById('password').value = pass;
+    document.getElementById('username').dispatchEvent(new Event('input'));
+    document.getElementById('password').dispatchEvent(new Event('input'));
+    // Highlight effect
+    document.querySelectorAll('.demo-item').forEach(el => el.style.borderColor = '');
+    event.currentTarget.style.borderColor = '#F97316';
+    event.currentTarget.style.background = '#FFF7ED';
+  }
+</script>
+</body>
+</html>

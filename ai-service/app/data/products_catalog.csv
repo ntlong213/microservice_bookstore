@@ -1,0 +1,501 @@
+product_id,name,product_type,category,price,tags,brand_or_author
+1,Clean Code,book,Sách Lập Trình,18.99,"programming,clean code,agile",Robert C. Martin
+2,The Pragmatic Programmer,book,Sách Lập Trình,22.5,"programming,career,software",David Thomas
+3,Design Patterns,book,Sách Lập Trình,25.0,"design patterns,OOP,architecture",Gang of Four
+4,Lập Trình Python Từ Cơ Bản Đến Nâng Cao,book,Sách Lập Trình,9.99,"python,programming,tiếng việt",Nguyễn Văn An
+5,Tư Duy Nhanh và Chậm,book,Sách Kinh Doanh,12.5,"psychology,decision making,thinking",Daniel Kahneman
+6,Khởi Nghiệp Tinh Gọn,book,Sách Kinh Doanh,10.99,"startup,entrepreneurship,lean",Eric Ries
+7,Atomic Habits,book,Sách Kinh Doanh,14.99,"habits,self improvement,productivity",James Clear
+8,Nhà Giả Kim,book,Sách Văn Học,7.5,"novel,philosophy,inspirational",Paulo Coelho
+9,Sapiens: Lược Sử Loài Người,book,Sách Văn Học,16.99,"history,science,humanity",Yuval Noah Harari
+10,Đắc Nhân Tâm,book,Sách Văn Học,8.99,"psychology,communication,self help",Dale Carnegie
+11,JavaScript: The Good Parts,book,Sách Lập Trình,16.99,"javascript,web,programming,frontend",Douglas Crockford
+12,You Don't Know JS: Scope and Closures,book,Sách Lập Trình,14.5,"javascript,scope,closure,advanced",Kyle Simpson
+13,Dune - Xứ Cát,book,Sách Văn Học,13.99,"sci-fi,novel,epic,fantasy",Frank Herbert
+14,Số Đỏ,book,Sách Văn Học,6.99,"văn học việt,trào phúng,cổ điển",Vũ Trọng Phụng
+15,Thinking in Systems,book,Sách Kinh Doanh,19.99,"systems thinking,management",Donella Meadows
+16,Deep Work,book,Sách Kinh Doanh,15.99,"productivity,focus,career,deep work",Cal Newport
+17,The Lean Startup,book,Sách Kinh Doanh,11.99,"startup,lean,entrepreneurship",Eric Ries
+18,MacBook Air M2 13 inch,electronics,Laptop & PC,1149.0,"laptop,apple,M2,ultrabook",Apple
+19,Dell XPS 15 9530,electronics,Laptop & PC,1599.0,"laptop,dell,gaming,creator",Dell
+20,ASUS ZenBook 14 OLED,electronics,Laptop & PC,849.0,"laptop,asus,OLED,ultrabook",ASUS
+21,iPhone 15 Pro Max 256GB,electronics,Điện thoại,1199.0,"iphone,apple,smartphone,5G",Apple
+22,Samsung Galaxy S24 Ultra,electronics,Điện thoại,1099.0,"samsung,android,smartphone,S Pen",Samsung
+23,Sony WH-1000XM5,electronics,Thiết bị âm thanh,329.0,"headphone,sony,ANC,bluetooth",Sony
+24,JBL Charge 5,electronics,Thiết bị âm thanh,149.99,"speaker,JBL,bluetooth,waterproof",JBL
+25,iPad Pro M4 11 inch,electronics,Điện thoại,999.0,"ipad,apple,M4,tablet",Apple
+26,Apple AirPods Pro 2nd Gen,electronics,Thiết bị âm thanh,249.0,"airpods,apple,TWS,ANC,bluetooth",Apple
+27,Xiaomi Redmi Note 13 Pro 256GB,electronics,Điện thoại,329.0,"xiaomi,android,smartphone,midrange",Xiaomi
+28,Logitech MX Master 3S,electronics,Phụ kiện,99.99,"mouse,logitech,wireless,ergonomic",Logitech
+29,Samsung 27-inch 4K Monitor,electronics,Phụ kiện,399.0,"monitor,samsung,4K,UHD,display",Samsung
+30,Bàn phím cơ Keychron K2 Pro,electronics,Phụ kiện,89.99,"keyboard,mechanical,keychron,RGB",Keychron
+31,Áo Sơ Mi Nam Oxford Premium,fashion,Áo nam,29.99,"sơ mi,nam,oxford,formal,cotton",Local Brand
+32,Áo Thun Nam Polo Ralph Lauren,fashion,Áo nam,49.99,"polo,nam,ralph lauren,casual",Ralph Lauren
+33,Áo Khoác Bomber Nam Uniqlo,fashion,Áo nam,59.99,"áo khoác,bomber,nam,Uniqlo,streetwear",Uniqlo
+34,Quần Jean Nam Levi's 511 Slim Fit,fashion,Quần & Váy,69.99,"quần jean,levi's,nam,slim fit",Levi's
+35,Váy Maxi Hoa Nữ Zara,fashion,Quần & Váy,39.99,"váy,nữ,maxi,zara,boho",Zara
+36,Quần Tây Nam Ống Suông Business,fashion,Quần & Váy,45.0,"quần tây,nam,formal,office",Local Brand
+37,Áo Hoodie Nam Oversize Unisex,fashion,Áo nam,39.99,"hoodie,oversize,unisex,streetwear",Local Brand
+38,Giày Nike Air Force 1 Low White,fashion,Giày dép,110.0,"nike,sneaker,air force 1,classic",Nike
+39,Giày Adidas Stan Smith,fashion,Giày dép,95.0,"adidas,sneaker,stan smith,leather",Adidas
+40,Túi Tote Canvas Minimalist,fashion,Túi xách,24.99,"túi tote,canvas,unisex,minimalist",Local Brand
+41,Ba Lô Laptop Samsonite Cityscape,fashion,Túi xách,79.99,"ba lô,samsonite,laptop bag,travel",Samsonite
+42,Python Essentials,book,Sách Lập Trình,10.82,"python,programming,essentials",Author Python
+43,TypeScript Essentials,book,Sách Lập Trình,11.25,"typescript,programming,essentials",Author TypeScript
+44,Elixir Advanced,book,Sách Lập Trình,16.95,"elixir,programming,advanced",Author Elixir
+45,Kotlin Mastery,book,Sách Lập Trình,16.15,"kotlin,programming,mastery",Author Kotlin
+46,Python Complete Guide,book,Sách Lập Trình,11.83,"python,programming,complete guide",Author Python
+47,Kotlin Mastery,book,Sách Lập Trình,23.73,"kotlin,programming,mastery",Author Kotlin
+48,Java Advanced,book,Sách Lập Trình,28.01,"java,programming,advanced",Author Java
+49,R Deep Dive,book,Sách Lập Trình,27.44,"r,programming,deep dive",Author R
+50,TypeScript Deep Dive,book,Sách Lập Trình,9.13,"typescript,programming,deep dive",Author TypeScript
+51,Scala Pro Tips,book,Sách Lập Trình,11.13,"scala,programming,pro tips",Author Scala
+52,Python Deep Dive,book,Sách Lập Trình,23.0,"python,programming,deep dive",Author Python
+53,Java Advanced,book,Sách Lập Trình,15.12,"java,programming,advanced",Author Java
+54,TypeScript Pro Tips,book,Sách Lập Trình,14.56,"typescript,programming,pro tips",Author TypeScript
+55,Dart Advanced,book,Sách Lập Trình,25.13,"dart,programming,advanced",Author Dart
+56,Go Cookbook,book,Sách Lập Trình,25.82,"go,programming,cookbook",Author Go
+57,C++ Cookbook,book,Sách Lập Trình,20.85,"c++,programming,cookbook",Author C++
+58,Go Advanced,book,Sách Lập Trình,17.35,"go,programming,advanced",Author Go
+59,R Cookbook,book,Sách Lập Trình,18.11,"r,programming,cookbook",Author R
+60,Kotlin Pro Tips,book,Sách Lập Trình,19.92,"kotlin,programming,pro tips",Author Kotlin
+61,TypeScript Mastery,book,Sách Lập Trình,19.7,"typescript,programming,mastery",Author TypeScript
+62,Dart Complete Guide,book,Sách Lập Trình,24.23,"dart,programming,complete guide",Author Dart
+63,JavaScript Pro Tips,book,Sách Lập Trình,22.81,"javascript,programming,pro tips",Author JavaScript
+64,Java Mastery,book,Sách Lập Trình,16.07,"java,programming,mastery",Author Java
+65,TypeScript Deep Dive,book,Sách Lập Trình,24.18,"typescript,programming,deep dive",Author TypeScript
+66,TypeScript Mastery,book,Sách Lập Trình,9.33,"typescript,programming,mastery",Author TypeScript
+67,PHP Deep Dive,book,Sách Lập Trình,26.45,"php,programming,deep dive",Author PHP
+68,Go Advanced,book,Sách Lập Trình,27.81,"go,programming,advanced",Author Go
+69,C++ From Zero,book,Sách Lập Trình,20.16,"c++,programming,from zero",Author C++
+70,Scala Advanced,book,Sách Lập Trình,22.4,"scala,programming,advanced",Author Scala
+71,Swift In Practice,book,Sách Lập Trình,20.42,"swift,programming,in practice",Author Swift
+72,Java Complete Guide,book,Sách Lập Trình,29.82,"java,programming,complete guide",Author Java
+73,Swift From Zero,book,Sách Lập Trình,24.77,"swift,programming,from zero",Author Swift
+74,Python Advanced,book,Sách Lập Trình,11.82,"python,programming,advanced",Author Python
+75,C++ Advanced,book,Sách Lập Trình,14.37,"c++,programming,advanced",Author C++
+76,Go Essentials,book,Sách Lập Trình,29.04,"go,programming,essentials",Author Go
+77,Ruby From Zero,book,Sách Lập Trình,9.0,"ruby,programming,from zero",Author Ruby
+78,PHP Deep Dive,book,Sách Lập Trình,19.71,"php,programming,deep dive",Author PHP
+79,Scala Deep Dive,book,Sách Lập Trình,10.73,"scala,programming,deep dive",Author Scala
+80,Elixir Advanced,book,Sách Lập Trình,25.7,"elixir,programming,advanced",Author Elixir
+81,TypeScript Deep Dive,book,Sách Lập Trình,20.47,"typescript,programming,deep dive",Author TypeScript
+82,Ruby From Zero,book,Sách Lập Trình,9.6,"ruby,programming,from zero",Author Ruby
+83,Go Essentials,book,Sách Lập Trình,29.06,"go,programming,essentials",Author Go
+84,Python Cookbook,book,Sách Lập Trình,16.02,"python,programming,cookbook",Author Python
+85,Go Advanced,book,Sách Lập Trình,22.41,"go,programming,advanced",Author Go
+86,Java From Zero,book,Sách Lập Trình,10.34,"java,programming,from zero",Author Java
+87,Dart Complete Guide,book,Sách Lập Trình,16.8,"dart,programming,complete guide",Author Dart
+88,C++ Deep Dive,book,Sách Lập Trình,26.31,"c++,programming,deep dive",Author C++
+89,Ruby Advanced,book,Sách Lập Trình,24.91,"ruby,programming,advanced",Author Ruby
+90,TypeScript Cookbook,book,Sách Lập Trình,15.42,"typescript,programming,cookbook",Author TypeScript
+91,Elixir Essentials,book,Sách Lập Trình,25.29,"elixir,programming,essentials",Author Elixir
+92,TypeScript Mastery,book,Sách Lập Trình,11.65,"typescript,programming,mastery",Author TypeScript
+93,Go Cookbook,book,Sách Lập Trình,11.5,"go,programming,cookbook",Author Go
+94,Java From Zero,book,Sách Lập Trình,18.07,"java,programming,from zero",Author Java
+95,Scala Complete Guide,book,Sách Lập Trình,18.54,"scala,programming,complete guide",Author Scala
+96,Python Mastery,book,Sách Lập Trình,18.43,"python,programming,mastery",Author Python
+97,Scala Pro Tips,book,Sách Lập Trình,15.37,"scala,programming,pro tips",Author Scala
+98,R Advanced,book,Sách Lập Trình,12.32,"r,programming,advanced",Author R
+99,Go Cookbook,book,Sách Lập Trình,19.8,"go,programming,cookbook",Author Go
+100,Java Mastery,book,Sách Lập Trình,19.49,"java,programming,mastery",Author Java
+101,Kotlin Mastery,book,Sách Lập Trình,13.71,"kotlin,programming,mastery",Author Kotlin
+102,PHP Mastery,book,Sách Lập Trình,10.94,"php,programming,mastery",Author PHP
+103,Elixir Cookbook,book,Sách Lập Trình,14.1,"elixir,programming,cookbook",Author Elixir
+104,Elixir Mastery,book,Sách Lập Trình,14.55,"elixir,programming,mastery",Author Elixir
+105,Python Cookbook,book,Sách Lập Trình,10.68,"python,programming,cookbook",Author Python
+106,C++ Cookbook,book,Sách Lập Trình,13.18,"c++,programming,cookbook",Author C++
+107,Elixir Advanced,book,Sách Lập Trình,13.07,"elixir,programming,advanced",Author Elixir
+108,PHP In Practice,book,Sách Lập Trình,10.78,"php,programming,in practice",Author PHP
+109,Go Deep Dive,book,Sách Lập Trình,16.15,"go,programming,deep dive",Author Go
+110,Kotlin Complete Guide,book,Sách Lập Trình,28.51,"kotlin,programming,complete guide",Author Kotlin
+111,R Cookbook,book,Sách Lập Trình,11.83,"r,programming,cookbook",Author R
+112,Elixir Pro Tips,book,Sách Lập Trình,19.33,"elixir,programming,pro tips",Author Elixir
+113,TypeScript Advanced,book,Sách Lập Trình,14.38,"typescript,programming,advanced",Author TypeScript
+114,Dart Pro Tips,book,Sách Lập Trình,16.14,"dart,programming,pro tips",Author Dart
+115,Elixir In Practice,book,Sách Lập Trình,26.64,"elixir,programming,in practice",Author Elixir
+116,Elixir Complete Guide,book,Sách Lập Trình,21.79,"elixir,programming,complete guide",Author Elixir
+117,Python Pro Tips,book,Sách Lập Trình,16.2,"python,programming,pro tips",Author Python
+118,PHP Deep Dive,book,Sách Lập Trình,23.51,"php,programming,deep dive",Author PHP
+119,Go Pro Tips,book,Sách Lập Trình,16.59,"go,programming,pro tips",Author Go
+120,Ruby From Zero,book,Sách Lập Trình,15.62,"ruby,programming,from zero",Author Ruby
+121,C++ Pro Tips,book,Sách Lập Trình,16.19,"c++,programming,pro tips",Author C++
+122,R In Practice,book,Sách Lập Trình,26.22,"r,programming,in practice",Author R
+123,Java From Zero,book,Sách Lập Trình,29.51,"java,programming,from zero",Author Java
+124,Python From Zero,book,Sách Lập Trình,16.87,"python,programming,from zero",Author Python
+125,Rust Complete Guide,book,Sách Lập Trình,26.97,"rust,programming,complete guide",Author Rust
+126,TypeScript Mastery,book,Sách Lập Trình,10.44,"typescript,programming,mastery",Author TypeScript
+127,Rust Deep Dive,book,Sách Lập Trình,28.06,"rust,programming,deep dive",Author Rust
+128,Kotlin Mastery,book,Sách Lập Trình,10.14,"kotlin,programming,mastery",Author Kotlin
+129,TypeScript Advanced,book,Sách Lập Trình,21.3,"typescript,programming,advanced",Author TypeScript
+130,Rust Deep Dive,book,Sách Lập Trình,18.77,"rust,programming,deep dive",Author Rust
+131,R Mastery,book,Sách Lập Trình,14.09,"r,programming,mastery",Author R
+132,Swift Essentials,book,Sách Lập Trình,26.65,"swift,programming,essentials",Author Swift
+133,PHP Mastery,book,Sách Lập Trình,14.21,"php,programming,mastery",Author PHP
+134,Scala Pro Tips,book,Sách Lập Trình,19.51,"scala,programming,pro tips",Author Scala
+135,Elixir Essentials,book,Sách Lập Trình,16.07,"elixir,programming,essentials",Author Elixir
+136,Python Complete Guide,book,Sách Lập Trình,11.58,"python,programming,complete guide",Author Python
+137,TypeScript Pro Tips,book,Sách Lập Trình,24.4,"typescript,programming,pro tips",Author TypeScript
+138,Swift Cookbook,book,Sách Lập Trình,9.89,"swift,programming,cookbook",Author Swift
+139,Kotlin Complete Guide,book,Sách Lập Trình,15.83,"kotlin,programming,complete guide",Author Kotlin
+140,Go In Practice,book,Sách Lập Trình,21.54,"go,programming,in practice",Author Go
+141,Python Pro Tips,book,Sách Lập Trình,19.58,"python,programming,pro tips",Author Python
+142,Elixir Essentials,book,Sách Lập Trình,23.81,"elixir,programming,essentials",Author Elixir
+143,Elixir Advanced,book,Sách Lập Trình,15.72,"elixir,programming,advanced",Author Elixir
+144,TypeScript In Practice,book,Sách Lập Trình,23.44,"typescript,programming,in practice",Author TypeScript
+145,JavaScript Essentials,book,Sách Lập Trình,14.98,"javascript,programming,essentials",Author JavaScript
+146,TypeScript Mastery,book,Sách Lập Trình,17.91,"typescript,programming,mastery",Author TypeScript
+147,PHP Advanced,book,Sách Lập Trình,19.42,"php,programming,advanced",Author PHP
+148,Java In Practice,book,Sách Lập Trình,9.97,"java,programming,in practice",Author Java
+149,Kotlin Complete Guide,book,Sách Lập Trình,25.03,"kotlin,programming,complete guide",Author Kotlin
+150,Elixir Cookbook,book,Sách Lập Trình,26.62,"elixir,programming,cookbook",Author Elixir
+151,Rust Pro Tips,book,Sách Lập Trình,27.17,"rust,programming,pro tips",Author Rust
+152,Swift In Practice,book,Sách Lập Trình,14.92,"swift,programming,in practice",Author Swift
+153,JavaScript Deep Dive,book,Sách Lập Trình,18.29,"javascript,programming,deep dive",Author JavaScript
+154,Kotlin Cookbook,book,Sách Lập Trình,14.86,"kotlin,programming,cookbook",Author Kotlin
+155,C++ Cookbook,book,Sách Lập Trình,28.75,"c++,programming,cookbook",Author C++
+156,JavaScript From Zero,book,Sách Lập Trình,17.52,"javascript,programming,from zero",Author JavaScript
+157,R Pro Tips,book,Sách Lập Trình,11.32,"r,programming,pro tips",Author R
+158,PHP From Zero,book,Sách Lập Trình,24.99,"php,programming,from zero",Author PHP
+159,TypeScript Cookbook,book,Sách Lập Trình,16.48,"typescript,programming,cookbook",Author TypeScript
+160,Swift Complete Guide,book,Sách Lập Trình,13.07,"swift,programming,complete guide",Author Swift
+161,C++ In Practice,book,Sách Lập Trình,29.41,"c++,programming,in practice",Author C++
+162,C++ In Practice,book,Sách Lập Trình,10.53,"c++,programming,in practice",Author C++
+163,Elixir Advanced,book,Sách Lập Trình,9.22,"elixir,programming,advanced",Author Elixir
+164,Ruby Mastery,book,Sách Lập Trình,20.48,"ruby,programming,mastery",Author Ruby
+165,Python In Practice,book,Sách Lập Trình,24.34,"python,programming,in practice",Author Python
+166,Elixir From Zero,book,Sách Lập Trình,23.67,"elixir,programming,from zero",Author Elixir
+167,Elixir Complete Guide,book,Sách Lập Trình,15.38,"elixir,programming,complete guide",Author Elixir
+168,Rust Mastery,book,Sách Lập Trình,13.44,"rust,programming,mastery",Author Rust
+169,Python Mastery,book,Sách Lập Trình,25.5,"python,programming,mastery",Author Python
+170,Swift In Practice,book,Sách Lập Trình,17.69,"swift,programming,in practice",Author Swift
+171,Kotlin From Zero,book,Sách Lập Trình,17.19,"kotlin,programming,from zero",Author Kotlin
+172,C++ From Zero,book,Sách Lập Trình,10.61,"c++,programming,from zero",Author C++
+173,Elixir Pro Tips,book,Sách Lập Trình,27.23,"elixir,programming,pro tips",Author Elixir
+174,Rust Complete Guide,book,Sách Lập Trình,18.98,"rust,programming,complete guide",Author Rust
+175,Scala Deep Dive,book,Sách Lập Trình,11.64,"scala,programming,deep dive",Author Scala
+176,Swift Mastery,book,Sách Lập Trình,20.58,"swift,programming,mastery",Author Swift
+177,Python Pro Tips,book,Sách Lập Trình,19.93,"python,programming,pro tips",Author Python
+178,Rust Mastery,book,Sách Lập Trình,13.47,"rust,programming,mastery",Author Rust
+179,Elixir Advanced,book,Sách Lập Trình,11.21,"elixir,programming,advanced",Author Elixir
+180,Dart Deep Dive,book,Sách Lập Trình,21.44,"dart,programming,deep dive",Author Dart
+181,Go Deep Dive,book,Sách Lập Trình,25.38,"go,programming,deep dive",Author Go
+182,C++ From Zero,book,Sách Lập Trình,12.77,"c++,programming,from zero",Author C++
+183,Java Pro Tips,book,Sách Lập Trình,11.94,"java,programming,pro tips",Author Java
+184,Dart Advanced,book,Sách Lập Trình,12.4,"dart,programming,advanced",Author Dart
+185,R Deep Dive,book,Sách Lập Trình,15.94,"r,programming,deep dive",Author R
+186,JavaScript Complete Guide,book,Sách Lập Trình,13.59,"javascript,programming,complete guide",Author JavaScript
+187,TypeScript In Practice,book,Sách Lập Trình,22.88,"typescript,programming,in practice",Author TypeScript
+188,Python Advanced,book,Sách Lập Trình,12.18,"python,programming,advanced",Author Python
+189,Swift Deep Dive,book,Sách Lập Trình,11.81,"swift,programming,deep dive",Author Swift
+190,Python Mastery,book,Sách Lập Trình,18.22,"python,programming,mastery",Author Python
+191,R In Practice,book,Sách Lập Trình,26.15,"r,programming,in practice",Author R
+192,C++ From Zero,book,Sách Lập Trình,16.16,"c++,programming,from zero",Author C++
+193,Java Deep Dive,book,Sách Lập Trình,23.17,"java,programming,deep dive",Author Java
+194,Rust Mastery,book,Sách Lập Trình,23.04,"rust,programming,mastery",Author Rust
+195,Go In Practice,book,Sách Lập Trình,26.1,"go,programming,in practice",Author Go
+196,Python Cookbook,book,Sách Lập Trình,10.35,"python,programming,cookbook",Author Python
+197,Elixir In Practice,book,Sách Lập Trình,15.04,"elixir,programming,in practice",Author Elixir
+198,Java Cookbook,book,Sách Lập Trình,25.64,"java,programming,cookbook",Author Java
+199,R Cookbook,book,Sách Lập Trình,14.52,"r,programming,cookbook",Author R
+200,MSI Flex 57,electronics,Laptop & PC,1240.22,"laptop,msi,flex,ultrabook",MSI
+201,ASUS Slim 14,electronics,Laptop & PC,1704.31,"laptop,asus,slim,ultrabook",ASUS
+202,Acer Business 98,electronics,Laptop & PC,2182.3,"laptop,acer,business,ultrabook",Acer
+203,Acer Flex 10,electronics,Laptop & PC,1792.21,"laptop,acer,flex,ultrabook",Acer
+204,Dell Slim 33,electronics,Laptop & PC,1719.02,"laptop,dell,slim,ultrabook",Dell
+205,Razer Air 86,electronics,Laptop & PC,2412.12,"laptop,razer,air,ultrabook",Razer
+206,Microsoft Gaming 61,electronics,Laptop & PC,1768.81,"laptop,microsoft,gaming,ultrabook",Microsoft
+207,Dell Gaming 36,electronics,Laptop & PC,1943.6,"laptop,dell,gaming,ultrabook",Dell
+208,MSI Studio 46,electronics,Laptop & PC,1805.97,"laptop,msi,studio,ultrabook",MSI
+209,Microsoft Flex 30,electronics,Laptop & PC,1273.58,"laptop,microsoft,flex,ultrabook",Microsoft
+210,HP Pro 90,electronics,Laptop & PC,1843.93,"laptop,hp,pro,ultrabook",HP
+211,Lenovo Business 33,electronics,Laptop & PC,700.63,"laptop,lenovo,business,ultrabook",Lenovo
+212,Samsung ThinkPad 22,electronics,Laptop & PC,1039.9,"laptop,samsung,thinkpad,ultrabook",Samsung
+213,Dell Business 17,electronics,Laptop & PC,2328.33,"laptop,dell,business,ultrabook",Dell
+214,Acer Ultra 42,electronics,Laptop & PC,1320.5,"laptop,acer,ultra,ultrabook",Acer
+215,Huawei Creator 76,electronics,Laptop & PC,2083.84,"laptop,huawei,creator,ultrabook",Huawei
+216,Dell Flex 25,electronics,Laptop & PC,2449.32,"laptop,dell,flex,ultrabook",Dell
+217,Acer Creator 91,electronics,Laptop & PC,2231.89,"laptop,acer,creator,ultrabook",Acer
+218,LG Creator 66,electronics,Laptop & PC,2412.49,"laptop,lg,creator,ultrabook",LG
+219,Apple Air 24,electronics,Laptop & PC,1737.64,"laptop,apple,air,ultrabook",Apple
+220,Razer Slim 55,electronics,Laptop & PC,2384.95,"laptop,razer,slim,ultrabook",Razer
+221,ASUS Ultra 59,electronics,Laptop & PC,499.7,"laptop,asus,ultra,ultrabook",ASUS
+222,Lenovo Gaming 10,electronics,Laptop & PC,2114.35,"laptop,lenovo,gaming,ultrabook",Lenovo
+223,ASUS Air 32,electronics,Laptop & PC,1571.25,"laptop,asus,air,ultrabook",ASUS
+224,MSI Ultra 59,electronics,Laptop & PC,2155.14,"laptop,msi,ultra,ultrabook",MSI
+225,Dell Pro 25,electronics,Laptop & PC,2081.47,"laptop,dell,pro,ultrabook",Dell
+226,MSI Creator 82,electronics,Laptop & PC,606.12,"laptop,msi,creator,ultrabook",MSI
+227,LG Flex 34,electronics,Laptop & PC,2249.05,"laptop,lg,flex,ultrabook",LG
+228,HP ThinkPad 80,electronics,Laptop & PC,2067.57,"laptop,hp,thinkpad,ultrabook",HP
+229,Acer Pro 95,electronics,Laptop & PC,789.53,"laptop,acer,pro,ultrabook",Acer
+230,HP Gaming 64,electronics,Laptop & PC,922.93,"laptop,hp,gaming,ultrabook",HP
+231,Apple Slim 18,electronics,Laptop & PC,2231.2,"laptop,apple,slim,ultrabook",Apple
+232,ASUS Ultra 95,electronics,Laptop & PC,593.69,"laptop,asus,ultra,ultrabook",ASUS
+233,Lenovo Air 67,electronics,Laptop & PC,1655.58,"laptop,lenovo,air,ultrabook",Lenovo
+234,Lenovo Slim 82,electronics,Laptop & PC,1935.68,"laptop,lenovo,slim,ultrabook",Lenovo
+235,MSI Flex 56,electronics,Laptop & PC,648.21,"laptop,msi,flex,ultrabook",MSI
+236,Lenovo Air 66,electronics,Laptop & PC,584.46,"laptop,lenovo,air,ultrabook",Lenovo
+237,Microsoft Creator 99,electronics,Laptop & PC,561.47,"laptop,microsoft,creator,ultrabook",Microsoft
+238,LG Pro 29,electronics,Laptop & PC,2209.62,"laptop,lg,pro,ultrabook",LG
+239,Microsoft Air 16,electronics,Laptop & PC,2173.9,"laptop,microsoft,air,ultrabook",Microsoft
+240,Samsung Studio 88,electronics,Laptop & PC,1267.67,"laptop,samsung,studio,ultrabook",Samsung
+241,LG Ultra 92,electronics,Laptop & PC,1814.71,"laptop,lg,ultra,ultrabook",LG
+242,MSI Air 21,electronics,Laptop & PC,586.01,"laptop,msi,air,ultrabook",MSI
+243,ASUS Ultra 94,electronics,Laptop & PC,1666.46,"laptop,asus,ultra,ultrabook",ASUS
+244,Acer Flex 63,electronics,Laptop & PC,1910.58,"laptop,acer,flex,ultrabook",Acer
+245,HP Slim 33,electronics,Laptop & PC,1566.02,"laptop,hp,slim,ultrabook",HP
+246,LG Flex 21,electronics,Laptop & PC,2481.65,"laptop,lg,flex,ultrabook",LG
+247,Apple ThinkPad 87,electronics,Laptop & PC,1917.49,"laptop,apple,thinkpad,ultrabook",Apple
+248,Microsoft ThinkPad 94,electronics,Laptop & PC,1700.24,"laptop,microsoft,thinkpad,ultrabook",Microsoft
+249,Razer Gaming 90,electronics,Laptop & PC,2096.09,"laptop,razer,gaming,ultrabook",Razer
+250,Microsoft Studio 13,electronics,Laptop & PC,1242.33,"laptop,microsoft,studio,ultrabook",Microsoft
+251,Razer Business 92,electronics,Laptop & PC,1979.28,"laptop,razer,business,ultrabook",Razer
+252,Microsoft ThinkPad 85,electronics,Laptop & PC,1803.51,"laptop,microsoft,thinkpad,ultrabook",Microsoft
+253,Acer Gaming 31,electronics,Laptop & PC,578.35,"laptop,acer,gaming,ultrabook",Acer
+254,Apple ThinkPad 22,electronics,Laptop & PC,1480.66,"laptop,apple,thinkpad,ultrabook",Apple
+255,Acer Slim 94,electronics,Laptop & PC,853.4,"laptop,acer,slim,ultrabook",Acer
+256,Dell ThinkPad 19,electronics,Laptop & PC,962.06,"laptop,dell,thinkpad,ultrabook",Dell
+257,MSI Ultra 74,electronics,Laptop & PC,1858.26,"laptop,msi,ultra,ultrabook",MSI
+258,Dell Studio 77,electronics,Laptop & PC,2010.91,"laptop,dell,studio,ultrabook",Dell
+259,LG Flex 73,electronics,Laptop & PC,1169.5,"laptop,lg,flex,ultrabook",LG
+260,Huawei Slim 93,electronics,Laptop & PC,2439.17,"laptop,huawei,slim,ultrabook",Huawei
+261,Acer Studio 32,electronics,Laptop & PC,969.56,"laptop,acer,studio,ultrabook",Acer
+262,Samsung Pro 98,electronics,Laptop & PC,1530.55,"laptop,samsung,pro,ultrabook",Samsung
+263,ASUS Business 15,electronics,Laptop & PC,779.61,"laptop,asus,business,ultrabook",ASUS
+264,LG Ultra 97,electronics,Laptop & PC,1870.78,"laptop,lg,ultra,ultrabook",LG
+265,Samsung Ultra 81,electronics,Laptop & PC,2260.54,"laptop,samsung,ultra,ultrabook",Samsung
+266,Microsoft Ultra 72,electronics,Laptop & PC,1499.27,"laptop,microsoft,ultra,ultrabook",Microsoft
+267,Apple Studio 29,electronics,Laptop & PC,1052.38,"laptop,apple,studio,ultrabook",Apple
+268,LG Flex 91,electronics,Laptop & PC,1376.53,"laptop,lg,flex,ultrabook",LG
+269,Dell Slim 70,electronics,Laptop & PC,1291.62,"laptop,dell,slim,ultrabook",Dell
+270,Apple Slim 63,electronics,Laptop & PC,1893.43,"laptop,apple,slim,ultrabook",Apple
+271,Acer Studio 69,electronics,Laptop & PC,527.94,"laptop,acer,studio,ultrabook",Acer
+272,Apple Business 56,electronics,Laptop & PC,1139.63,"laptop,apple,business,ultrabook",Apple
+273,Lenovo Flex 98,electronics,Laptop & PC,1845.73,"laptop,lenovo,flex,ultrabook",Lenovo
+274,Microsoft Studio 85,electronics,Laptop & PC,1889.38,"laptop,microsoft,studio,ultrabook",Microsoft
+275,LG Gaming 14,electronics,Laptop & PC,868.31,"laptop,lg,gaming,ultrabook",LG
+276,LG Studio 35,electronics,Laptop & PC,2130.39,"laptop,lg,studio,ultrabook",LG
+277,Razer Slim 91,electronics,Laptop & PC,2174.85,"laptop,razer,slim,ultrabook",Razer
+278,Acer Ultra 44,electronics,Laptop & PC,2407.97,"laptop,acer,ultra,ultrabook",Acer
+279,Acer Flex 49,electronics,Laptop & PC,1847.28,"laptop,acer,flex,ultrabook",Acer
+280,Acer Gaming 16,electronics,Laptop & PC,735.2,"laptop,acer,gaming,ultrabook",Acer
+281,ASUS Flex 11,electronics,Laptop & PC,1698.89,"laptop,asus,flex,ultrabook",ASUS
+282,Microsoft Slim 61,electronics,Laptop & PC,1907.55,"laptop,microsoft,slim,ultrabook",Microsoft
+283,Dell Gaming 33,electronics,Laptop & PC,1197.18,"laptop,dell,gaming,ultrabook",Dell
+284,Acer Slim 72,electronics,Laptop & PC,732.93,"laptop,acer,slim,ultrabook",Acer
+285,Dell Business 75,electronics,Laptop & PC,2375.46,"laptop,dell,business,ultrabook",Dell
+286,Dell Gaming 42,electronics,Laptop & PC,678.28,"laptop,dell,gaming,ultrabook",Dell
+287,Dell Business 32,electronics,Laptop & PC,879.04,"laptop,dell,business,ultrabook",Dell
+288,Dell Slim 92,electronics,Laptop & PC,1808.3,"laptop,dell,slim,ultrabook",Dell
+289,Razer Slim 67,electronics,Laptop & PC,1928.26,"laptop,razer,slim,ultrabook",Razer
+290,MSI Pro 22,electronics,Laptop & PC,2371.36,"laptop,msi,pro,ultrabook",MSI
+291,Microsoft Slim 58,electronics,Laptop & PC,2165.41,"laptop,microsoft,slim,ultrabook",Microsoft
+292,Samsung Business 57,electronics,Laptop & PC,1197.35,"laptop,samsung,business,ultrabook",Samsung
+293,Acer ThinkPad 33,electronics,Laptop & PC,741.19,"laptop,acer,thinkpad,ultrabook",Acer
+294,Razer Slim 74,electronics,Laptop & PC,1141.7,"laptop,razer,slim,ultrabook",Razer
+295,Lenovo Creator 50,electronics,Laptop & PC,1904.86,"laptop,lenovo,creator,ultrabook",Lenovo
+296,ASUS Business 87,electronics,Laptop & PC,1442.38,"laptop,asus,business,ultrabook",ASUS
+297,Lenovo Flex 14,electronics,Laptop & PC,1730.27,"laptop,lenovo,flex,ultrabook",Lenovo
+298,ASUS Gaming 52,electronics,Laptop & PC,980.45,"laptop,asus,gaming,ultrabook",ASUS
+299,Razer Flex 38,electronics,Laptop & PC,2196.63,"laptop,razer,flex,ultrabook",Razer
+300,ASUS Gaming 69,electronics,Laptop & PC,1463.62,"laptop,asus,gaming,ultrabook",ASUS
+301,Acer Studio 90,electronics,Laptop & PC,1392.85,"laptop,acer,studio,ultrabook",Acer
+302,HP Slim 47,electronics,Laptop & PC,657.65,"laptop,hp,slim,ultrabook",HP
+303,MSI Studio 22,electronics,Laptop & PC,2311.94,"laptop,msi,studio,ultrabook",MSI
+304,Huawei Business 58,electronics,Laptop & PC,1631.46,"laptop,huawei,business,ultrabook",Huawei
+305,Huawei Flex 26,electronics,Laptop & PC,965.3,"laptop,huawei,flex,ultrabook",Huawei
+306,Apple Ultra 99,electronics,Laptop & PC,1331.48,"laptop,apple,ultra,ultrabook",Apple
+307,Microsoft Studio 96,electronics,Laptop & PC,1718.03,"laptop,microsoft,studio,ultrabook",Microsoft
+308,Huawei Gaming 47,electronics,Laptop & PC,848.94,"laptop,huawei,gaming,ultrabook",Huawei
+309,Microsoft Gaming 99,electronics,Laptop & PC,1333.49,"laptop,microsoft,gaming,ultrabook",Microsoft
+310,Samsung Air 84,electronics,Laptop & PC,1270.16,"laptop,samsung,air,ultrabook",Samsung
+311,Dell Business 69,electronics,Laptop & PC,1887.44,"laptop,dell,business,ultrabook",Dell
+312,ASUS Ultra 54,electronics,Laptop & PC,1898.21,"laptop,asus,ultra,ultrabook",ASUS
+313,ASUS Ultra 48,electronics,Laptop & PC,1330.91,"laptop,asus,ultra,ultrabook",ASUS
+314,ASUS Studio 44,electronics,Laptop & PC,1732.7,"laptop,asus,studio,ultrabook",ASUS
+315,Huawei Gaming 47,electronics,Laptop & PC,881.54,"laptop,huawei,gaming,ultrabook",Huawei
+316,Huawei Pro 49,electronics,Laptop & PC,2357.92,"laptop,huawei,pro,ultrabook",Huawei
+317,Lenovo ThinkPad 67,electronics,Laptop & PC,550.5,"laptop,lenovo,thinkpad,ultrabook",Lenovo
+318,ASUS Business 89,electronics,Laptop & PC,1830.62,"laptop,asus,business,ultrabook",ASUS
+319,ASUS Business 15,electronics,Laptop & PC,700.13,"laptop,asus,business,ultrabook",ASUS
+320,Apple Business 37,electronics,Laptop & PC,666.14,"laptop,apple,business,ultrabook",Apple
+321,Razer Slim 32,electronics,Laptop & PC,688.01,"laptop,razer,slim,ultrabook",Razer
+322,Microsoft Flex 16,electronics,Laptop & PC,1711.1,"laptop,microsoft,flex,ultrabook",Microsoft
+323,Lenovo Air 63,electronics,Laptop & PC,2280.87,"laptop,lenovo,air,ultrabook",Lenovo
+324,Lenovo Creator 31,electronics,Laptop & PC,1400.13,"laptop,lenovo,creator,ultrabook",Lenovo
+325,ASUS ThinkPad 57,electronics,Laptop & PC,1974.8,"laptop,asus,thinkpad,ultrabook",ASUS
+326,Apple ThinkPad 72,electronics,Laptop & PC,1120.83,"laptop,apple,thinkpad,ultrabook",Apple
+327,MSI ThinkPad 30,electronics,Laptop & PC,2327.85,"laptop,msi,thinkpad,ultrabook",MSI
+328,ASUS Gaming 39,electronics,Laptop & PC,1097.73,"laptop,asus,gaming,ultrabook",ASUS
+329,LG Studio 74,electronics,Laptop & PC,791.51,"laptop,lg,studio,ultrabook",LG
+330,LG ThinkPad 99,electronics,Laptop & PC,2386.41,"laptop,lg,thinkpad,ultrabook",LG
+331,Lenovo Ultra 77,electronics,Laptop & PC,836.33,"laptop,lenovo,ultra,ultrabook",Lenovo
+332,Razer Air 22,electronics,Laptop & PC,1104.3,"laptop,razer,air,ultrabook",Razer
+333,ASUS Pro 73,electronics,Laptop & PC,1937.02,"laptop,asus,pro,ultrabook",ASUS
+334,LG Slim 39,electronics,Laptop & PC,1604.03,"laptop,lg,slim,ultrabook",LG
+335,Lenovo ThinkPad 65,electronics,Laptop & PC,2338.21,"laptop,lenovo,thinkpad,ultrabook",Lenovo
+336,Dell Creator 42,electronics,Laptop & PC,1622.33,"laptop,dell,creator,ultrabook",Dell
+337,HP Gaming 29,electronics,Laptop & PC,1733.66,"laptop,hp,gaming,ultrabook",HP
+338,Lenovo Pro 94,electronics,Laptop & PC,1922.52,"laptop,lenovo,pro,ultrabook",Lenovo
+339,Dell Slim 75,electronics,Laptop & PC,1103.99,"laptop,dell,slim,ultrabook",Dell
+340,Razer Air 33,electronics,Laptop & PC,1428.83,"laptop,razer,air,ultrabook",Razer
+341,Microsoft Air 65,electronics,Laptop & PC,1588.08,"laptop,microsoft,air,ultrabook",Microsoft
+342,Dell Studio 91,electronics,Laptop & PC,547.8,"laptop,dell,studio,ultrabook",Dell
+343,HP Business 26,electronics,Laptop & PC,1381.11,"laptop,hp,business,ultrabook",HP
+344,Samsung Studio 48,electronics,Laptop & PC,731.71,"laptop,samsung,studio,ultrabook",Samsung
+345,Razer Studio 54,electronics,Laptop & PC,1244.49,"laptop,razer,studio,ultrabook",Razer
+346,Dell Gaming 55,electronics,Laptop & PC,2419.0,"laptop,dell,gaming,ultrabook",Dell
+347,Samsung Creator 44,electronics,Laptop & PC,1647.33,"laptop,samsung,creator,ultrabook",Samsung
+348,Dell Air 11,electronics,Laptop & PC,1786.85,"laptop,dell,air,ultrabook",Dell
+349,Acer Business 67,electronics,Laptop & PC,1393.87,"laptop,acer,business,ultrabook",Acer
+350,ASUS Ultra 40,electronics,Laptop & PC,857.88,"laptop,asus,ultra,ultrabook",ASUS
+351,LG Business 36,electronics,Laptop & PC,1941.25,"laptop,lg,business,ultrabook",LG
+352,ASUS Flex 41,electronics,Laptop & PC,1972.63,"laptop,asus,flex,ultrabook",ASUS
+353,MSI Business 58,electronics,Laptop & PC,820.97,"laptop,msi,business,ultrabook",MSI
+354,Huawei Business 60,electronics,Laptop & PC,1568.16,"laptop,huawei,business,ultrabook",Huawei
+355,MSI Pro 39,electronics,Laptop & PC,2466.51,"laptop,msi,pro,ultrabook",MSI
+356,Lenovo ThinkPad 39,electronics,Laptop & PC,808.53,"laptop,lenovo,thinkpad,ultrabook",Lenovo
+357,Huawei Business 66,electronics,Laptop & PC,2110.95,"laptop,huawei,business,ultrabook",Huawei
+358,Huawei Business 10,electronics,Laptop & PC,1804.18,"laptop,huawei,business,ultrabook",Huawei
+359,Acer Studio 95,electronics,Laptop & PC,607.31,"laptop,acer,studio,ultrabook",Acer
+360,Apple Creator 27,electronics,Laptop & PC,2105.84,"laptop,apple,creator,ultrabook",Apple
+361,ASUS Studio 33,electronics,Laptop & PC,1838.45,"laptop,asus,studio,ultrabook",ASUS
+362,LG Ultra 40,electronics,Laptop & PC,1560.38,"laptop,lg,ultra,ultrabook",LG
+363,ASUS Creator 61,electronics,Laptop & PC,1593.12,"laptop,asus,creator,ultrabook",ASUS
+364,Apple Slim 82,electronics,Laptop & PC,1337.76,"laptop,apple,slim,ultrabook",Apple
+365,Samsung Business 27,electronics,Laptop & PC,649.12,"laptop,samsung,business,ultrabook",Samsung
+366,Samsung Studio 93,electronics,Laptop & PC,1103.35,"laptop,samsung,studio,ultrabook",Samsung
+367,Dell Business 31,electronics,Laptop & PC,2427.95,"laptop,dell,business,ultrabook",Dell
+368,HP Studio 79,electronics,Laptop & PC,1985.45,"laptop,hp,studio,ultrabook",HP
+369,Huawei Pro 17,electronics,Laptop & PC,977.34,"laptop,huawei,pro,ultrabook",Huawei
+370,Razer Slim 39,electronics,Laptop & PC,704.87,"laptop,razer,slim,ultrabook",Razer
+371,Razer Pro 89,electronics,Laptop & PC,2175.49,"laptop,razer,pro,ultrabook",Razer
+372,Acer Ultra 34,electronics,Laptop & PC,943.23,"laptop,acer,ultra,ultrabook",Acer
+373,Samsung Air 19,electronics,Laptop & PC,1520.0,"laptop,samsung,air,ultrabook",Samsung
+374,Microsoft Studio 78,electronics,Laptop & PC,1752.15,"laptop,microsoft,studio,ultrabook",Microsoft
+375,HP Gaming 51,electronics,Laptop & PC,2100.28,"laptop,hp,gaming,ultrabook",HP
+376,LG Gaming 76,electronics,Laptop & PC,1743.41,"laptop,lg,gaming,ultrabook",LG
+377,Lenovo Pro 94,electronics,Laptop & PC,1854.27,"laptop,lenovo,pro,ultrabook",Lenovo
+378,Lenovo Creator 45,electronics,Laptop & PC,2220.65,"laptop,lenovo,creator,ultrabook",Lenovo
+379,HP Ultra 78,electronics,Laptop & PC,2137.43,"laptop,hp,ultra,ultrabook",HP
+380,Acer Ultra 41,electronics,Laptop & PC,804.26,"laptop,acer,ultra,ultrabook",Acer
+381,Acer Gaming 56,electronics,Laptop & PC,711.71,"laptop,acer,gaming,ultrabook",Acer
+382,Razer Pro 12,electronics,Laptop & PC,1238.89,"laptop,razer,pro,ultrabook",Razer
+383,Huawei Pro 92,electronics,Laptop & PC,1745.22,"laptop,huawei,pro,ultrabook",Huawei
+384,Samsung Business 93,electronics,Laptop & PC,711.58,"laptop,samsung,business,ultrabook",Samsung
+385,LG Gaming 48,electronics,Laptop & PC,1782.79,"laptop,lg,gaming,ultrabook",LG
+386,Lenovo Studio 85,electronics,Laptop & PC,1750.39,"laptop,lenovo,studio,ultrabook",Lenovo
+387,Áo Len Nữ Oversized Calvin Klein S37,fashion,Áo nữ,139.53,"fashion,áo nữ,calvin klein",Calvin Klein
+388,Balo Thể Thao Nike Levi's S63,fashion,Túi xách,64.82,"fashion,túi xách,levi's",Levi's
+389,Túi Messenger Leather Nike S59,fashion,Túi xách,82.09,"fashion,túi xách,nike",Nike
+390,Áo Thun Nam Basic Uniqlo S82,fashion,Áo nam,73.7,"fashion,áo nam,uniqlo",Uniqlo
+391,Áo Cardigan Nam Len Nike S88,fashion,Áo nam,81.55,"fashion,áo nam,nike",Nike
+392,Áo Len Nữ Oversized Mango S4,fashion,Áo nữ,43.27,"fashion,áo nữ,mango",Mango
+393,Áo Hoodie Nữ Uniqlo S17,fashion,Áo nữ,50.37,"fashion,áo nữ,uniqlo",Uniqlo
+394,Giày Puma Suede Classic Uniqlo S66,fashion,Giày dép,66.63,"fashion,giày dép,uniqlo",Uniqlo
+395,Áo Blouse Nữ Công Sở Zara S95,fashion,Áo nữ,146.01,"fashion,áo nữ,zara",Zara
+396,Túi Messenger Leather Calvin Klein S86,fashion,Túi xách,36.59,"fashion,túi xách,calvin klein",Calvin Klein
+397,Áo Khoác Denim Nam Local Brand S44,fashion,Áo nam,42.5,"fashion,áo nam,local brand",Local Brand
+398,Giày Puma Suede Classic Adidas S9,fashion,Giày dép,87.56,"fashion,giày dép,adidas",Adidas
+399,Quần Jogger Unisex Adidas S24,fashion,Quần & Váy,128.35,"fashion,quần & váy,adidas",Adidas
+400,Sandal Birkenstock Uniqlo S29,fashion,Giày dép,63.29,"fashion,giày dép,uniqlo",Uniqlo
+401,Balo Thể Thao Nike Calvin Klein S5,fashion,Túi xách,39.98,"fashion,túi xách,calvin klein",Calvin Klein
+402,Boot Dr. Martens 1460 Nike S92,fashion,Giày dép,29.82,"fashion,giày dép,nike",Nike
+403,Giày Puma Suede Classic Zara S89,fashion,Giày dép,22.69,"fashion,giày dép,zara",Zara
+404,Áo Blazer Nam Casual Uniqlo S13,fashion,Áo nam,32.86,"fashion,áo nam,uniqlo",Uniqlo
+405,Áo Croptop Nữ Levi's S25,fashion,Áo nữ,116.46,"fashion,áo nữ,levi's",Levi's
+406,Giày Vans Old Skool Zara S9,fashion,Giày dép,83.42,"fashion,giày dép,zara",Zara
+407,Giày Puma Suede Classic Nike S18,fashion,Giày dép,108.46,"fashion,giày dép,nike",Nike
+408,Giày Puma Suede Classic Local Brand S86,fashion,Giày dép,98.97,"fashion,giày dép,local brand",Local Brand
+409,Áo Polo Nam Slim Fit Adidas S60,fashion,Áo nam,23.57,"fashion,áo nam,adidas",Adidas
+410,Chân Váy Nữ Midi H&M S58,fashion,Quần & Váy,93.89,"fashion,quần & váy,h&m",H&M
+411,Áo Croptop Nữ Gucci Inspired S32,fashion,Áo nữ,45.09,"fashion,áo nữ,gucci inspired",Gucci Inspired
+412,Áo Len Nữ Oversized H&M S99,fashion,Áo nữ,99.24,"fashion,áo nữ,h&m",H&M
+413,Áo Thun Nam Basic Mango S1,fashion,Áo nam,106.97,"fashion,áo nam,mango",Mango
+414,Quần Short Nam Kaki Nike S31,fashion,Quần & Váy,84.39,"fashion,quần & váy,nike",Nike
+415,Quần Short Nam Kaki Zara S90,fashion,Quần & Váy,114.68,"fashion,quần & váy,zara",Zara
+416,Quần Jogger Unisex H&M S89,fashion,Quần & Váy,85.2,"fashion,quần & váy,h&m",H&M
+417,Túi Messenger Leather Adidas S48,fashion,Túi xách,129.88,"fashion,túi xách,adidas",Adidas
+418,Giày New Balance 574 Calvin Klein S72,fashion,Giày dép,73.97,"fashion,giày dép,calvin klein",Calvin Klein
+419,Áo Polo Nam Slim Fit H&M S14,fashion,Áo nam,28.6,"fashion,áo nam,h&m",H&M
+420,Giày New Balance 574 Adidas S67,fashion,Giày dép,128.26,"fashion,giày dép,adidas",Adidas
+421,Túi Crossbody Mini Zara S93,fashion,Túi xách,104.55,"fashion,túi xách,zara",Zara
+422,Chân Váy Nữ Midi Uniqlo S90,fashion,Quần & Váy,130.71,"fashion,quần & váy,uniqlo",Uniqlo
+423,Túi Crossbody Mini Uniqlo S75,fashion,Túi xách,101.53,"fashion,túi xách,uniqlo",Uniqlo
+424,Quần Short Nam Kaki Levi's S58,fashion,Quần & Váy,17.45,"fashion,quần & váy,levi's",Levi's
+425,Áo Flannel Nam Caro Levi's S10,fashion,Áo nam,50.34,"fashion,áo nam,levi's",Levi's
+426,Giày Vans Old Skool Nike S17,fashion,Giày dép,77.71,"fashion,giày dép,nike",Nike
+427,Áo Hoodie Nữ Calvin Klein S77,fashion,Áo nữ,98.27,"fashion,áo nữ,calvin klein",Calvin Klein
+428,Ví Da Nam Fossil Gucci Inspired S64,fashion,Túi xách,100.41,"fashion,túi xách,gucci inspired",Gucci Inspired
+429,Túi Messenger Leather Levi's S26,fashion,Túi xách,120.0,"fashion,túi xách,levi's",Levi's
+430,Giày Vans Old Skool Nike S12,fashion,Giày dép,78.6,"fashion,giày dép,nike",Nike
+431,Áo Sơ Mi Nữ Linen Local Brand S31,fashion,Áo nữ,109.4,"fashion,áo nữ,local brand",Local Brand
+432,Quần Culottes Nữ Nike S98,fashion,Quần & Váy,138.28,"fashion,quần & váy,nike",Nike
+433,Quần Culottes Nữ Gucci Inspired S71,fashion,Quần & Váy,113.97,"fashion,quần & váy,gucci inspired",Gucci Inspired
+434,Clutch Nữ Evening H&M S88,fashion,Túi xách,32.19,"fashion,túi xách,h&m",H&M
+435,Giày New Balance 574 Adidas S86,fashion,Giày dép,147.95,"fashion,giày dép,adidas",Adidas
+436,Áo Thun Nam Basic Levi's S32,fashion,Áo nam,26.48,"fashion,áo nam,levi's",Levi's
+437,Ví Da Nam Fossil Calvin Klein S44,fashion,Túi xách,33.47,"fashion,túi xách,calvin klein",Calvin Klein
+438,Giày Vans Old Skool Levi's S32,fashion,Giày dép,138.53,"fashion,giày dép,levi's",Levi's
+439,Túi Crossbody Mini Zara S51,fashion,Túi xách,65.07,"fashion,túi xách,zara",Zara
+440,Áo Thun Nam Basic Levi's S38,fashion,Áo nam,77.32,"fashion,áo nam,levi's",Levi's
+441,Clutch Nữ Evening Mango S10,fashion,Túi xách,43.33,"fashion,túi xách,mango",Mango
+442,Áo Khoác Nữ Dáng Dài Gucci Inspired S39,fashion,Áo nữ,32.73,"fashion,áo nữ,gucci inspired",Gucci Inspired
+443,Áo Blouse Nữ Công Sở Levi's S52,fashion,Áo nữ,63.12,"fashion,áo nữ,levi's",Levi's
+444,Áo Khoác Nữ Dáng Dài Adidas S58,fashion,Áo nữ,116.54,"fashion,áo nữ,adidas",Adidas
+445,Áo Flannel Nam Caro Levi's S80,fashion,Áo nam,16.03,"fashion,áo nam,levi's",Levi's
+446,Áo Sơ Mi Nữ Linen Local Brand S22,fashion,Áo nữ,124.86,"fashion,áo nữ,local brand",Local Brand
+447,Quần Short Nam Kaki Levi's S93,fashion,Quần & Váy,135.76,"fashion,quần & váy,levi's",Levi's
+448,Giày Vans Old Skool Mango S6,fashion,Giày dép,64.17,"fashion,giày dép,mango",Mango
+449,Áo Khoác Nữ Dáng Dài Adidas S86,fashion,Áo nữ,127.09,"fashion,áo nữ,adidas",Adidas
+450,Túi Messenger Leather H&M S98,fashion,Túi xách,77.05,"fashion,túi xách,h&m",H&M
+451,Áo Hoodie Nữ Zara S19,fashion,Áo nữ,31.59,"fashion,áo nữ,zara",Zara
+452,Áo Hoodie Nữ Gucci Inspired S69,fashion,Áo nữ,128.1,"fashion,áo nữ,gucci inspired",Gucci Inspired
+453,Áo Polo Nam Slim Fit Zara S32,fashion,Áo nam,77.75,"fashion,áo nam,zara",Zara
+454,Giày Puma Suede Classic Gucci Inspired S46,fashion,Giày dép,39.54,"fashion,giày dép,gucci inspired",Gucci Inspired
+455,Giày Vans Old Skool Local Brand S4,fashion,Giày dép,129.07,"fashion,giày dép,local brand",Local Brand
+456,Túi Messenger Leather Levi's S82,fashion,Túi xách,66.79,"fashion,túi xách,levi's",Levi's
+457,Quần Culottes Nữ Gucci Inspired S3,fashion,Quần & Váy,87.33,"fashion,quần & váy,gucci inspired",Gucci Inspired
+458,Áo Len Nữ Oversized Mango S23,fashion,Áo nữ,82.43,"fashion,áo nữ,mango",Mango
+459,Sandal Birkenstock Uniqlo S79,fashion,Giày dép,82.09,"fashion,giày dép,uniqlo",Uniqlo
+460,Balo Thể Thao Nike Local Brand S37,fashion,Túi xách,128.0,"fashion,túi xách,local brand",Local Brand
+461,Áo Flannel Nam Caro Mango S61,fashion,Áo nam,109.74,"fashion,áo nam,mango",Mango
+462,Áo Khoác Denim Nam Mango S86,fashion,Áo nam,112.48,"fashion,áo nam,mango",Mango
+463,Áo Sơ Mi Nữ Linen Levi's S85,fashion,Áo nữ,70.15,"fashion,áo nữ,levi's",Levi's
+464,Clutch Nữ Evening Local Brand S29,fashion,Túi xách,42.88,"fashion,túi xách,local brand",Local Brand
+465,Giày Puma Suede Classic H&M S71,fashion,Giày dép,96.39,"fashion,giày dép,h&m",H&M
+466,Quần Jogger Unisex H&M S25,fashion,Quần & Váy,41.67,"fashion,quần & váy,h&m",H&M
+467,Áo Khoác Nữ Dáng Dài Gucci Inspired S68,fashion,Áo nữ,139.84,"fashion,áo nữ,gucci inspired",Gucci Inspired
+468,Áo Len Nữ Oversized Uniqlo S53,fashion,Áo nữ,53.62,"fashion,áo nữ,uniqlo",Uniqlo
+469,Áo Blouse Nữ Công Sở Calvin Klein S1,fashion,Áo nữ,57.11,"fashion,áo nữ,calvin klein",Calvin Klein
+470,Quần Jogger Unisex Adidas S11,fashion,Quần & Váy,16.91,"fashion,quần & váy,adidas",Adidas
+471,Slip-on Vans Adidas S74,fashion,Giày dép,130.22,"fashion,giày dép,adidas",Adidas
+472,Clutch Nữ Evening Levi's S99,fashion,Túi xách,144.34,"fashion,túi xách,levi's",Levi's
+473,Slip-on Vans Uniqlo S24,fashion,Giày dép,142.22,"fashion,giày dép,uniqlo",Uniqlo
+474,Sandal Birkenstock H&M S27,fashion,Giày dép,136.65,"fashion,giày dép,h&m",H&M
+475,Áo Cardigan Nam Len Zara S23,fashion,Áo nam,96.92,"fashion,áo nam,zara",Zara
+476,Áo Khoác Denim Nam Mango S85,fashion,Áo nam,64.41,"fashion,áo nam,mango",Mango
+477,Chân Váy Nữ Midi Calvin Klein S40,fashion,Quần & Váy,87.35,"fashion,quần & váy,calvin klein",Calvin Klein
+478,Túi Crossbody Mini Local Brand S6,fashion,Túi xách,55.66,"fashion,túi xách,local brand",Local Brand
+479,Quần Short Nam Kaki Adidas S84,fashion,Quần & Váy,23.64,"fashion,quần & váy,adidas",Adidas
+480,Áo Blazer Nam Casual Nike S11,fashion,Áo nam,142.32,"fashion,áo nam,nike",Nike
+481,Áo Thun Nam Basic Gucci Inspired S6,fashion,Áo nam,86.89,"fashion,áo nam,gucci inspired",Gucci Inspired
+482,Clutch Nữ Evening Calvin Klein S67,fashion,Túi xách,21.02,"fashion,túi xách,calvin klein",Calvin Klein
+483,Quần Legging Nữ Levi's S70,fashion,Quần & Váy,71.07,"fashion,quần & váy,levi's",Levi's
+484,Túi Crossbody Mini Uniqlo S25,fashion,Túi xách,135.73,"fashion,túi xách,uniqlo",Uniqlo
+485,Áo Sơ Mi Nữ Linen Calvin Klein S53,fashion,Áo nữ,48.19,"fashion,áo nữ,calvin klein",Calvin Klein
+486,Áo Sơ Mi Nữ Linen Levi's S80,fashion,Áo nữ,82.41,"fashion,áo nữ,levi's",Levi's
+487,Quần Culottes Nữ Levi's S92,fashion,Quần & Váy,19.25,"fashion,quần & váy,levi's",Levi's
+488,Slip-on Vans Uniqlo S47,fashion,Giày dép,108.68,"fashion,giày dép,uniqlo",Uniqlo
+489,Quần Culottes Nữ Nike S47,fashion,Quần & Váy,132.38,"fashion,quần & váy,nike",Nike
+490,Áo Blazer Nam Casual H&M S87,fashion,Áo nam,100.07,"fashion,áo nam,h&m",H&M
+491,Ví Da Nam Fossil Uniqlo S33,fashion,Túi xách,40.71,"fashion,túi xách,uniqlo",Uniqlo
+492,Quần Cargo Nam Mango S37,fashion,Quần & Váy,110.53,"fashion,quần & váy,mango",Mango
+493,Túi Messenger Leather Calvin Klein S42,fashion,Túi xách,107.8,"fashion,túi xách,calvin klein",Calvin Klein
+494,Balo Thể Thao Nike Nike S55,fashion,Túi xách,109.3,"fashion,túi xách,nike",Nike
+495,Giày Vans Old Skool Local Brand S76,fashion,Giày dép,98.16,"fashion,giày dép,local brand",Local Brand
+496,Áo Flannel Nam Caro Adidas S18,fashion,Áo nam,86.85,"fashion,áo nam,adidas",Adidas
+497,Quần Short Nam Kaki Local Brand S36,fashion,Quần & Váy,53.74,"fashion,quần & váy,local brand",Local Brand
+498,Áo Cardigan Nam Len Uniqlo S46,fashion,Áo nam,34.49,"fashion,áo nam,uniqlo",Uniqlo
+499,Quần Jogger Unisex H&M S86,fashion,Quần & Váy,130.31,"fashion,quần & váy,h&m",H&M
+500,Quần Cargo Nam H&M S15,fashion,Quần & Váy,145.18,"fashion,quần & váy,h&m",H&M

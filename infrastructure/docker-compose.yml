@@ -1,0 +1,270 @@
+# ════════════════════════════════════════════════════════════
+#  ecom-final — E-Commerce Microservices System
+#  Services: mysql | neo4j | user | product | cart | order
+#            payment | shipping | ai | api-gateway | frontend
+# ════════════════════════════════════════════════════════════
+
+services:
+
+  # ── Gateway (Nginx Reverse Proxy & Python JWT Middleware) ───────
+  gateway:
+    build: ../gateway
+    ports:
+      - "80:80"
+    depends_on:
+      user-service:
+        condition: service_started
+      product-service:
+        condition: service_started
+      cart-service:
+        condition: service_started
+      order-service:
+        condition: service_started
+      comment-rate-service:
+        condition: service_started
+    environment:
+      JWT_SECRET: bookstore-secret-2024
+      USER_SERVICE_URL: http://user-service:8000
+      PRODUCT_SERVICE_URL: http://product-service:8000
+      CART_SERVICE_URL: http://cart-service:8000
+      ORDER_SERVICE_URL: http://order-service:8000
+      PAYMENT_SERVICE_URL: http://payment-service:8000
+      SHIPPING_SERVICE_URL: http://shipping-service:8000
+      AI_SERVICE_URL: http://ai-service:8000
+      COMMENT_RATE_SERVICE_URL: http://comment-rate-service:8000
+    networks:
+      - ecom-net
+
+  # ── Comment & Rate Service ──────────────────────────────────────
+  comment-rate-service:
+    build: ../comment-rate-service
+    ports:
+      - "8008:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      product-service:
+        condition: service_started
+    environment:
+      JWT_SECRET: bookstore-secret-2024
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: comment_db
+      DB_USER: root
+      DB_PASSWORD: "19012004"
+      PRODUCT_SERVICE_URL: http://product-service:8000
+    networks:
+      - ecom-net
+
+  # ── MySQL (shared — tất cả services trừ Neo4j) ─────────────────
+  mysql:
+    image: mysql:8.0
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: "19012004"
+      MYSQL_DATABASE: gateway_db
+      MYSQL_ALLOW_EMPTY_PASSWORD: "false"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ../init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - ecom-net
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 10s
+      timeout: 10s
+      retries: 15
+      start_period: 40s
+
+  # ── Neo4j  (Knowledge Graph) ────────────────────────────────────
+  neo4j:
+    image: neo4j:5.20
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/bookstore123
+    volumes:
+      - neo4j_data:/data
+    networks:
+      - ecom-net
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -q --spider http://localhost:7474 || exit 1" ]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+  # ── User Service ────────────────────────────────────────────────
+  user-service:
+    build: ../user-service
+    ports:
+      - "8001:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      JWT_SECRET: bookstore-secret-2024
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: user_db
+      DB_USER: root
+      DB_PASSWORD: "19012004"
+    networks:
+      - ecom-net
+
+  # ── Product Service ─────────────────────────────────────────────
+  product-service:
+    build: ../product-service
+    ports:
+      - "8002:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      JWT_SECRET: bookstore-secret-2024
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: product_db
+      DB_USER: root
+      DB_PASSWORD: "19012004"
+    networks:
+      - ecom-net
+
+  # ── Cart Service ────────────────────────────────────────────────
+  cart-service:
+    build: ../cart-service
+    ports:
+      - "8003:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      product-service:
+        condition: service_started
+    environment:
+      JWT_SECRET: bookstore-secret-2024
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: cart_db
+      DB_USER: root
+      DB_PASSWORD: "19012004"
+      PRODUCT_SERVICE_URL: http://product-service:8000
+    networks:
+      - ecom-net
+
+  # ── Order Service ───────────────────────────────────────────────
+  order-service:
+    build: ../order-service
+    ports:
+      - "8004:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      cart-service:
+        condition: service_started
+      payment-service:
+        condition: service_started
+      shipping-service:
+        condition: service_started
+    environment:
+      JWT_SECRET: bookstore-secret-2024
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: order_db
+      DB_USER: root
+      DB_PASSWORD: "19012004"
+      CART_SERVICE_URL: http://cart-service:8000
+      PRODUCT_SERVICE_URL: http://product-service:8000
+      PAYMENT_SERVICE_URL: http://payment-service:8000
+      SHIPPING_SERVICE_URL: http://shipping-service:8000
+    volumes:
+      - ../order-service:/app
+    networks:
+      - ecom-net
+
+  # ── Payment Service ─────────────────────────────────────────────
+  payment-service:
+    build: ../payment-service
+    ports:
+      - "8005:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      JWT_SECRET: bookstore-secret-2024
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: payment_db
+      DB_USER: root
+      DB_PASSWORD: "19012004"
+    volumes:
+      - ../payment-service:/app
+    networks:
+      - ecom-net
+
+  # ── Shipping Service ────────────────────────────────────────────
+  shipping-service:
+    build: ../shipping-service
+    ports:
+      - "8006:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      JWT_SECRET: bookstore-secret-2024
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: shipping_db
+      DB_USER: root
+      DB_PASSWORD: "19012004"
+    networks:
+      - ecom-net
+
+  # ── AI Service ──────────────────────────────────────────────────
+  ai-service:
+    build: ../ai-service
+    ports:
+      - "8007:8000"
+    depends_on:
+      product-service:
+        condition: service_started
+      neo4j:
+        condition: service_healthy
+    environment:
+      PRODUCT_SERVICE_URL: http://product-service:8000
+      ORDER_SERVICE_URL: http://order-service:8000
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: bookstore123
+    volumes:
+      - ../ai-service:/app
+      - ai_data:/app/app/data
+    networks:
+      - ecom-net
+
+  # ── Frontend (Django templates — port 3000) ─────────────────────
+  frontend:
+    build: ../frontend
+    ports:
+      - "3000:8000"
+    depends_on:
+      gateway:
+        condition: service_started
+    environment:
+      JWT_SECRET: bookstore-secret-2024
+      API_GATEWAY_URL: http://gateway:80
+      DJANGO_SECRET: frontend-secret-change-in-prod
+    volumes:
+      - ../frontend:/app
+    networks:
+      - ecom-net
+
+volumes:
+  db_data:
+  neo4j_data:
+  ai_data:
+
+networks:
+  ecom-net:
+    driver: bridge

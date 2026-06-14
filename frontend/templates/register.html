@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickMall — Đăng ký</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: #fff;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* ── LEFT PANEL (form) ────────────────────────── */
+    .panel-left {
+      width: 520px; flex-shrink: 0;
+      background: #fff;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 48px 52px;
+      overflow-y: auto;
+      position: relative;
+    }
+    .panel-left::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0; width: 1px;
+      background: linear-gradient(to bottom, transparent, #E5E7EB 20%, #E5E7EB 80%, transparent);
+    }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: 7px;
+      color: #9CA3AF; font-size: .83rem; font-weight: 500;
+      text-decoration: none; margin-bottom: 36px;
+      transition: color .2s;
+    }
+    .back-link:hover { color: #F97316; }
+
+    .form-eyebrow {
+      font-size: .73rem; font-weight: 700; color: #F97316;
+      text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px;
+    }
+    .form-title {
+      font-size: 2rem; font-weight: 900; color: #111827;
+      letter-spacing: -1px; margin-bottom: 6px;
+    }
+    .form-sub {
+      font-size: .88rem; color: #9CA3AF; margin-bottom: 32px; line-height: 1.5;
+    }
+    .form-sub a { color: #F97316; font-weight: 600; text-decoration: none; }
+    .form-sub a:hover { text-decoration: underline; }
+
+    .alert {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 15px; border-radius: 12px;
+      font-size: .875rem; font-weight: 500; margin-bottom: 22px;
+    }
+    .alert-error { background: #FEF2F2; border: 1px solid #FCA5A5; color: #B91C1C; }
+
+    /* Two-column row */
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      font-size: .75rem; font-weight: 700; color: #374151;
+      text-transform: uppercase; letter-spacing: .6px;
+      display: block; margin-bottom: 7px;
+    }
+
+    .input-box { position: relative; }
+    .input-prefix {
+      position: absolute; left: 0; top: 0; bottom: 0; width: 44px;
+      display: flex; align-items: center; justify-content: center;
+      color: #D1D5DB; font-size: .9rem; pointer-events: none;
+      transition: color .2s;
+    }
+    .form-input {
+      width: 100%;
+      padding: 12px 44px 12px 44px;
+      border: 1.5px solid #E5E7EB; border-radius: 12px;
+      font-size: .9rem; font-family: 'Inter', sans-serif;
+      color: #111827; background: #FAFAFA;
+      outline: none; transition: all .2s;
+      -webkit-appearance: none;
+    }
+    .form-input.no-icon { padding-left: 14px; }
+    .form-input::placeholder { color: #D1D5DB; }
+    .form-input:focus {
+      border-color: #F97316; background: #fff;
+      box-shadow: 0 0 0 4px rgba(249,115,22,.1);
+    }
+    .form-input:focus ~ .input-prefix { color: #F97316; }
+    .form-input.valid   { border-color: #10B981; }
+    .form-input.invalid { border-color: #EF4444; }
+
+    .toggle-pw {
+      position: absolute; right: 0; top: 0; bottom: 0; width: 42px;
+      display: flex; align-items: center; justify-content: center;
+      color: #9CA3AF; cursor: pointer; font-size: .85rem; transition: color .2s;
+    }
+    .toggle-pw:hover { color: #F97316; }
+
+    /* Password strength */
+    .pw-strength { margin-top: 8px; }
+    .pw-bars {
+      display: flex; gap: 4px; margin-bottom: 5px;
+    }
+    .pw-bar {
+      flex: 1; height: 3px; border-radius: 99px; background: #E5E7EB;
+      transition: background .3s;
+    }
+    .pw-bar.s1 { background: #EF4444; }
+    .pw-bar.s2 { background: #F59E0B; }
+    .pw-bar.s3 { background: #3B82F6; }
+    .pw-bar.s4 { background: #10B981; }
+    .pw-text { font-size: .72rem; color: #9CA3AF; }
+    .pw-text.s1 { color: #EF4444; }
+    .pw-text.s2 { color: #F59E0B; }
+    .pw-text.s3 { color: #3B82F6; }
+    .pw-text.s4 { color: #10B981; }
+
+    .match-hint {
+      font-size: .72rem; margin-top: 5px; display: none;
+    }
+    .match-ok  { color: #10B981; }
+    .match-err { color: #EF4444; }
+
+    .btn-submit {
+      width: 100%; padding: 14px;
+      background: linear-gradient(135deg, #F97316, #EA580C);
+      color: #fff; border: none; border-radius: 12px;
+      font-size: .95rem; font-weight: 700;
+      cursor: pointer; transition: all .2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 4px 20px rgba(249,115,22,.3);
+      margin-top: 6px; position: relative; overflow: hidden;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(249,115,22,.4); }
+    .btn-submit:active { transform: translateY(0); }
+
+    /* Terms */
+    .terms {
+      font-size: .75rem; color: #9CA3AF; text-align: center; margin-top: 16px; line-height: 1.6;
+    }
+    .terms a { color: #F97316; text-decoration: none; font-weight: 600; }
+
+    /* ── RIGHT PANEL (decoration) ─────────────────── */
+    .panel-right {
+      flex: 1;
+      background: #0f0f0f;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 60px 48px;
+    }
+    .panel-right::before {
+      content: '';
+      position: absolute;
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(249,115,22,.3) 0%, transparent 65%);
+      top: -250px; right: -200px;
+      pointer-events: none;
+    }
+    .panel-right::after {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(234,88,12,.2) 0%, transparent 65%);
+      bottom: -200px; left: -150px;
+      pointer-events: none;
+    }
+    .grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .right-content {
+      position: relative; z-index: 2; text-align: center; max-width: 420px;
+    }
+    .right-brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      margin-bottom: 48px;
+    }
+    .brand-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, #F97316, #EA580C);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.4rem; color: #fff;
+      box-shadow: 0 8px 32px rgba(249,115,22,.45);
+    }
+    .brand-name { font-size: 1.7rem; font-weight: 900; color: #fff; letter-spacing: -1px; }
+
+    .right-heading {
+      font-size: 2.4rem; font-weight: 900; color: #fff;
+      line-height: 1.2; letter-spacing: -1.5px; margin-bottom: 20px;
+    }
+    .right-heading span { color: #F97316; }
+    .right-desc { font-size: .93rem; color: #57534E; line-height: 1.7; margin-bottom: 48px; }
+
+    /* Benefit list */
+    .benefit-list { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+    .benefit-item {
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .benefit-check {
+      width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
+      background: rgba(249,115,22,.15); border: 1px solid rgba(249,115,22,.3);
+      display: flex; align-items: center; justify-content: center;
+      color: #F97316; font-size: .85rem; margin-top: 1px;
+    }
+    .benefit-text { }
+    .benefit-title { font-size: .9rem; font-weight: 700; color: #E7E5E4; margin-bottom: 2px; }
+    .benefit-desc  { font-size: .78rem; color: #57534E; line-height: 1.5; }
+
+    /* Bottom promo strip */
+    .promo-strip {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(249,115,22,.08); border-top: 1px solid rgba(249,115,22,.15);
+      padding: 14px 24px; z-index: 2;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+    }
+    .promo-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #F97316;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(.8); }
+    }
+    .promo-text { font-size: .8rem; color: #A8A29E; }
+    .promo-text span { color: #FB923C; font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .panel-right { display: none; }
+      .panel-left { width: 100%; padding: 40px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── LEFT (form) ────────────────────────────────── -->
+<div class="panel-left">
+  <a href="/login/" class="back-link">
+    <i class="fas fa-arrow-left"></i> Quay lại đăng nhập
+  </a>
+
+  <div class="form-eyebrow">Bắt đầu miễn phí</div>
+  <h1 class="form-title">Tạo tài khoản</h1>
+  <p class="form-sub">Đã có tài khoản? <a href="/login/">Đăng nhập ngay</a></p>
+
+  {% if message %}
+  <div class="alert alert-error">
+    <i class="fas fa-exclamation-circle"></i> {{ message }}
+  </div>
+  {% endif %}
+
+  <form method="POST" id="regForm">
+    {% csrf_token %}
+
+    <div class="row-2">
+      <div class="form-group">
+        <label class="form-label" for="username">Tên đăng nhập</label>
+        <div class="input-box">
+          <input class="form-input" type="text" id="username" name="username"
+                 placeholder="vd: john123"
+                 autocomplete="username" required minlength="3" maxlength="100"
+                 oninput="validateUsername(this)">
+          <span class="input-prefix"><i class="fas fa-user"></i></span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <div class="input-box">
+          <input class="form-input" type="email" id="email" name="email"
+                 placeholder="email@example.com"
+                 autocomplete="email" required
+                 oninput="validateEmail(this)">
+          <span class="input-prefix"><i class="fas fa-envelope"></i></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="password">Mật khẩu</label>
+      <div class="input-box">
+        <input class="form-input" type="password" id="password" name="password"
+               placeholder="Tối thiểu 6 ký tự"
+               autocomplete="new-password" required minlength="6"
+               oninput="checkStrength(this.value); checkMatch()">
+        <span class="input-prefix"><i class="fas fa-lock"></i></span>
+        <span class="toggle-pw" onclick="togglePassword('password', 'togglePw1')">
+          <i class="fas fa-eye" id="togglePw1"></i>
+        </span>
+      </div>
+      <div class="pw-strength">
+        <div class="pw-bars">
+          <div class="pw-bar" id="bar1"></div>
+          <div class="pw-bar" id="bar2"></div>
+          <div class="pw-bar" id="bar3"></div>
+          <div class="pw-bar" id="bar4"></div>
+        </div>
+        <span class="pw-text" id="pwText"></span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="confirm_password">Xác nhận mật khẩu</label>
+      <div class="input-box">
+        <input class="form-input" type="password" id="confirm_password" name="confirm_password"
+               placeholder="Nhập lại mật khẩu"
+               autocomplete="new-password" required minlength="6"
+               oninput="checkMatch()">
+        <span class="input-prefix"><i class="fas fa-lock"></i></span>
+        <span class="toggle-pw" onclick="togglePassword('confirm_password', 'togglePw2')">
+          <i class="fas fa-eye" id="togglePw2"></i>
+        </span>
+      </div>
+      <div class="match-hint" id="matchHint"></div>
+    </div>
+
+    <button type="submit" class="btn-submit" id="submitBtn">
+      <i class="fas fa-user-plus"></i> Tạo tài khoản
+    </button>
+  </form>
+
+  <p class="terms">
+    Bằng cách đăng ký, bạn đồng ý với <a href="#">Điều khoản dịch vụ</a>
+    và <a href="#">Chính sách bảo mật</a> của chúng tôi.
+  </p>
+</div>
+
+<!-- ── RIGHT (decoration) ─────────────────────────── -->
+<div class="panel-right">
+  <div class="grid-bg"></div>
+
+  <div class="right-content">
+    <div class="right-brand">
+      <div class="brand-icon">Q</div>
+      <span class="brand-name">QuickMall</span>
+    </div>
+
+    <h2 class="right-heading">Mua sắm<br><span>không giới hạn.</span></h2>
+    <p class="right-desc">Hàng nghìn sản phẩm đang chờ bạn khám phá. Đăng ký ngay để nhận ưu đãi dành cho thành viên mới.</p>
+
+    <div class="benefit-list">
+      <div class="benefit-item">
+        <div class="benefit-check"><i class="fas fa-bolt"></i></div>
+        <div class="benefit-text">
+          <div class="benefit-title">Đặt hàng siêu nhanh</div>
+          <div class="benefit-desc">Checkout chỉ trong vài giây với thông tin đã lưu.</div>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-check"><i class="fas fa-shield-alt"></i></div>
+        <div class="benefit-text">
+          <div class="benefit-title">Bảo mật tuyệt đối</div>
+          <div class="benefit-desc">Xác thực JWT, mã hóa dữ liệu end-to-end.</div>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-check"><i class="fas fa-robot"></i></div>
+        <div class="benefit-text">
+          <div class="benefit-title">AI gợi ý cá nhân hóa</div>
+          <div class="benefit-desc">Trợ lý AI hiểu bạn, gợi ý đúng sản phẩm bạn cần.</div>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-check"><i class="fas fa-star"></i></div>
+        <div class="benefit-text">
+          <div class="benefit-title">Đánh giá & nhận xét</div>
+          <div class="benefit-desc">Chia sẻ trải nghiệm, đọc review từ cộng đồng.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="promo-strip">
+    <div class="promo-dot"></div>
+    <p class="promo-text">Đăng ký hôm nay — <span>Miễn phí hoàn toàn</span>, không cần thẻ tín dụng.</p>
+  </div>
+</div>
+
+<script>
+  function togglePassword(inputId, iconId) {
+    const input = document.getElementById(inputId);
+    const icon  = document.getElementById(iconId);
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.className = 'fas fa-eye-slash';
+    } else {
+      input.type = 'password';
+      icon.className = 'fas fa-eye';
+    }
+  }
+
+  const STRENGTH = [
+    { label: 'Quá yếu',  cls: 's1', bars: 1 },
+    { label: 'Yếu',      cls: 's2', bars: 2 },
+    { label: 'Trung bình',cls: 's3', bars: 3 },
+    { label: 'Mạnh',     cls: 's4', bars: 4 },
+  ];
+
+  function checkStrength(val) {
+    let score = 0;
+    if (val.length >= 6)  score++;
+    if (val.length >= 10) score++;
+    if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+    if (/[0-9]/.test(val) && /[^A-Za-z0-9]/.test(val)) score++;
+
+    const bars = document.querySelectorAll('.pw-bar');
+    const text = document.getElementById('pwText');
+    bars.forEach(b => { b.className = 'pw-bar'; });
+    text.className = 'pw-text';
+    text.textContent = '';
+
+    if (!val) return;
+    const s = STRENGTH[Math.max(0, score - 1)];
+    for (let i = 0; i < s.bars; i++) bars[i].classList.add(s.cls);
+    text.classList.add(s.cls);
+    text.textContent = s.label;
+  }
+
+  function checkMatch() {
+    const pw  = document.getElementById('password').value;
+    const cpw = document.getElementById('confirm_password').value;
+    const hint = document.getElementById('matchHint');
+    if (!cpw) { hint.style.display = 'none'; return; }
+    hint.style.display = 'block';
+    if (pw === cpw) {
+      hint.className = 'match-hint match-ok';
+      hint.innerHTML = '<i class="fas fa-check-circle"></i> Mật khẩu khớp';
+    } else {
+      hint.className = 'match-hint match-err';
+      hint.innerHTML = '<i class="fas fa-times-circle"></i> Mật khẩu không khớp';
+    }
+  }
+
+  function validateUsername(input) {
+    input.classList.toggle('valid',   input.value.length >= 3);
+    input.classList.toggle('invalid', input.value.length > 0 && input.value.length < 3);
+  }
+
+  function validateEmail(input) {
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value);
+    input.classList.toggle('valid',   ok);
+    input.classList.toggle('invalid', input.value.length > 0 && !ok);
+  }
+
+  document.getElementById('regForm').addEventListener('submit', function(e) {
+    const pw  = document.getElementById('password').value;
+    const cpw = document.getElementById('confirm_password').value;
+    if (pw !== cpw) {
+      e.preventDefault();
+      checkMatch();
+      document.getElementById('confirm_password').focus();
+    }
+  });
+</script>
+</body>
+</html>

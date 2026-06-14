@@ -1,0 +1,155 @@
+{% load currency %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickMall | Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{--bg:#f2f6fb;--ink:#12243b;--muted:#6a788d;--line:#d7e1ee;--brand:#f97316;--brand-dk:#ea580c;--soft:#fff0e7;--card:#fff;--green:#059669}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Be Vietnam Pro',sans-serif;background:radial-gradient(circle at 8% 0%,#ffe7d6,transparent 32%),var(--bg);color:var(--ink)}
+    .nav{position:sticky;top:0;background:#ffffffe0;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .nav-inner{max-width:1080px;height:64px;margin:auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
+    .links a{text-decoration:none;color:var(--muted);font-weight:600;padding:8px 12px;border-radius:10px}
+    .links a.active,.links a:hover{background:var(--soft);color:var(--brand)}
+    .page{max-width:1080px;margin:24px auto;padding:0 16px}
+    .title h1{font-size:1.45rem}.title p{color:var(--muted);margin-bottom:14px}
+    .layout{display:grid;grid-template-columns:1fr 320px;gap:16px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+    .sec{font-weight:800;margin-bottom:10px}
+    .field{margin-bottom:12px}
+    .field label{display:block;color:var(--muted);font-size:.88rem;margin-bottom:6px}
+    .field input,.field textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;outline:none}
+    .field textarea{min-height:92px;resize:vertical}
+    .field input:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(249,115,22,.12)}
+    .address-grid{display:grid;gap:10px;margin-bottom:12px}
+    .address-card{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;background:#fff}
+    .address-card:hover{border-color:#fdba74;background:#fffaf5}
+    .address-card input{margin-top:3px;accent-color:var(--brand)}
+    .address-card strong{display:block;font-size:.9rem;margin-bottom:3px}
+    .address-card span{color:var(--muted);font-size:.86rem;line-height:1.45}
+    .address-card.muted{background:#f8fafc;color:var(--muted);cursor:default}
+    .new-address{border:1px dashed #fdba74;background:#fffaf5;border-radius:12px;padding:12px;margin-bottom:14px}
+    .hint{color:var(--muted);font-size:.78rem;margin-top:6px;line-height:1.45}
+    .pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .pay label{border:1px solid var(--line);padding:11px;border-radius:10px;display:flex;gap:8px;cursor:pointer}
+    .pay input{accent-color:var(--brand)}
+    .list .row{display:flex;justify-content:space-between;margin:8px 0;color:var(--muted);gap:8px}
+    .list .row span:first-child{flex:1}
+    .total{display:flex;justify-content:space-between;padding-top:12px;border-top:1px dashed var(--line);font-size:1.08rem;font-weight:800}
+    .btn{width:100%;margin-top:12px;padding:12px;border:none;border-radius:11px;background:linear-gradient(120deg,var(--brand),var(--brand-dk));color:#fff;font-weight:800;cursor:pointer}
+    .alert{margin-bottom:10px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:10px;border-radius:10px;font-weight:700}
+    .back{display:block;text-align:center;margin-top:9px;color:var(--muted);text-decoration:none}
+    .profile-link{color:var(--brand-dk);font-weight:800;text-decoration:none}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.pay{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div style="font-weight:800"><i class="fa-solid fa-bag-shopping" style="color:#f97316"></i> QuickMall</div>
+      <div class="links">
+        <a href="/">Mua sắm</a>
+        <a href="/cart/">Giỏ hàng</a>
+        <a href="/orders/">Đơn hàng</a>
+        <a class="active" href="/checkout/">Checkout</a>
+      </div>
+    </div>
+  </nav>
+  <main class="page">
+    <div class="title">
+      <h1>Thanh toán đơn hàng</h1>
+      <p>Bạn đang checkout các sản phẩm đã chọn từ giỏ hàng.</p>
+    </div>
+    {% if message %}<div class="alert">{{message}}</div>{% endif %}
+    <form method="POST">{% csrf_token %}
+      {% for pid in selected_ids %}<input type="hidden" name="selected_product_ids" value="{{pid}}">{% endfor %}
+      <div class="layout">
+        <section class="card">
+          <div class="sec"><i class="fa-solid fa-truck-fast" style="color:#f97316"></i> Thông tin giao hàng</div>
+
+          <div class="address-grid">
+            {% if addresses %}
+              {% for address in addresses %}
+              <label class="address-card">
+                <input type="radio" name="saved_address_id" value="{{ address.id }}"
+                       data-address-mode="saved"
+                       {% if address_mode == 'saved' and selected_address_id == address.id|stringformat:'s' %}checked{% elif address_mode == 'saved' and not selected_address_id and forloop.first %}checked{% endif %}>
+                <div>
+                  <strong>Địa chỉ đã lưu {{ forloop.counter }}</strong>
+                  <span>{{ address.address }}</span>
+                </div>
+              </label>
+              {% endfor %}
+            {% else %}
+              <div class="address-card muted">
+                <i class="fa-solid fa-circle-info"></i>
+                <div>
+                  <strong>Chưa có địa chỉ đã lưu</strong>
+                  <span>Bạn có thể nhập địa chỉ mới bên dưới hoặc thêm địa chỉ trong <a class="profile-link" href="/profile/">hồ sơ</a>.</span>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="new-address">
+            <label class="address-card" style="padding:0;border:none;background:transparent">
+              <input type="radio" name="address_mode" value="new" id="modeNew" {% if address_mode == 'new' %}checked{% endif %}>
+              <div>
+                <strong>Nhập địa chỉ mới cho đơn này</strong>
+                <span>Địa chỉ này chỉ dùng cho lần checkout hiện tại, không tự lưu vào profile.</span>
+              </div>
+            </label>
+            <div class="field" style="margin-top:10px;margin-bottom:0">
+              <textarea id="newShippingAddress" name="new_shipping_address" placeholder="Số nhà, đường, quận/huyện, tỉnh/thành">{{ new_shipping_address }}</textarea>
+              <div class="hint">Nếu muốn lưu địa chỉ này cho lần sau, hãy cập nhật trong trang <a class="profile-link" href="/profile/">hồ sơ người dùng</a>.</div>
+            </div>
+          </div>
+
+          {% if addresses %}
+            <input type="hidden" name="address_mode" value="saved" id="modeSavedHidden">
+          {% endif %}
+          <input type="hidden" name="shipping_method" value="STANDARD">
+
+          <div class="sec" style="margin-top:6px"><i class="fa-solid fa-wallet" style="color:#f97316"></i> Phương thức thanh toán</div>
+          <div class="pay">
+            <label><input type="radio" name="payment_method" value="COD" checked><div><strong>COD</strong><div style="color:var(--muted);font-size:.84rem">Trả tiền khi nhận</div></div></label>
+            <label><input type="radio" name="payment_method" value="BANK_TRANSFER"><div><strong>Chuyển khoản</strong><div style="color:var(--muted);font-size:.84rem">Ngân hàng / ví</div></div></label>
+          </div>
+        </section>
+        <aside class="card list">
+          <div class="sec"><i class="fa-solid fa-receipt" style="color:#f97316"></i> Sản phẩm được chọn</div>
+          {% for item in cart_items %}<div class="row"><span>{{item.name|truncatechars:20}} x{{item.quantity}}</span><span>{{ item.subtotal|vnd }}</span></div>{% empty %}<div class="row"><span>Chưa chọn sản phẩm nào</span></div>{% endfor %}
+          <div class="total"><span>Tổng cộng</span><span>{{ total|vnd }}</span></div>
+          <button class="btn" type="submit">Xác nhận đặt hàng</button>
+          <a class="back" href="/cart/">← Quay lại giỏ hàng</a>
+        </aside>
+      </div>
+    </form>
+  </main>
+  <script>
+    const newInput = document.getElementById('newShippingAddress');
+    const modeNew = document.getElementById('modeNew');
+    const modeSavedHidden = document.getElementById('modeSavedHidden');
+    const savedRadios = [...document.querySelectorAll('input[name="saved_address_id"]')];
+
+    function syncAddressMode(){
+      const usingNew = modeNew?.checked || savedRadios.length === 0;
+      if(newInput){ newInput.required = usingNew; }
+      if(modeSavedHidden){ modeSavedHidden.disabled = usingNew; }
+    }
+
+    modeNew?.addEventListener('change', syncAddressMode);
+    savedRadios.forEach(radio => radio.addEventListener('change', () => {
+      if(radio.checked && modeNew){ modeNew.checked = false; }
+      syncAddressMode();
+    }));
+    syncAddressMode();
+  </script>
+</body>
+</html>

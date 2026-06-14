@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>QuickMall — Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Inter',sans-serif;background:#F3F4F6;color:#111827;}
+    a{text-decoration:none;color:inherit;}
+    .navbar{background:#fff;border-bottom:1px solid #E5E7EB;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+    .nav-inner{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;height:60px;}
+    .nav-brand{display:flex;align-items:center;gap:9px;margin-right:36px;}
+    .nav-logo{width:34px;height:34px;background:#F97316;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1rem;}
+    .nav-name{font-weight:700;font-size:1.1rem;color:#111827;}
+    .nav-links{display:flex;gap:2px;flex:1;}
+    .nav-link{padding:7px 14px;border-radius:8px;color:#374151;font-weight:500;font-size:.9rem;transition:background .15s;display:flex;align-items:center;gap:6px;}
+    .nav-link:hover,.nav-link.active{background:#FFF7ED;color:#F97316;}
+    .nav-badge{background:#F97316;color:#fff;border-radius:99px;padding:1px 7px;font-size:.7rem;font-weight:700;margin-left:2px;}
+    .nav-right{display:flex;align-items:center;gap:10px;}
+    .nav-user{color:#6B7280;font-size:.85rem;display:flex;align-items:center;gap:5px;}
+    .btn-n{padding:7px 16px;border-radius:8px;font-weight:600;font-size:.85rem;transition:background .15s;display:inline-block;}
+    .btn-orange{background:#F97316;color:#fff;}.btn-orange:hover{background:#EA580C;}
+    .btn-gray{background:#F3F4F6;color:#374151;border:1px solid #E5E7EB;}.btn-gray:hover{background:#E5E7EB;}
+    .btn-red{background:#EF4444;color:#fff;}.btn-red:hover{background:#DC2626;}
+    .page{max-width:1280px;margin:28px auto;padding:0 24px;}
+    .card{background:#fff;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.07);overflow:hidden;}
+    .footer{background:#fff;border-top:1px solid #E5E7EB;padding:20px;text-align:center;color:#9CA3AF;font-size:.83rem;margin-top:40px;}
+    .badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:.75rem;font-weight:600;}
+    .badge-green{background:#D1FAE5;color:#065F46;}
+    .badge-orange{background:#FEF3C7;color:#92400E;}
+    .badge-red{background:#FEE2E2;color:#991B1B;}
+    .badge-blue{background:#DBEAFE;color:#1E40AF;}
+    .badge-gray{background:#F3F4F6;color:#374151;}
+    .alert{padding:12px 16px;border-radius:10px;margin-bottom:20px;font-size:.9rem;font-weight:500;display:flex;align-items:center;gap:8px;}
+    .alert-error{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;}
+    .alert-success{background:#F0FDF4;border:1px solid #BBF7D0;color:#166534;}
+    table{width:100%;border-collapse:collapse;}
+    th{text-align:left;padding:12px 16px;font-size:.8rem;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid #E5E7EB;}
+    td{padding:14px 16px;border-bottom:1px solid #F3F4F6;font-size:.9rem;color:#374151;vertical-align:middle;}
+    tr:hover td{background:#FAFAFA;}
+    .form-group{margin-bottom:18px;}
+    .form-label{display:block;font-size:.8rem;font-weight:600;color:#374151;margin-bottom:7px;text-transform:uppercase;letter-spacing:.4px;}
+    .form-input{width:100%;padding:10px 14px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:.9rem;font-family:inherit;outline:none;background:#fff;transition:border .2s;}
+    .form-input:focus{border-color:#F97316;box-shadow:0 0 0 3px rgba(249,115,22,.1);}
+    select.form-input{cursor:pointer;}
+    textarea.form-input{resize:vertical;min-height:80px;}
+    .btn-primary{background:#F97316;color:#fff;border:none;border-radius:10px;padding:10px 22px;font-weight:600;font-size:.9rem;cursor:pointer;transition:background .15s;display:inline-flex;align-items:center;gap:7px;}
+    .btn-primary:hover{background:#EA580C;}
+    .btn-secondary{background:#F3F4F6;color:#374151;border:1px solid #E5E7EB;border-radius:10px;padding:10px 22px;font-weight:600;font-size:.9rem;cursor:pointer;transition:background .15s;display:inline-flex;align-items:center;gap:7px;}
+    .btn-secondary:hover{background:#E5E7EB;}
+    .btn-danger{background:#EF4444;color:#fff;border:none;border-radius:10px;padding:8px 16px;font-weight:600;font-size:.85rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;}
+    .btn-danger:hover{background:#DC2626;}
+    .stat-card{background:#fff;border-radius:14px;padding:20px 24px;box-shadow:0 1px 4px rgba(0,0,0,.07);display:flex;align-items:center;gap:16px;}
+    .stat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+    .stat-icon-orange{background:#FFF7ED;color:#F97316;}
+    .stat-icon-green{background:#ECFDF5;color:#10B981;}
+    .stat-icon-blue{background:#EFF6FF;color:#3B82F6;}
+    .stat-icon-red{background:#FEF2F2;color:#EF4444;}
+    .stat-val{font-size:1.6rem;font-weight:800;color:#111827;line-height:1;}
+    .stat-lbl{font-size:.8rem;color:#6B7280;margin-top:4px;}
+
+    .page{max-width:1200px;margin:28px auto;padding:0 24px;}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+    .health-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px;}
+    .health-card{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;align-items:center;gap:10px;}
+    .health-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+    .health-ok{background:#10B981;}.health-err{background:#EF4444;}
+    .health-name{font-size:.85rem;font-weight:600;color:#374151;text-transform:capitalize;}
+    .health-status{font-size:.75rem;color:#9CA3AF;}
+    .users-table{background:#fff;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.06);overflow:hidden;}
+    .section-title{font-size:1rem;font-weight:700;color:#111827;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+    .section-title::before{content:'';width:4px;height:18px;background:#F97316;border-radius:2px;}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand"><div class="nav-logo">Q</div><span class="nav-name">QuickMall</span></a>
+    <div class="nav-links">
+      <a href="/dashboard/" class="nav-link active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a href="/staff/products/" class="nav-link"><i class="fas fa-box"></i> Sản phẩm</a>
+      <a href="/staff/" class="nav-link"><i class="fas fa-chart-bar"></i> Staff View</a>
+    </div>
+    <div class="nav-right">
+      <span class="nav-user"><i class="fas fa-user-shield"></i> {{user.username}} <span class="badge badge-red" style="margin-left:4px;">Admin</span></span>
+      <a href="/logout/" class="btn-n btn-orange">Đăng xuất</a>
+    </div>
+  </div>
+</nav>
+<div class="page">
+  <h2 style="font-size:1.3rem;font-weight:700;color:#111827;margin-bottom:4px;">Admin Dashboard</h2>
+  <p style="color:#6B7280;font-size:.88rem;margin-bottom:24px;">Tổng quan hệ thống</p>
+  <div class="section-title">Trạng thái dịch vụ</div>
+  <div class="health-grid">
+    {% for name, status in service_health.items %}
+    <div class="health-card">
+      <div class="health-dot {% if status == 'OK' %}health-ok{% else %}health-err{% endif %}"></div>
+      <div>
+        <div class="health-name">{{name}}</div>
+        <div class="health-status">{% if status == 'OK' %}Hoạt động{% else %}Lỗi{% endif %}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="section-title">Người dùng hệ thống</div>
+  <div class="users-table">
+    <table>
+      <thead><tr><th>#</th><th>Tên đăng nhập</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th>Ngày tạo</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td style="color:#9CA3AF;font-size:.82rem;">{{u.id}}</td>
+          <td style="font-weight:600;color:#111827;"><i class="fas fa-user-circle" style="color:#F97316;margin-right:6px;"></i>{{u.username}}</td>
+          <td style="color:#6B7280;">{{u.email}}</td>
+          <td>
+            {% if u.role == 'admin' %}<span class="badge badge-red">Admin</span>
+            {% elif u.role == 'staff' %}<span class="badge badge-blue">Staff</span>
+            {% else %}<span class="badge badge-gray">Customer</span>{% endif %}
+          </td>
+          <td>{% if u.is_active %}<span class="badge badge-green">Hoạt động</span>{% else %}<span class="badge badge-red">Bị khóa</span>{% endif %}</td>
+          <td style="font-size:.82rem;color:#9CA3AF;">{{u.created_at|default:"—"}}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="footer">&copy; 2024 QuickMall &mdash; Mua nhanh, gi&aacute; t&ocirc;́t, giao h&agrave;ng li&ecirc;̀n tay</div>
+</body></html>

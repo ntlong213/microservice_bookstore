@@ -1,0 +1,39 @@
+﻿# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Git/editor noise
+.git/
+.vscode/
+.idea/
+
+# Local env
+.venv/
+venv/
+
+# Large training artifacts not required at runtime
+training/plots/
+training/*.docx
+training/BAO_CAO_*.md
+training/__pycache__/
+
+# Dataset snapshots for experiments (runtime uses product-service + user_behaviors/model_best)
+app/data/dataset_a_*.csv
+app/data/dataset_b_*.csv
+app/data/dataset_c_*.csv
+app/data/users_catalog.csv
+app/data/products_catalog.csv
+app/data/behaviors.csv
+
+# Keep only required model files for inference
+app/data/models/bilstm_model.pth
+app/data/models/lstm_model.pth
+app/data/models/rnn_model.pth
+
+# Vector/chroma local cache (rebuildable)
+app/data/chroma/
+
+# Misc
+*.log
